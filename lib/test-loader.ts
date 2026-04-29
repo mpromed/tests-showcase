@@ -9,7 +9,6 @@ import { test17Main } from "../tests/test-17-main";
 import { testCode08Main } from "../tests/test-code-08-main";
 import { testCodeDei } from "../tests/test-code-dei";
 import { testCodePriz } from "../tests/test-code-priz";
-import { testKod06Dei } from "../tests/test-kod-06-dei";
 import { testKod06Predmet } from "../tests/test-kod-06-predmet";
 import { testKod06Priznak } from "../tests/test-kod-06-priznak";
 import { testKod07Main } from "../tests/test-kod-07-main";
@@ -39,7 +38,6 @@ const allTests: RegisteredTest[] = [
   testCode08Main,
   testCodeDei,
   testCodePriz,
-  testKod06Dei,
   testKod06Predmet,
   testKod06Priznak,
   testKod07Main,
