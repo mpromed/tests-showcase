@@ -158,7 +158,11 @@ export default function Test14Main({ config, onComplete }: TestComponentProps) {
             <span className="font-semibold text-green-600">✓ {correctCount}</span>
             <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
             <span className="font-mono">{formatTime(seconds)}</span>
-            <button type="button" onClick={handleFinish} className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+            <button
+              type="button"
+              onClick={handleFinish}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+            >
               Завершить тест
             </button>
           </div>
@@ -244,17 +248,19 @@ export default function Test14Main({ config, onComplete }: TestComponentProps) {
             <button
               type="button"
               onClick={isLastTask ? handleFinish : handleNextTask}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
               style={{
                 height: 50,
                 minWidth: 240,
                 padding: "0 28px",
                 borderRadius: 999,
-                background: "#7dd3fc",
+                background: "#10b981",
                 color: "#ffffff",
                 fontWeight: 400,
                 fontSize: 24,
                 lineHeight: 1,
                 border: "0",
+                cursor: "pointer",
               }}
             >
               {isLastTask ? "Завершить" : "Дальше >"}

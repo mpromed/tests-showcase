@@ -68,6 +68,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
   const [seconds, setSeconds] = useState(0);
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const startedAtRef = useRef<string>(new Date().toISOString());
   const completedRef = useRef(false);
@@ -87,6 +88,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
 
   useEffect(() => {
     if (!currentTask) return;
+    setReadyToProceed(false);
     setPhrasesState(
       currentTask.phrases.map((p) => createPhraseState(p.correct, currentTask.hints)),
     );
@@ -113,14 +115,18 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
 
   useEffect(() => {
     if (!allSolved) return;
-    const timer = window.setTimeout(() => {
-      if (currentTaskIndex < tasks.length - 1) setCurrentTaskIndex((i) => i + 1);
-      else finishTest();
-    }, 350);
-    return () => clearTimeout(timer);
-  }, [allSolved, currentTaskIndex]);
+    setReadyToProceed(true);
+  }, [allSolved]);
+
+  const isLastTask = currentTaskIndex >= tasks.length - 1;
+
+  function handleNextTask() {
+    if (!readyToProceed || isLastTask) return;
+    setCurrentTaskIndex((i) => i + 1);
+  }
 
   function handleBankWordClick(phraseIndex: number, wordIndex: number) {
+    if (readyToProceed) return;
     const phrase = phrasesState[phraseIndex];
     if (!phrase || phrase.solved) return;
 
@@ -135,6 +141,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
   }
 
   function handleSlotClick(phraseIndex: number, slotIndex: number) {
+    if (readyToProceed) return;
     const phrase = phrasesState[phraseIndex];
     if (!phrase || phrase.solved) return;
 
@@ -237,6 +244,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
               onChange={(e) => setCurrentTaskIndex(Number(e.target.value))}
               className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
               aria-label="Выбор задания"
+              disabled={readyToProceed}
             >
               {tasks.map((t, idx) => (
                 <option key={t.id} value={idx}>
@@ -270,7 +278,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
             Подсказки: {currentTask.hints.join(" ")}
           </p>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {currentTask.phrases.map((_, phraseIndex) => {
               const phrase = phrasesState[phraseIndex];
               if (!phrase) return null;
@@ -279,87 +287,133 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
                 currentTask.hints,
               ).join(" ");
 
-              const blockClass = [
-                "rounded-2xl border p-4 transition-colors duration-200",
-                phrase.status === "correct" ? "border-green-500 bg-green-50" : "",
-                phrase.status === "error" ? "border-red-500 bg-red-50" : "",
-                phrase.status === "idle" ? "border-gray-200 bg-gray-50" : "",
-              ]
-                .filter(Boolean)
-                .join(" ");
+              const solved = phrase.solved;
+              const error = phrase.status === "error";
 
               return (
-                <div key={`phrase-${phraseIndex}`} className={blockClass}>
-                  <div className="mb-3 text-sm font-medium text-slate-600">
-                    Фраза {phraseIndex + 1}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {phrase.bank.map((word, wordIndex) => {
-                        const selected = phrase.selectedWordIndex === wordIndex;
-                        return (
-                          <button
-                            key={`bank-${phraseIndex}-${wordIndex}-${word}`}
-                            type="button"
-                            onClick={() => handleBankWordClick(phraseIndex, wordIndex)}
-                            disabled={phrase.solved}
-                            className={[
-                              "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors duration-200",
-                              selected
-                                ? "border-blue-500 bg-blue-500 text-white"
-                                : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400",
-                              phrase.solved ? "cursor-not-allowed opacity-60" : "",
-                            ].join(" ")}
-                          >
-                            {word}
-                          </button>
-                        );
-                      })}
+                <div
+                  key={`phrase-${phraseIndex}`}
+                  className={[
+                    "rounded-2xl border px-4 py-3 transition-colors duration-200",
+                    solved
+                      ? "border-emerald-300 bg-[#d7ece4]"
+                      : error
+                        ? "border-red-300 bg-red-50"
+                        : "border-gray-200 bg-[#f0f1f4]",
+                  ].join(" ")}
+                >
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={[
+                        "w-10 shrink-0 text-center text-[42px] leading-none",
+                        solved ? "text-emerald-600" : "text-gray-300",
+                      ].join(" ")}
+                    >
+                      {phraseIndex + 1}
                     </div>
 
-                    {phrase.solved ? (
-                      <div className="mx-2 text-base font-semibold text-emerald-900">
-                        {expectedText}
-                      </div>
+                    {solved ? (
+                      <div className="text-[18px] leading-tight text-slate-800">{expectedText}</div>
                     ) : (
-                      <>
-                        <span className="mx-1 text-xl text-slate-500">→</span>
+                      <div className="flex flex-1 flex-wrap items-center gap-2 md:flex-nowrap">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {phrase.bank.map((word, wordIndex) => {
+                            const selected = phrase.selectedWordIndex === wordIndex;
+                            return (
+                              <button
+                                key={`bank-${phraseIndex}-${wordIndex}-${word}`}
+                                type="button"
+                                onClick={() => handleBankWordClick(phraseIndex, wordIndex)}
+                                disabled={phrase.solved}
+                                className={[
+                                  "rounded-xl border px-3 py-1.5 text-[18px] leading-none transition-colors duration-150",
+                                  selected
+                                    ? "border-sky-500 bg-sky-500 text-white"
+                                    : "border-gray-300 bg-[#f6f6f7] text-slate-800 hover:border-sky-400",
+                                ].join(" ")}
+                              >
+                                {word}
+                              </button>
+                            );
+                          })}
+                        </div>
 
-                        <div
-                          className={[
-                            "grid gap-2",
-                            currentTask.hints.length === 3
-                              ? "grid-cols-3"
-                              : "grid-cols-2 md:grid-cols-4",
-                          ].join(" ")}
-                        >
+                        <span className="mx-1 text-2xl text-slate-700">→</span>
+
+                        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
                           {currentTask.hints.map((label, slotIndex) => (
-                            <div
-                              key={`slot-${phraseIndex}-${slotIndex}`}
-                              className="min-w-[120px]"
-                            >
+                            <div key={`slot-${phraseIndex}-${slotIndex}`} className="min-w-[86px]">
                               <div className="mb-1 text-center text-xs text-slate-500">{label}</div>
                               <button
                                 type="button"
                                 onClick={() => handleSlotClick(phraseIndex, slotIndex)}
                                 className={[
-                                  "h-10 w-full rounded-xl border bg-white px-2 text-sm font-semibold text-slate-700 hover:border-indigo-400",
-                                  phrase.slots[slotIndex] ? "border-slate-300" : "border-dashed border-slate-300",
+                                  "h-11 w-full rounded-xl border bg-[#f3f4f6] px-2 text-[18px] font-medium leading-none text-slate-700",
+                                  phrase.slots[slotIndex] ? "border-gray-300" : "border-gray-300",
                                 ].join(" ")}
                               >
-                                {phrase.slots[slotIndex] ?? "—"}
+                                {phrase.slots[slotIndex] ?? "-"}
                               </button>
                             </div>
                           ))}
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 </div>
               );
             })}
           </div>
+
+          {readyToProceed && !isLastTask && (
+            <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+              <button
+                type="button"
+                onClick={handleNextTask}
+                className="transition-[filter] hover:brightness-95 active:brightness-90"
+                style={{
+                  height: 50,
+                  minWidth: 240,
+                  padding: "0 28px",
+                  borderRadius: 999,
+                  background: "#10b981",
+                  color: "#ffffff",
+                  fontWeight: 400,
+                  fontSize: 24,
+                  lineHeight: 1,
+                  border: "0",
+                  cursor: "pointer",
+                }}
+              >
+                Дальше &gt;
+              </button>
+            </div>
+          )}
+
+          {readyToProceed && isLastTask && (
+            <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+              <button
+                type="button"
+                onClick={finishTest}
+                className="transition-[filter] hover:brightness-95 active:brightness-90"
+                style={{
+                  height: 50,
+                  minWidth: 240,
+                  padding: "0 28px",
+                  borderRadius: 999,
+                  background: "#10b981",
+                  color: "#ffffff",
+                  fontWeight: 400,
+                  fontSize: 24,
+                  lineHeight: 1,
+                  border: "0",
+                  cursor: "pointer",
+                }}
+              >
+                Завершить
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

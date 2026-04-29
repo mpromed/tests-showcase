@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { TestComponentProps } from "../shared/TestInterface";
+import type { TestComponentProps, TestResult } from "../shared/TestInterface";
 import tasksRaw from "./tasks.json";
 
 type WordDef = { text: string; audio: string };
@@ -10,7 +10,7 @@ type TaskDef = { id: number; image: string; word: WordDef; actions: ActionDef[] 
 
 const TASKS = tasksRaw as unknown as TaskDef[];
 
-type View = "menu" | "level1" | "level2";
+type View = "level1" | "level2";
 type Level2Stage = "yesno" | "pickAction";
 
 function clampIndex(idx: number) {
@@ -22,8 +22,11 @@ function pickRandom<T>(arr: readonly T[]) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function wait(ms: number) {
-  return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+function formatTime(ms: number) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 function speakOnce(text: string) {
@@ -79,18 +82,18 @@ function CardImage({ testId, image, alt }: { testId: string; image: string; alt:
   const src = `/tests/${testId}/media/images/${image}`;
   if (failed) {
     return (
-      <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100 px-4 text-center text-sm font-semibold text-slate-700">
+      <div className="flex h-full min-h-[4rem] w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100 px-4 text-center text-sm font-semibold text-slate-700">
         {alt}
       </div>
     );
   }
   return (
-    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
+    <div className="flex h-full min-h-0 w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-100">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-contain"
+        className="h-auto max-h-full w-full object-contain"
         draggable={false}
         onError={() => setFailed(true)}
       />
@@ -162,14 +165,13 @@ async function playAudioSequenceGapless(
   }
 
   for (const it of items) {
-    // eslint-disable-next-line no-await-in-loop
     await playHtmlAudioOrSpeak(audioElFallback, it.src, it.fallbackText);
   }
 }
 
 export default function Test31Main({ config, onComplete }: TestComponentProps) {
   const testId = config.id;
-  const [view, setView] = useState<View>("menu");
+  const [view, setView] = useState<View>("level1");
 
   const [taskIdx, setTaskIdx] = useState(0);
   const task = TASKS[taskIdx] || null;
@@ -177,16 +179,32 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
 
-  const [message, setMessage] = useState<null | { text: string; kind: "ok" | "bad" }>(null);
+  const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const gaplessRef = useRef<GaplessPlayer | null>(null);
-  const advancingRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  /** Ответ по заданию дан; ждём «Дальше» или «Завершить» */
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const [hasListenedLevel1, setHasListenedLevel1] = useState(false);
+  /** Level 2, этап «да/нет»: кнопки только после прослушивания пары «слово + действие» */
+  const [hasListenedLevel2YesNo, setHasListenedLevel2YesNo] = useState(false);
   const [level2Stage, setLevel2Stage] = useState<Level2Stage>("yesno");
   const [pickedActionAudio, setPickedActionAudio] = useState<string | null>(null);
+
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef(0);
+  const completedRef = useRef(false);
+
+  const levels = useMemo(
+    () => [
+      { id: "level1" as const, label: "Уровень 1" },
+      { id: "level2" as const, label: "Уровень 2" },
+    ],
+    [],
+  );
 
   const allowedActions = useMemo(() => {
     if (!task) return [];
@@ -220,15 +238,20 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     setCorrectCount(0);
     setIncorrectCount(0);
     setTaskIdx(0);
-    setMessage(null);
+    setReadyToProceed(false);
+    setFeedback(null);
     setHasListenedLevel1(false);
+    setHasListenedLevel2YesNo(false);
     setLevel2Stage("yesno");
     setPickedActionAudio(null);
+    completedRef.current = false;
   }
 
   function initTaskState() {
-    setMessage(null);
+    setReadyToProceed(false);
+    setFeedback(null);
     setHasListenedLevel1(false);
+    setHasListenedLevel2YesNo(false);
     setLevel2Stage("yesno");
     setIsPlaying(false);
     if (!task) {
@@ -250,49 +273,50 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
   }, [view, taskIdx]);
 
   useEffect(() => {
+    const el = audioRef.current;
+    const gapless = gaplessRef.current;
     return () => {
-      const el = audioRef.current;
       if (el) {
         el.pause();
         el.src = "";
       }
 
-      const gapless = gaplessRef.current;
       if (gapless) {
         gapless.stop();
         gapless.gain.disconnect();
         void gapless.ctx.close().catch(() => {});
-        gaplessRef.current = null;
       }
+      gaplessRef.current = null;
     };
   }, []);
 
+  useEffect(() => {
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    setElapsedMs(0);
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
+  }, []);
+
   function showVerdict(isCorrect: boolean) {
-    setMessage(isCorrect ? { text: "Верно", kind: "ok" } : { text: "Не верно", kind: "bad" });
+    setFeedback(isCorrect ? "correct" : "incorrect");
+    window.setTimeout(() => setFeedback(null), 900);
   }
 
-  async function goNextOrMenu() {
-    if (advancingRef.current) return;
-    advancingRef.current = true;
-    await wait(650);
-
-    const isLast = taskIdx >= TASKS.length - 1;
-    if (isLast) {
-      setView("menu");
-      resetRunState();
-      advancingRef.current = false;
-      return;
-    }
+  function handleNextTask() {
+    if (taskIdx >= TASKS.length - 1) return;
     setTaskIdx((i) => i + 1);
-    advancingRef.current = false;
   }
 
   async function onListenClick() {
     if (!task) return;
+    if (readyToProceed) return;
     const el = audioRef.current;
     if (!el) return;
 
-    if (view === "menu") return;
     if (isPlaying) return;
 
     if (!gaplessRef.current) {
@@ -342,14 +366,17 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
         },
       ]);
       if (view === "level1") setHasListenedLevel1(true);
+      if (view === "level2" && level2Stage === "yesno") setHasListenedLevel2YesNo(true);
     } finally {
       setIsPlaying(false);
     }
   }
 
-  async function onYesNo(answer: "yes" | "no") {
+  function onYesNo(answer: "yes" | "no") {
+    if (readyToProceed) return;
     if (!task || !pickedAction || !correctAction) return;
     if (view === "level1" && !hasListenedLevel1) return;
+    if (view === "level2" && level2Stage === "yesno" && !hasListenedLevel2YesNo) return;
     if (view !== "level1" && view !== "level2") return;
     if (view === "level2" && level2Stage !== "yesno") return;
     if (view === "level2" && isPlaying) return;
@@ -361,34 +388,38 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     if (isCorrect) setCorrectCount((c) => c + 1);
     else setIncorrectCount((c) => c + 1);
 
-    showVerdict(isCorrect);
+    const toPickAction =
+      view === "level2" && !actionIsCorrect && answer === "no" && isCorrect;
+    if (!toPickAction) {
+      showVerdict(isCorrect);
+    }
 
     if (view === "level1") {
-      await goNextOrMenu();
+      setReadyToProceed(true);
       return;
     }
 
     // level2:
     if (answer === "yes") {
-      await goNextOrMenu();
+      setReadyToProceed(true);
       return;
     }
 
     // answer === "no"
     if (actionIsCorrect) {
       // said "no" to correct action => incorrect, and next task
-      await goNextOrMenu();
+      setReadyToProceed(true);
       return;
     }
 
     // said "no" to incorrect action => correct; go to stage 2
-    setMessage(null);
     setLevel2Stage("pickAction");
   }
 
-  async function onPickAction(actionAudio: string) {
+  function onPickAction(actionAudio: string) {
     if (view !== "level2") return;
     if (level2Stage !== "pickAction") return;
+    if (readyToProceed) return;
     if (!task || !correctAction) return;
 
     const picked = task.actions.find((a) => a.audio === actionAudio) || null;
@@ -399,113 +430,99 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     else setIncorrectCount((c) => c + 1);
 
     showVerdict(isCorrect);
-    await goNextOrMenu();
-  }
-
-  function onBackToMenu() {
-    const el = audioRef.current;
-    if (el) {
-      el.pause();
-      el.src = "";
-    }
-    const gapless = gaplessRef.current;
-    if (gapless) gapless.stop();
-    window.speechSynthesis?.cancel?.();
-    setView("menu");
-    resetRunState();
+    setReadyToProceed(true);
   }
 
   function finishTest() {
-    onComplete({
+    if (completedRef.current) return;
+    completedRef.current = true;
+
+    const result: TestResult = {
       testId: config.id,
       answers: [],
-      totalTime: 0,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: new Date().toISOString(),
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
-    });
-  }
-
-  if (view === "menu") {
-    return (
-      <div className="min-h-screen bg-gray-50 p-4 md:p-10">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-8 rounded-2xl bg-white p-6 shadow md:p-10">
-            <h1 className="text-center text-3xl font-extrabold text-slate-900">
-              Выберите уровень сложности
-            </h1>
-            <p className="mt-2 text-center text-slate-600">
-              1 уровень — ответ «да/нет». 2 уровень — при необходимости выберите действие.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => {
-                resetRunState();
-                // Initialize first task action synchronously to avoid "no sound" on fast clicks.
-                const first = TASKS[0];
-                if (first) {
-                  const allowed = getAllowedActionsForTask(first, "level1");
-                  const random = allowed.length ? pickRandom(allowed) : null;
-                  setPickedActionAudio(random?.audio ?? null);
-                }
-                setView("level1");
-              }}
-              className="rounded-3xl bg-indigo-600 px-8 py-10 text-2xl font-extrabold text-white shadow hover:bg-indigo-700"
-            >
-              1 уровень
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                resetRunState();
-                // Initialize first task action synchronously to avoid "no sound" on fast clicks.
-                const first = TASKS[0];
-                if (first) {
-                  const allowed = getAllowedActionsForTask(first, "level2");
-                  const random = allowed.length ? pickRandom(allowed) : null;
-                  setPickedActionAudio(random?.audio ?? null);
-                }
-                setView("level2");
-              }}
-              className="rounded-3xl bg-emerald-600 px-8 py-10 text-2xl font-extrabold text-white shadow hover:bg-emerald-700"
-            >
-              2 уровень
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    };
+    onComplete(result);
   }
 
   if (!task || !correctAction) return null;
 
+  const isLastTask = taskIdx >= TASKS.length - 1;
+
   const yesNoDisabled =
-    view === "level1" ? !hasListenedLevel1 : view === "level2" ? isPlaying : false;
-  const verdictClass =
-    message?.kind === "ok"
-      ? "border-green-300 bg-green-50 text-green-800"
-      : message?.kind === "bad"
-        ? "border-red-300 bg-red-50 text-red-800"
-        : "";
+    readyToProceed ||
+    (view === "level1"
+      ? !hasListenedLevel1
+      : view === "level2"
+        ? isPlaying || (level2Stage === "yesno" && !hasListenedLevel2YesNo)
+        : false);
+  const listenButtonLabel =
+    view === "level2" && level2Stage === "pickAction"
+      ? "Слушать слово"
+      : "Слушать слово + действие";
 
   return (
-    <div className="min-h-screen bg-gray-50 p-3 md:p-8">
+    <div className="box-border flex h-dvh min-h-0 flex-col overflow-hidden bg-gray-50 p-2 pb-12 sm:p-4 sm:pb-[3.75rem] md:p-6 md:pb-[5.25rem]">
       <audio ref={audioRef} />
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+      <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
+        <style>{`
+          @keyframes listenGlow {
+            0% {
+              background-color: #22c55e;
+              box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+              filter: saturate(1) brightness(1);
+              transform: scale(1);
+            }
+            50% {
+              background-color: #15803d;
+              box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.35);
+              filter: saturate(1.6) brightness(1.15);
+              transform: scale(1.04);
+            }
+            100% {
+              background-color: #22c55e;
+              box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+              filter: saturate(1) brightness(1);
+              transform: scale(1);
+            }
+          }
+        `}</style>
+        <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2 shadow sm:mb-3 sm:gap-4 sm:p-4">
+          <div className="w-full text-lg font-bold text-slate-900 sm:text-xl">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onBackToMenu}
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
-            >
-              ← Вернуться назад
-            </button>
+            {levels.length > 1 ? (
+              <select
+                value={view}
+                onChange={(e) => {
+                  const next = e.target.value as View;
+                  if (next !== "level1" && next !== "level2") return;
+                  resetRunState();
+                  // Initialize first task action synchronously to avoid "no sound" on fast clicks.
+                  const first = TASKS[0];
+                  if (first) {
+                    const allowed = getAllowedActionsForTask(first, next);
+                    const random = allowed.length ? pickRandom(allowed) : null;
+                    setPickedActionAudio(random?.audio ?? null);
+                  }
+                  setView(next);
+                }}
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+                aria-label="Выбор уровня"
+              >
+                {levels.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            ) : null}
             <select
               value={taskIdx}
               onChange={(e) => setTaskIdx(clampIndex(Number(e.target.value)))}
@@ -526,52 +543,92 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-semibold text-green-600">✓ {correctCount}</span>
             <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+            <span className="font-mono">{formatTime(elapsedMs)}</span>
             <button
               type="button"
               onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-3xl gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
-            <CardImage testId={testId} image={task.image} alt={task.word.text} />
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
-            <button
-              type="button"
-              onClick={onListenClick}
-              disabled={isPlaying}
-              className="mx-auto flex w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-4 text-lg font-extrabold text-white hover:bg-indigo-700"
+        {feedback ? (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+            <div
+              className={[
+                "rounded-full p-8 text-6xl text-white",
+                feedback === "correct" ? "bg-green-500" : "bg-red-500",
+              ].join(" ")}
             >
-              <span aria-hidden>🔊</span>
-              {view === "level2" && level2Stage === "pickAction"
-                ? "Слушать слово"
-                : "Слушать слово + действие"}
-            </button>
+              {feedback === "correct" ? "✓" : "✗"}
+            </div>
+          </div>
+        ) : null}
 
-            {message ? (
-              <div className={["mx-auto mt-4 max-w-sm rounded-xl border px-4 py-3 text-center text-lg font-bold", verdictClass].join(" ")}>
-                {message.text}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-1.5 overflow-y-auto overflow-x-hidden sm:gap-2">
+            <div className="shrink-0 text-center text-base font-semibold text-slate-900 sm:text-xl md:text-2xl">
+              <p className="mb-2 sm:mb-3">
+                Послушайте и ответьте «да», если действие подходит к картинке
+              </p>
+              <div className="mx-auto flex w-full max-w-sm justify-center sm:max-w-none">
+                <button
+                  type="button"
+                  onClick={onListenClick}
+                  disabled={readyToProceed}
+                  className={[
+                    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-semibold text-white transition-colors sm:gap-3 sm:px-8 sm:py-4 sm:text-xl",
+                    readyToProceed
+                      ? "cursor-not-allowed bg-gray-400"
+                      : ["bg-green-500", isPlaying ? "" : "hover:bg-green-600"].filter(Boolean).join(" "),
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  style={
+                    !readyToProceed && isPlaying
+                      ? {
+                          animation: "listenGlow 1.2s ease-in-out infinite",
+                          willChange: "transform, filter, box-shadow, background-color",
+                        }
+                      : undefined
+                  }
+                  aria-label={listenButtonLabel}
+                >
+                  <span>Послушайте</span>
+                  <span aria-hidden className="text-xl sm:text-2xl">
+                    🔊
+                  </span>
+                </button>
               </div>
-            ) : null}
+            </div>
 
+            <div className="flex w-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-1 shadow sm:p-2 md:p-3">
+              <div className="h-full min-h-0 w-full flex-1">
+                <CardImage testId={testId} image={task.image} alt={task.word.text} />
+              </div>
+            </div>
+
+            <div className="shrink-0 overflow-hidden rounded-2xl border border-gray-200 bg-white px-0 py-[10px] shadow">
             {view === "level2" && level2Stage === "pickAction" ? (
-              <div className="mt-6">
-                <div className="mb-3 text-center text-xl font-extrabold text-slate-900">
+              <div className="px-2 py-0 sm:px-4 md:px-6">
+                <div className="mb-2 text-center text-base font-extrabold text-slate-900 sm:mb-3 sm:text-lg md:text-xl">
                   {task.word.text}...
                 </div>
-                <div className="flex flex-wrap justify-center gap-3">
+                <div className="flex flex-wrap justify-center gap-1.5 sm:gap-3">
                   {task.actions.slice(0, 3).map((a) => (
                     <button
                       key={a.audio}
                       type="button"
+                      disabled={readyToProceed}
                       onClick={() => onPickAction(a.audio)}
-                      className="rounded-full border-2 border-gray-200 bg-white px-6 py-3 text-base font-bold text-gray-900 shadow-sm transition-colors hover:border-indigo-400"
+                      className={[
+                        "rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-900 shadow-sm transition-colors sm:px-6 sm:py-3 sm:text-base",
+                        readyToProceed
+                          ? "cursor-not-allowed opacity-60"
+                          : "hover:border-indigo-400",
+                      ].join(" ")}
                     >
                       {a.text}
                     </button>
@@ -579,43 +636,62 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
                 </div>
               </div>
             ) : (
-              <div className="mt-6">
-                <div className="mb-3 text-center text-sm font-semibold text-slate-600">
-                  {view === "level1"
-                    ? "Ответьте «да» если действие подходит, иначе «нет»"
-                    : "Сначала ответьте «да/нет»"}
-                </div>
-                <div className="flex justify-center gap-3">
-                  <button
-                    type="button"
-                    disabled={yesNoDisabled}
-                    onClick={() => onYesNo("yes")}
-                    className={[
-                      "w-40 rounded-2xl px-6 py-4 text-xl font-extrabold shadow",
-                      yesNoDisabled
-                        ? "cursor-not-allowed bg-gray-200 text-gray-500"
-                        : "bg-emerald-600 text-white hover:bg-emerald-700",
-                    ].join(" ")}
-                  >
-                    Да
-                  </button>
-                  <button
-                    type="button"
-                    disabled={yesNoDisabled}
-                    onClick={() => onYesNo("no")}
-                    className={[
-                      "w-40 rounded-2xl px-6 py-4 text-xl font-extrabold shadow",
-                      yesNoDisabled
-                        ? "cursor-not-allowed bg-gray-200 text-gray-500"
-                        : "bg-rose-600 text-white hover:bg-rose-700",
-                    ].join(" ")}
-                  >
-                    Нет
-                  </button>
-                </div>
+              <div className="flex justify-center gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  disabled={yesNoDisabled}
+                  onClick={() => onYesNo("yes")}
+                  className={[
+                    "w-32 rounded-2xl px-3 py-2.5 text-lg font-extrabold shadow sm:w-40 sm:px-6 sm:py-4 sm:text-xl",
+                    yesNoDisabled
+                      ? "cursor-not-allowed bg-gray-200 text-gray-500"
+                      : "bg-emerald-600 text-white hover:bg-emerald-700",
+                  ].join(" ")}
+                >
+                  Да
+                </button>
+                <button
+                  type="button"
+                  disabled={yesNoDisabled}
+                  onClick={() => onYesNo("no")}
+                  className={[
+                    "w-32 rounded-2xl px-3 py-2.5 text-lg font-extrabold shadow sm:w-40 sm:px-6 sm:py-4 sm:text-xl",
+                    yesNoDisabled
+                      ? "cursor-not-allowed bg-gray-200 text-gray-500"
+                      : "bg-rose-600 text-white hover:bg-rose-700",
+                  ].join(" ")}
+                >
+                  Нет
+                </button>
               </div>
             )}
           </div>
+        </div>
+
+          {readyToProceed ? (
+            <div className="shrink-0 border-t border-gray-200/60 pt-2 sm:pt-2.5" style={{ display: "flex", justifyContent: "center" }}>
+              <button
+                type="button"
+                onClick={isLastTask ? finishTest : handleNextTask}
+                className="transition-[filter] hover:brightness-95 active:brightness-90 sm:min-w-[240px] sm:py-0"
+                style={{
+                  height: 46,
+                  minWidth: 220,
+                  padding: "0 24px",
+                  borderRadius: 999,
+                  background: "#10b981",
+                  color: "#ffffff",
+                  fontWeight: 400,
+                  fontSize: 20,
+                  lineHeight: 1,
+                  border: "0",
+                  cursor: "pointer",
+                }}
+              >
+                {isLastTask ? "Завершить" : "Дальше >"}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

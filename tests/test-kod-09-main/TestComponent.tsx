@@ -18,6 +18,12 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+function formatTime(seconds: number) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+}
+
 export default function TestKod09Main({ config, onComplete }: TestComponentProps) {
   const taskNumbers = useMemo(() => Object.keys(TASKS).map(Number).sort((a, b) => a - b), []);
   const totalWordCount = useMemo(
@@ -43,6 +49,9 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   const [elapsedMs, setElapsedMs] = useState(0);
   const correctCountRef = useRef(0);
   const incorrectCountRef = useRef(0);
+  const [readyToProceed, setReadyToProceed] = useState(false);
+  const [readyForNextWord, setReadyForNextWord] = useState(false);
+  const [nextWordIndex, setNextWordIndex] = useState<number | null>(null);
 
   const startedAtIsoRef = useRef<string>("");
   const elapsedMsRef = useRef(0);
@@ -56,6 +65,22 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   // Without this, we can verify a NEW word using OLD filled cells (race between effects),
   // which looks like: "Правильно!" -> "Неправильно" and breaks stats.
   const skipAutoVerifyRef = useRef(false);
+
+  const finishTest = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setIsTestCompleted(true);
+    const result: TestResult = {
+      testId: config.id,
+      answers: [],
+      totalTime: elapsedMsRef.current,
+      correctCount: correctCountRef.current,
+      incorrectCount: incorrectCountRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
+      completedAt: new Date().toISOString(),
+    };
+    onComplete(result);
+  };
 
   useEffect(() => {
     startedAtIsoRef.current = new Date().toISOString();
@@ -83,15 +108,41 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     firstOutcomeRef.current = {};
     completedRef.current = false;
     setIsTestCompleted(false);
+    setReadyToProceed(false);
+    setReadyForNextWord(false);
+    setNextWordIndex(null);
     startedAtIsoRef.current = new Date().toISOString();
     elapsedMsRef.current = 0;
     setElapsedMs(0);
   }, [taskNo]);
 
+  const isLastTask = taskNo >= (taskNumbers[taskNumbers.length - 1] ?? taskNo);
+
+  const handleNextTask = () => {
+    if (!readyToProceed || isLastTask) return;
+    const currentIndex = taskNumbers.findIndex((n) => n === taskNo);
+    const nextTaskNo = taskNumbers[currentIndex + 1];
+    if (nextTaskNo !== undefined) setTaskNo(nextTaskNo);
+  };
+
+  const handleFinishAfterSuccess = () => {
+    if (!readyToProceed || !isLastTask) return;
+    finishTest();
+  };
+
+  const handleNextWord = () => {
+    if (!readyForNextWord || nextWordIndex === null) return;
+    setReadyForNextWord(false);
+    setNextWordIndex(null);
+    setSelectedWordIndex(nextWordIndex);
+  };
+
   useEffect(() => {
     if (!selectedWord) return;
     // switching word: block auto-verify until cells are truly reset
     skipAutoVerifyRef.current = true;
+    setReadyForNextWord(false);
+    setNextWordIndex(null);
     setCells1(new Array(selectedWord.original.length).fill(null));
     setCells2(new Array(selectedWord.original.length).fill(null));
     setSelectedLetterIndex(null);
@@ -137,6 +188,9 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
 
   const norm = (s: string) => String(s ?? "").trim().toLowerCase();
   const verifyNow = (wordIdx: number, w: WordPair, c1: string[], c2?: string[]) => {
+    setReadyForNextWord(false);
+    setNextWordIndex(null);
+
     const user1 = c1.join("").trim();
     const user2 = c2?.join("").trim();
     const corrects = Array.isArray(w.correct) ? w.correct : [w.correct];
@@ -165,29 +219,23 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
 
         const allDone = words.every((_, idx) => nextCompleted.has(idx));
         if (allDone) {
-          if (!completedRef.current) {
-            completedRef.current = true;
-            setIsTestCompleted(true);
-            const result: TestResult = {
-              testId: config.id,
-              answers: [],
-              totalTime: elapsedMsRef.current,
-              correctCount: correctCountRef.current,
-              incorrectCount: incorrectCountRef.current,
-              startedAt: startedAtIsoRef.current || new Date().toISOString(),
-              completedAt: new Date().toISOString(),
-            };
-            onComplete(result);
-          }
           setSelectedWordIndex(null);
+          setReadyToProceed(true);
+          setReadyForNextWord(false);
+          setNextWordIndex(null);
           setIsVerifying(false);
           setVerification(null);
           return;
         }
 
-        // move to next incomplete
+        // Wait for manual confirmation before moving to the next incomplete word.
         const nextIdx = words.findIndex((_, idx) => idx !== wordIdx && !nextCompleted.has(idx));
-        setSelectedWordIndex(nextIdx === -1 ? null : nextIdx);
+        setVerification(null);
+        setIsVerifying(false);
+        setReadyForNextWord(nextIdx !== -1);
+        setNextWordIndex(nextIdx === -1 ? null : nextIdx);
+        setSelectedLetterIndex(null);
+        return;
       } else {
         // reset fields but keep selection
         setCells1(new Array(w.original.length).fill(null));
@@ -201,6 +249,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
 
   useEffect(() => {
     if (isVerifying) return;
+    if (readyForNextWord || readyToProceed) return;
     if (!selectedWord || selectedWordIndex === null) return;
     if (skipAutoVerifyRef.current) return;
 
@@ -217,10 +266,21 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
 
     if (!canVerifySingle) return;
     verifyNow(selectedWordIndex, selectedWord, cells1 as string[]);
-  }, [canVerifySingle, canVerifyMulti, cells1, cells2, isVerifying, selectedWord, selectedWordIndex, taskNo]);
+  }, [
+    canVerifySingle,
+    canVerifyMulti,
+    cells1,
+    cells2,
+    isVerifying,
+    readyForNextWord,
+    readyToProceed,
+    selectedWord,
+    selectedWordIndex,
+    taskNo,
+  ]);
 
   const onCellClick = (field: 1 | 2, cellIndex: number) => {
-    if (!selectedWord || isVerifying) return;
+    if (!selectedWord || isVerifying || readyToProceed || readyForNextWord) return;
 
     const cells = field === 1 ? cells1 : cells2;
     const setCells = field === 1 ? setCells1 : setCells2;
@@ -241,7 +301,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   };
 
   const fillCorrect = () => {
-    if (!selectedWord || selectedWordIndex === null || isVerifying) return;
+    if (!selectedWord || selectedWordIndex === null || isVerifying || readyToProceed || readyForNextWord) return;
     const corrects = Array.isArray(selectedWord.correct) ? selectedWord.correct : [selectedWord.correct];
     const a = corrects[0] ?? "";
     const b = corrects.find((x) => x !== a) ?? corrects[1] ?? a;
@@ -251,7 +311,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   };
 
   const fillRandom = () => {
-    if (!selectedWord || isVerifying) return;
+    if (!selectedWord || isVerifying || readyToProceed || readyForNextWord) return;
     const letters = shuffle(selectedWord.original.split(""));
     setCells1(letters.map((ch) => ch));
     setCells2(selectedWord.multiAnagram ? shuffle(selectedWord.original.split("")).map((ch) => ch) : []);
@@ -268,23 +328,20 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     totalSteps: totalWordCount,
     fillRandom,
     fillCorrect,
-    submitCurrent: () => {},
+    submitCurrent: () => {
+      if (readyForNextWord) {
+        handleNextWord();
+        return;
+      }
+      if (!readyToProceed) return;
+      if (isLastTask) {
+        finishTest();
+        return;
+      }
+      handleNextTask();
+    },
     disabled: isVerifying,
   });
-
-  const headerBox: CSSProperties = {
-    background: "#ffffff",
-    borderRadius: 16,
-    border: "1px solid #e5e7eb",
-    padding: 16,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-    marginBottom: 16,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 16,
-    flexWrap: "wrap",
-  };
 
   const tile: CSSProperties = {
     width: 56,
@@ -340,46 +397,58 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   }
 
   return (
-    <div style={{ padding: 24, maxWidth: 1200, margin: "0 auto" }}>
-      <div style={headerBox}>
-        <div style={{ width: "100%", fontSize: 20, fontWeight: 900, color: "#0f172a" }}>
-          {config.name}
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontWeight: 900, color: "#0f172a" }}>Анаграммы</div>
-          <div style={{ width: 1, height: 22, background: "#e5e7eb" }} />
-          <div style={{ fontFamily: "monospace", fontWeight: 900, color: "#0f172a" }}>
-            ⏱ {Math.floor(elapsedMs / 1000)}с
+    <div className="min-h-screen bg-gray-50">
+      <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
           </div>
-          <div style={{ width: 1, height: 22, background: "#e5e7eb" }} />
-          <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 900, color: "#0f172a" }}>
-            Уровень:
+
+          <div className="flex flex-wrap items-center gap-3">
             <select
               value={taskNo}
               onChange={(e) => setTaskNo(Number(e.target.value))}
-              disabled={isVerifying}
-              style={{ padding: "8px 10px", borderRadius: 10, border: "1px solid #e5e7eb", fontWeight: 900 }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор задания"
+              disabled={isVerifying || readyToProceed || readyForNextWord}
             >
               {taskNumbers.map((n) => (
                 <option key={n} value={n}>
-                  {n}
+                  Задание {n}
                 </option>
               ))}
             </select>
-          </label>
-        </div>
+            <div className="text-lg font-semibold">
+              Задание {taskNo} из {taskNumbers.length}
+            </div>
+          </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontWeight: 900, color: "#10b981" }}>Верно: {correctCount}</div>
-          <div style={{ fontWeight: 900, color: "#ef4444" }}>Ошибок: {incorrectCount}</div>
-          <div style={{ fontWeight: 900, color: "#64748b" }}>
-            Готово: {completedWords.size} / {words.length}
+          <div className="flex items-center gap-4">
+            <span className="font-semibold text-green-600">✓ {correctCount}</span>
+            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+            <span className="font-mono">{formatTime(Math.floor(elapsedMs / 1000))}</span>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+              disabled={isVerifying}
+            >
+              Завершить тест
+            </button>
           </div>
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 16 }}>
-        <div
+      <div style={{ padding: "0 24px 24px", maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+            Составьте анаграмму
+          </div>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 16 }}>
+          <div
           style={{
             borderRadius: 16,
             border: "1px solid #e5e7eb",
@@ -388,38 +457,38 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
             boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
             height: "fit-content",
           }}
-        >
-          <div style={{ fontWeight: 900, color: "#0f172a", marginBottom: 10 }}>Слова</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {words.map((w, idx) => {
-              const done = completedWords.has(idx);
-              const active = selectedWordIndex === idx;
-              return (
-                <button
-                  key={`${taskNo}-${idx}`}
-                  type="button"
-                  onClick={() => (!done ? setSelectedWordIndex(idx) : undefined)}
-                  disabled={done || isVerifying}
-                  style={{
-                    padding: "12px 14px",
-                    borderRadius: 14,
-                    border: active ? "2px solid #00CED1" : "2px solid #e5e7eb",
-                    background: done ? "#10b981" : active ? "#e6fffe" : "#f8fafc",
-                    color: done ? "#ffffff" : "#0f172a",
-                    fontWeight: 900,
-                    fontSize: 18,
-                    cursor: done || isVerifying ? "not-allowed" : "pointer",
-                    opacity: done ? 0.9 : 1,
-                  }}
-                >
-                  {w.original}
-                </button>
-              );
-            })}
+          >
+            <div style={{ fontWeight: 900, color: "#0f172a", marginBottom: 10 }}>Слова</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {words.map((w, idx) => {
+                const done = completedWords.has(idx);
+                const active = selectedWordIndex === idx;
+                return (
+                  <button
+                    key={`${taskNo}-${idx}`}
+                    type="button"
+                  onClick={() => (!done && !readyToProceed && !readyForNextWord ? setSelectedWordIndex(idx) : undefined)}
+                  disabled={done || isVerifying || readyToProceed || readyForNextWord}
+                    style={{
+                      padding: "12px 14px",
+                      borderRadius: 14,
+                      border: active ? "2px solid #00CED1" : "2px solid #e5e7eb",
+                      background: done ? "#10b981" : active ? "#e6fffe" : "#f8fafc",
+                      color: done ? "#ffffff" : "#0f172a",
+                      fontWeight: 900,
+                      fontSize: 18,
+                      cursor: done || isVerifying ? "not-allowed" : "pointer",
+                      opacity: done ? 0.9 : 1,
+                    }}
+                  >
+                    {w.original}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        <div
+          <div
           style={{
             borderRadius: 16,
             border: "1px solid #e5e7eb",
@@ -427,12 +496,12 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
             padding: 16,
             boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
           }}
-        >
-          {selectedWord ? (
-            <>
-              <div style={{ textAlign: "center", color: "#64748b", fontWeight: 800, marginBottom: 12 }}>
-                Переставьте буквы так, чтобы получилось слово (или два слова)
-              </div>
+          >
+            {selectedWord ? (
+              <>
+                <div style={{ textAlign: "center", color: "#64748b", fontWeight: 800, marginBottom: 12 }}>
+                  Переставьте буквы так, чтобы получилось слово (или два слова)
+                </div>
 
               <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
                 {selectedWord.original.split("").map((ch, idx) => (
@@ -440,7 +509,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
                     key={idx}
                     type="button"
                     onClick={() => setSelectedLetterIndex(idx)}
-                    disabled={isVerifying}
+                    disabled={isVerifying || readyToProceed || readyForNextWord}
                     style={selectedLetterIndex === idx ? tileActive : tile}
                   >
                     {ch}
@@ -455,7 +524,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
                       key={idx}
                       type="button"
                       onClick={() => onCellClick(1, idx)}
-                      disabled={isVerifying}
+                      disabled={isVerifying || readyToProceed || readyForNextWord}
                       style={{
                         ...tile,
                         background: ch ? "#e6fffe" : "#f1f5f9",
@@ -474,7 +543,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
                         key={idx}
                         type="button"
                         onClick={() => onCellClick(2, idx)}
-                        disabled={isVerifying}
+                        disabled={isVerifying || readyToProceed || readyForNextWord}
                         style={{
                           ...tile,
                           background: ch ? "#e6fffe" : "#f1f5f9",
@@ -497,14 +566,90 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
                   )}
                 </div>
               )}
-            </>
-          ) : (
-            <div style={{ textAlign: "center", color: "#64748b", fontWeight: 800, padding: 30 }}>
-              Выберите слово слева
-            </div>
-          )}
+
+              {readyForNextWord && (
+                <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+                  <button
+                    type="button"
+                    onClick={handleNextWord}
+                    className="transition-[filter] hover:brightness-95 active:brightness-90"
+                    style={{
+                      height: 50,
+                      minWidth: 240,
+                      padding: "0 28px",
+                      borderRadius: 999,
+                      background: "#10b981",
+                      color: "#ffffff",
+                      fontWeight: 400,
+                      fontSize: 24,
+                      lineHeight: 1,
+                      border: "0",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Далее
+                  </button>
+                </div>
+              )}
+              </>
+            ) : (
+              <div style={{ textAlign: "center", color: "#64748b", fontWeight: 800, padding: 30 }}>
+                Выберите слово слева
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      {readyToProceed && !isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={handleNextTask}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Дальше &gt;
+          </button>
+        </div>
+      )}
+
+      {readyToProceed && isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={handleFinishAfterSuccess}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Завершить
+          </button>
+        </div>
+      )}
     </div>
   );
 }

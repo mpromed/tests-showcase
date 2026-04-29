@@ -11,6 +11,23 @@ function formatTime(ms: number) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
+function wordTypography(word: string) {
+  const len = (word ?? "").length;
+  const letterSpacingEm =
+    len <= 3 ? 0.30 :
+    len <= 4 ? 0.22 :
+    len <= 5 ? 0.15 :
+    len <= 6 ? 0.11 :
+    len <= 8 ? 0.08 : 0.06;
+
+  const fontSizeClass =
+    len <= 4 ? "text-[2.75rem]" :
+    len <= 6 ? "text-[2.25rem]" :
+    len <= 8 ? "text-[2rem]" : "text-[1.75rem]";
+
+  return { letterSpacingEm, fontSizeClass };
+}
+
 export default function Test13Main({ config, onComplete }: TestComponentProps) {
   const [level, setLevel] = useState<1 | 2 | 3>(1);
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
@@ -147,7 +164,11 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
             <p className="text-gray-600 mb-4">
               Верных: {correctAnswers} · Неверных: {incorrectAnswers} · Время: {formatTime(elapsedMs)}
             </p>
-            <button type="button" onClick={finishTest} className="rounded-xl bg-indigo-600 px-6 py-3 text-white hover:bg-indigo-700">
+            <button
+              type="button"
+              onClick={finishTest}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+            >
               Завершить тест
             </button>
           </div>
@@ -202,7 +223,11 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
             <span className="font-semibold text-green-600">✓ {correctAnswers}</span>
             <span className="font-semibold text-red-600">✗ {incorrectAnswers}</span>
             <span className="font-mono">{formatTime(elapsedMs)}</span>
-            <button type="button" onClick={finishTest} className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+            <button
+              type="button"
+              onClick={finishTest}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+            >
               Завершить тест
             </button>
           </div>
@@ -250,8 +275,17 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                   <div className="mt-4 flex justify-center">
                     {wordStates[wordIndex] === "correct" ? (
                       <div className="inline-flex h-16 w-full max-w-[420px] items-center justify-center rounded-2xl border-2 border-green-500 bg-green-50 px-6">
-                        <span className="text-4xl font-medium tracking-[0.35em] text-slate-900">
-                          {correctedWords[wordIndex]?.split("").join(" ") ?? ""}
+                        <span
+                          className={[
+                            "w-full text-center font-medium text-slate-900",
+                            "whitespace-nowrap leading-tight",
+                            wordTypography(correctedWords[wordIndex] ?? "").fontSizeClass,
+                          ].join(" ")}
+                          style={{
+                            letterSpacing: `${wordTypography(correctedWords[wordIndex] ?? "").letterSpacingEm}em`,
+                          }}
+                        >
+                          {correctedWords[wordIndex] ?? ""}
                         </span>
                       </div>
                     ) : (
@@ -299,17 +333,19 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                 <button
                   type="button"
                   onClick={isLastTask ? finishTest : handleNextTask}
+                  className="transition-[filter] hover:brightness-95 active:brightness-90"
                   style={{
                     height: 50,
                     minWidth: 240,
                     padding: "0 28px",
                     borderRadius: 999,
-                    background: "#7dd3fc",
+                    background: "#10b981",
                     color: "#ffffff",
                     fontWeight: 400,
                     fontSize: 24,
                     lineHeight: 1,
                     border: "0",
+                    cursor: "pointer",
                   }}
                 >
                   {isLastTask ? "Завершить" : "Дальше >"}

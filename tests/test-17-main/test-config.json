@@ -1,7 +1,7 @@
 {
     "id":  "test-17-main",
     "seqNum":  8,
-    "category":  "1.2",
+    "category":  "1.1",
     "estimatedTime":  360,
     "difficulty":  "medium",
     "name":  "Вставь слог в слово",

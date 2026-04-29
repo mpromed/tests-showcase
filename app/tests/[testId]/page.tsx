@@ -19,8 +19,18 @@ export default function TestPage() {
   const seqNum =
     typeof (test.config as any)?.seqNum === "number" ? (test.config as any).seqNum : null;
 
+  const stripLeadingSeqPrefix = (name: string) => name.replace(/^\d+\.\s+/, "");
+
   // For the first five tests we intentionally do NOT show the seqNum prefix in the in-test headers.
-  const shouldPrefixName = typeof seqNum === "number" && seqNum > 5;
+  const shouldNeverPrefixInHeader = new Set([
+    "test-15-main",
+    "test-31-main",
+    "test-17-main",
+    "test-code-08-main",
+    "test-code-dei",
+  ]).has(testId);
+
+  const shouldPrefixName = typeof seqNum === "number" && seqNum > 5 && !shouldNeverPrefixInHeader;
 
   const originalName = String(test.config.name ?? "");
   const prefixedName =
@@ -30,10 +40,7 @@ export default function TestPage() {
         ? `${seqNum}. ${originalName}`
         : originalName;
 
-  const unprefixedName =
-    typeof seqNum === "number" && originalName.startsWith(`${seqNum}. `)
-      ? originalName.slice(`${seqNum}. `.length)
-      : originalName;
+  const unprefixedName = stripLeadingSeqPrefix(originalName);
 
   const config =
     typeof seqNum === "number"

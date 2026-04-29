@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { TestComponentProps, TestResult } from "../shared/TestInterface";
 import { useTestDebugShortcuts } from "../shared/useTestDebugShortcuts";
 import { useTestAutoRun } from "../shared/useTestAutoRun";
@@ -26,12 +26,25 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+function formatTime(seconds: number) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+}
+
+/** Отображение слова строчными (данные и состояние могут быть с заглавной). */
+function displayWordLower(word: string) {
+  return String(word ?? "").toLowerCase();
+}
+
 export default function TestKod07Main({ config, onComplete }: TestComponentProps) {
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const [placed, setPlaced] = useState<Placed[]>([]);
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [isChecking, setIsChecking] = useState(false);
+  /** Все слоты верны; ждём «Дальше» / «Завершить». */
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
@@ -49,6 +62,21 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
   const exercise: Exercise = exercises[currentExerciseIndex]!;
   const words = useMemo(() => shuffle(exercise.allWords), [exercise.id]);
 
+  const finishTest = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    const result: TestResult = {
+      testId: config.id,
+      answers: [],
+      totalTime: elapsedMsRef.current,
+      correctCount: correctCountRef.current,
+      incorrectCount: incorrectCountRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
+      completedAt: new Date().toISOString(),
+    };
+    onComplete(result);
+  };
+
   useEffect(() => {
     startedAtIsoRef.current = new Date().toISOString();
     elapsedMsRef.current = 0;
@@ -59,13 +87,16 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
     return () => window.clearInterval(t);
   }, []);
 
-  useEffect(() => {
-    // reset exercise UI
+  useLayoutEffect(() => {
+    // Сброс до отрисовки, чтобы не сработала автопроверка со слотами прошлого задания
     setPlaced([]);
     setSelectedWord(null);
     setAttempt(0);
     setIsChecking(false);
+    setReadyToProceed(false);
   }, [currentExerciseIndex]);
+
+  const isLastTask = currentExerciseIndex >= exercises.length - 1;
 
   const slotKey = (exerciseId: number, verbIndex: number, slotIndex: SlotIndex) =>
     `${exerciseId}:${verbIndex}:${slotIndex}`;
@@ -96,7 +127,7 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
   }, [words, placed]);
 
   const placeIntoSlot = (verbIndex: number, slotIndex: SlotIndex) => {
-    if (!selectedWord || isChecking) return;
+    if (!selectedWord || isChecking || readyToProceed) return;
     if (isSlotFilled(verbIndex, slotIndex)) return;
 
     setPlaced((prev) => [...prev, { word: selectedWord, verbIndex, slotIndex, status: "pending" }]);
@@ -104,12 +135,12 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
   };
 
   const removePlaced = (verbIndex: number, slotIndex: SlotIndex) => {
-    if (isChecking) return;
+    if (isChecking || readyToProceed) return;
     setPlaced((prev) => prev.filter((p) => !(p.verbIndex === verbIndex && p.slotIndex === slotIndex)));
   };
 
   const check = () => {
-    if (isChecking) return;
+    if (isChecking || readyToProceed) return;
     if (!allSlotsFilled) return;
     setIsChecking(true);
 
@@ -130,22 +161,7 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
     if (allCorrect) {
       window.setTimeout(() => {
         setIsChecking(false);
-        if (currentExerciseIndex < exercises.length - 1) {
-          setCurrentExerciseIndex((i) => i + 1);
-          return;
-        }
-        if (completedRef.current) return;
-        completedRef.current = true;
-        const result: TestResult = {
-          testId: config.id,
-          answers: [],
-          totalTime: elapsedMsRef.current,
-          correctCount: correctCountRef.current,
-          incorrectCount: incorrectCountRef.current,
-          startedAt: startedAtIsoRef.current || new Date().toISOString(),
-          completedAt: new Date().toISOString(),
-        };
-        onComplete(result);
+        setReadyToProceed(true);
       }, 1000);
       return;
     }
@@ -156,25 +172,40 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
     // retry flow: keep correct, clear incorrect; no new stats on retries
     window.setTimeout(() => {
       if (nextAttempt >= 3) {
-        // help mode: keep only correct and leave user with only missing correct words
-        const kept = checked.filter((p) => p.status === "correct");
-        setPlaced(kept.map((p) => ({ ...p, status: "pending" })));
+        // После 3-й попытки не очищаем слоты: все слова остаются с результатами проверки
+        setPlaced(checked);
         setIsChecking(false);
         setSelectedWord(null);
         return;
       }
 
-      setPlaced((prev) =>
-        prev.filter((p) => p.status === "correct").map((p) => ({ ...p, status: "pending" })),
-      );
+      setPlaced((prev) => prev.filter((p) => p.status === "correct"));
       setIsChecking(false);
       setSelectedWord(null);
     }, 1000);
   };
 
+  useEffect(() => {
+    if (!allSlotsFilled || isChecking || readyToProceed) return;
+    // Есть непроверенные слова (новые в пустые слоты); уже верные остаются со status "correct"
+    if (!placed.some((p) => p.status === "pending")) return;
+    check();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allSlotsFilled, isChecking, readyToProceed, placed, exercise.id, currentExerciseIndex]);
+
+  const handleNextExercise = () => {
+    if (!readyToProceed || isLastTask) return;
+    setCurrentExerciseIndex((i) => i + 1);
+  };
+
+  const handleFinishAfterSuccess = () => {
+    if (!readyToProceed || !isLastTask) return;
+    finishTest();
+  };
+
   // dev shortcuts
   const fillCorrect = () => {
-    if (isChecking) return;
+    if (isChecking || readyToProceed) return;
     const next: Placed[] = [];
     for (let vi = 0; vi < exercise.verbs.length; vi++) {
       const [a, b] = exercise.verbs[vi]!.correctWords;
@@ -186,7 +217,7 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
   };
 
   const fillRandom = () => {
-    if (isChecking) return;
+    if (isChecking || readyToProceed) return;
     const pool = shuffle(exercise.allWords);
     const next: Placed[] = [];
     let idx = 0;
@@ -199,7 +230,7 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
   };
 
   useTestDebugShortcuts({
-    disabled: isChecking,
+    disabled: isChecking || readyToProceed,
     onFillRandom: fillRandom,
     onFillCorrect: fillCorrect,
     allowWhenTyping: true,
@@ -208,71 +239,73 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
     totalSteps: exercises.length,
     fillRandom,
     fillCorrect,
-    submitCurrent: check,
+    submitCurrent: () => {
+      if (readyToProceed) {
+        if (currentExerciseIndex < exercises.length - 1) {
+          setCurrentExerciseIndex((i) => i + 1);
+          setReadyToProceed(false);
+        } else {
+          finishTest();
+        }
+        return;
+      }
+      check();
+    },
     disabled: isChecking,
   });
 
-  const headerBox: CSSProperties = {
-    background: "#ffffff",
-    borderRadius: 16,
-    border: "1px solid #e5e7eb",
-    padding: 16,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-    marginBottom: 16,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 16,
-    flexWrap: "wrap",
-  };
-
   return (
-    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-      <div style={headerBox}>
-        <div style={{ width: "100%", fontSize: 20, fontWeight: 900, color: "#0f172a" }}>{config.name}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ fontWeight: 900, color: "#0f172a" }}>Словосочетания (действия)</div>
-          <div style={{ width: 1, height: 22, background: "#e5e7eb" }} />
-          <div style={{ fontFamily: "monospace", fontWeight: 900, color: "#0f172a" }}>
-            ⏱ {Math.floor(elapsedMs / 1000)}с
+    <div className="min-h-screen bg-gray-50">
+      <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              value={currentExerciseIndex}
+              onChange={(e) =>
+                setCurrentExerciseIndex(
+                  Math.max(0, Math.min(exercises.length - 1, Number(e.target.value))),
+                )
+              }
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор задания"
+              disabled={isChecking || readyToProceed}
+            >
+              {exercises.map((_, idx) => (
+                <option key={idx} value={idx}>
+                  Задание {idx + 1}
+                </option>
+              ))}
+            </select>
+            <div className="text-lg font-semibold">
+              Задание {currentExerciseIndex + 1} из {exercises.length}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="font-semibold text-green-600">✓ {correctCount}</span>
+            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+            <span className="font-mono">{formatTime(Math.floor(elapsedMs / 1000))}</span>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+              disabled={isChecking || readyToProceed}
+            >
+              Завершить тест
+            </button>
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontWeight: 900, color: "#10b981" }}>Верно: {correctCount}</div>
-          <div style={{ fontWeight: 900, color: "#ef4444" }}>Ошибок: {incorrectCount}</div>
-          <div
-            style={{
-              padding: "8px 12px",
-              borderRadius: 10,
-              border: "1px solid #e5e7eb",
-              background: "#ffffff",
-              fontWeight: 900,
-            }}
-          >
-            Задание {exercise.id} / {exercises.length}
+
+        <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+            Составьте словосочетания
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              // soft reset exercise
-              setPlaced([]);
-              setSelectedWord(null);
-              setAttempt(0);
-              setIsChecking(false);
-            }}
-            style={{
-              padding: "10px 12px",
-              borderRadius: 10,
-              border: "1px solid #e5e7eb",
-              background: "#ffffff",
-              fontWeight: 900,
-              cursor: "pointer",
-            }}
-          >
-            Сброс
-          </button>
         </div>
-      </div>
 
       <div
         style={{
@@ -295,105 +328,203 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
               key={w}
               type="button"
               onClick={() => setSelectedWord((prev) => (prev === w ? null : w))}
-              disabled={isChecking}
+              disabled={isChecking || readyToProceed}
               style={{
                 padding: "10px 14px",
-                borderRadius: 14,
-                border: active ? "2px solid #00CED1" : "2px solid #e5e7eb",
-                background: active ? "#e6fffe" : "#f8fafc",
-                fontWeight: 900,
+                borderRadius: 10,
+                border: active ? "1px solid #9CA3AF" : "1px solid #D1D5DB",
+                background: "#F8F9FA",
+                fontWeight: 500,
                 fontSize: 16,
-                cursor: isChecking ? "default" : "pointer",
-                transform: active ? "translateY(-1px)" : "none",
+                cursor: isChecking || readyToProceed ? "default" : "pointer",
                 transition: "all 0.15s ease",
               }}
             >
-              {w}
+              {displayWordLower(w)}
             </button>
           );
         })}
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+          gap: 16,
+        }}
+      >
         {exercise.verbs.map((v, vi) => {
           const slot0 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 0) ?? null;
           const slot1 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 1) ?? null;
+
+          const cardShellStyle = (): CSSProperties => {
+            const base: CSSProperties = {
+              borderRadius: 16,
+              padding: 16,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.07)",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "stretch",
+              gap: 16,
+              minHeight: 160,
+            };
+            if (slot0?.status === "incorrect" || slot1?.status === "incorrect") {
+              return { ...base, border: "1px solid #FF0000", background: "#FFEEEE" };
+            }
+            if (slot0?.status === "correct" && slot1?.status === "correct") {
+              return { ...base, border: "1px solid #10B981", background: "#ECFDF5" };
+            }
+            return { ...base, border: "1px solid #e5e7eb", background: "#ffffff" };
+          };
+
           const slotStyle = (slot: Placed | null): CSSProperties => {
             const base: CSSProperties = {
-              minHeight: 52,
-              borderRadius: 12,
-              border: "2px dashed #cbd5e1",
-              background: "#f8fafc",
+              minHeight: 48,
+              borderRadius: 10,
+              border: "1px solid #D1D5DB",
+              background: "#F8F9FA",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: "8px 10px",
-              cursor: isChecking ? "default" : "pointer",
-              fontWeight: 900,
+              padding: "8px 12px",
+              cursor: isChecking || readyToProceed ? "default" : "pointer",
+              fontWeight: 500,
+              fontSize: 16,
               color: "#0f172a",
               userSelect: "none",
               transition: "all 0.15s ease",
+              lineHeight: 1.2,
+              textAlign: "center",
             };
-            if (slot?.status === "correct") return { ...base, border: "2px solid #10b981", background: "#ecfdf5" };
-            if (slot?.status === "incorrect") return { ...base, border: "2px solid #ef4444", background: "#fef2f2" };
-            if (slot?.word) return { ...base, border: "2px solid #00CED1", background: "#e6fffe" };
+            if (slot?.status === "correct") {
+              return { ...base, border: "1px solid #DBDBDB", background: "#BDFBDE", fontWeight: 500 };
+            }
+            if (slot?.status === "incorrect") {
+              return { ...base, border: "1px solid #DBDBDB", background: "#FFD6D6", fontWeight: 500 };
+            }
             return base;
           };
 
+          const verbBoxStyle: CSSProperties = {
+            flex: "0 0 50%",
+            width: "50%",
+            maxWidth: "50%",
+            boxSizing: "border-box",
+            height: "30%",
+            minHeight: 44,
+            alignSelf: "center",
+            borderRadius: 12,
+            border: "1px solid #c7d2fe",
+            background: "#e0f2fe",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "8px 10px",
+            fontWeight: 400,
+            fontSize: 14,
+            lineHeight: 1.25,
+            color: "#0f172a",
+            textAlign: "center",
+            textTransform: "uppercase",
+            overflow: "hidden",
+          };
+
           return (
-            <div
-              key={vi}
-              style={{
-                borderRadius: 16,
-                border: "1px solid #e5e7eb",
-                background: "#ffffff",
-                padding: 14,
-                boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
-                display: "grid",
-                gridTemplateColumns: "180px 1fr 1fr",
-                gap: 12,
-                alignItems: "center",
-              }}
-            >
-              <div style={{ fontWeight: 900, color: "#111827" }}>{v.verb}</div>
+            <div key={vi} style={cardShellStyle()}>
+              <div style={verbBoxStyle}>{v.verb}</div>
               <div
-                onClick={() => (slot0 ? removePlaced(vi, 0) : placeIntoSlot(vi, 0))}
-                style={slotStyle(slot0)}
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 10,
+                  justifyContent: "center",
+                }}
               >
-                {slot0?.word ?? "—"}
-              </div>
-              <div
-                onClick={() => (slot1 ? removePlaced(vi, 1) : placeIntoSlot(vi, 1))}
-                style={slotStyle(slot1)}
-              >
-                {slot1?.word ?? "—"}
+                <div
+                  onClick={() => (slot0 ? removePlaced(vi, 0) : placeIntoSlot(vi, 0))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      slot0 ? removePlaced(vi, 0) : placeIntoSlot(vi, 0);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  style={slotStyle(slot0)}
+                >
+                  {displayWordLower(slot0?.word ?? "")}
+                </div>
+                <div
+                  onClick={() => (slot1 ? removePlaced(vi, 1) : placeIntoSlot(vi, 1))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      slot1 ? removePlaced(vi, 1) : placeIntoSlot(vi, 1);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  style={slotStyle(slot1)}
+                >
+                  {displayWordLower(slot1?.word ?? "")}
+                </div>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
-        <button
-          type="button"
-          onClick={check}
-          disabled={!allSlotsFilled || isChecking}
-          style={{
-            padding: "12px 18px",
-            borderRadius: 12,
-            border: "1px solid rgba(0, 206, 209, 0.55)",
-            background:
-              !allSlotsFilled || isChecking
-                ? "linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%)"
-                : "linear-gradient(180deg, #22e3e5 0%, #00ced1 55%, #00b6bc 100%)",
-            color: !allSlotsFilled || isChecking ? "#475569" : "#ffffff",
-            fontWeight: 900,
-            cursor: !allSlotsFilled || isChecking ? "not-allowed" : "pointer",
-            boxShadow: !allSlotsFilled || isChecking ? "none" : "0 10px 22px rgba(0, 206, 209, 0.20)",
-          }}
-        >
-          Проверить
-        </button>
+        {readyToProceed && !isLastTask && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleNextExercise}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Дальше &gt;
+            </button>
+          </div>
+        )}
+
+        {readyToProceed && isLastTask && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleFinishAfterSuccess}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Завершить
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

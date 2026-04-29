@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { TestComponentProps, TestResult } from "../shared/TestInterface";
 import { useTestDebugShortcuts } from "../shared/useTestDebugShortcuts";
 import { useTestAutoRun } from "../shared/useTestAutoRun";
@@ -18,6 +18,20 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+function formatTime(seconds: number) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+/** Скрываем кнопки банка слева направо: в пропусках ровно столько копий p, сколько вставлено. */
+function isPrefixBankSlotVisible(prefixes: string[], filled: Array<string | null>, pIdx: number) {
+  const p = prefixes[pIdx]!;
+  const rankAmongSame = prefixes.filter((x, j) => j < pIdx && x === p).length;
+  const usedCount = filled.filter((f) => f === p).length;
+  return rankAmongSame >= usedCount;
+}
+
 export default function TestCode08Main({ config, onComplete }: TestComponentProps) {
   const [taskIndex, setTaskIndex] = useState(0);
   const task: PrefixTask = prefixTasks[taskIndex]!;
@@ -29,8 +43,10 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   const [validation, setValidation] = useState<Array<boolean | null>>([]);
   const [attempt, setAttempt] = useState(0);
   const [isValidating, setIsValidating] = useState(false);
-  // Prevent auto-validate from firing during task switches (race between effects).
-  const skipAutoValidateRef = useRef(false);
+  /** Задание проверено, все пропуски верны; ждём «Дальше >» / «Завершить» */
+  const [readyToProceed, setReadyToProceed] = useState(false);
+  /** Попап «всё верно» как в test-02-main */
+  const [feedback, setFeedback] = useState<"correct" | null>(null);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
@@ -44,6 +60,8 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
 
   // One blank = one final outcome based on the FIRST validation.
   const firstOutcomeRef = useRef<Record<string, Outcome>>({});
+  // Не запускать validate сразу после смены задания, пока filled сброшен
+  const skipAutoValidateRef = useRef(false);
 
   useEffect(() => {
     startedAtIsoRef.current = new Date().toISOString();
@@ -55,9 +73,13 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
     return () => window.clearInterval(t);
   }, []);
 
+  const isLastTask = taskIndex >= prefixTasks.length - 1;
+
   useEffect(() => {
     const n = task.sentences.length;
     skipAutoValidateRef.current = true;
+    setReadyToProceed(false);
+    setFeedback(null);
     setFilled(new Array(n).fill(null));
     setLockedCorrect(new Array(n).fill(false));
     setValidation(new Array(n).fill(null));
@@ -85,6 +107,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
 
   const validate = () => {
     if (!allFilled || isValidating) return;
+    if (readyToProceed) return;
     setIsValidating(true);
 
     const norm = (s: string | null) => String(s ?? "").trim().toLowerCase();
@@ -104,25 +127,12 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
     const allCorrect = results.every(Boolean);
 
     if (allCorrect) {
+      setFeedback("correct");
+      window.setTimeout(() => setFeedback(null), 900);
       window.setTimeout(() => {
         setIsValidating(false);
-        if (taskIndex < prefixTasks.length - 1) {
-          setTaskIndex((i) => i + 1);
-          return;
-        }
-        if (completedRef.current) return;
-        completedRef.current = true;
-        const result: TestResult = {
-          testId: config.id,
-          answers: [],
-          totalTime: elapsedMsRef.current,
-          correctCount: correctCountRef.current,
-          incorrectCount: incorrectCountRef.current,
-          startedAt: startedAtIsoRef.current || new Date().toISOString(),
-          completedAt: new Date().toISOString(),
-        };
-        onComplete(result);
-      }, 1000);
+        setReadyToProceed(true);
+      }, 400);
       return;
     }
 
@@ -154,9 +164,14 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
     }, 1000);
   };
 
+  const handleNextTask = () => {
+    if (!readyToProceed) return;
+    if (isLastTask) return;
+    setTaskIndex((i) => i + 1);
+  };
+
   useEffect(() => {
     if (skipAutoValidateRef.current) {
-      // wait until reset is actually applied (all blanks cleared)
       if (filled.length === task.sentences.length && filled.every((v) => v === null)) {
         skipAutoValidateRef.current = false;
       }
@@ -164,10 +179,12 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
     }
     if (!allFilled) return;
     if (isValidating) return;
+    if (readyToProceed) return;
     validate();
-  }, [allFilled, isValidating, filled, taskIndex, task.sentences.length]);
+  }, [allFilled, isValidating, readyToProceed, filled, taskIndex, task.sentences.length]);
 
   const onPrefixClick = (p: string) => {
+    if (readyToProceed) return;
     if (isValidating) return;
     if (selectedBlankIndex !== null) {
       if (lockedCorrect[selectedBlankIndex]) return;
@@ -184,6 +201,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   };
 
   const onBlankClick = (idx: number) => {
+    if (readyToProceed) return;
     if (isValidating) return;
     if (lockedCorrect[idx]) return;
 
@@ -202,6 +220,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   };
 
   const clearBlank = (idx: number) => {
+    if (readyToProceed) return;
     if (isValidating) return;
     if (lockedCorrect[idx]) return;
     setFilled((prev) => {
@@ -212,6 +231,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   };
 
   const fillCorrect = () => {
+    if (readyToProceed) return;
     if (isValidating) return;
     setFilled(task.sentences.map((s) => s.correctPrefix));
     setSelectedPrefix(null);
@@ -220,6 +240,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   };
 
   const fillRandom = () => {
+    if (readyToProceed) return;
     if (isValidating) return;
     const pool = shuffle(task.prefixes);
     setFilled(task.sentences.map((_, idx) => pool[idx % pool.length] ?? null));
@@ -229,7 +250,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
   };
 
   useTestDebugShortcuts({
-    disabled: isValidating,
+    disabled: isValidating || readyToProceed,
     onFillRandom: fillRandom,
     onFillCorrect: fillCorrect,
     allowWhenTyping: true,
@@ -238,48 +259,79 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
     totalSteps: prefixTasks.length,
     fillRandom,
     fillCorrect,
-    submitCurrent: () => {},
+    submitCurrent: () => {
+      if (readyToProceed) handleNextTask();
+      else validate();
+    },
     disabled: isValidating,
   });
 
-  const headerBox: CSSProperties = {
-    background: "#ffffff",
-    borderRadius: 16,
-    border: "1px solid #e5e7eb",
-    padding: 16,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-    marginBottom: 16,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 16,
-    flexWrap: "wrap",
+  const finishTest = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    const result: TestResult = {
+      testId: config.id,
+      answers: [],
+      totalTime: elapsedMsRef.current,
+      correctCount: correctCountRef.current,
+      incorrectCount: incorrectCountRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
+      completedAt: new Date().toISOString(),
+    };
+    onComplete(result);
   };
 
   return (
-    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-      <div style={headerBox}>
-        <div style={{ width: "100%", fontSize: 20, fontWeight: 900, color: "#0f172a" }}>{config.name}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontWeight: 900, color: "#0f172a" }}>Глагол с приставками</div>
-          <div style={{ width: 1, height: 22, background: "#e5e7eb" }} />
-          <div style={{ fontFamily: "monospace", fontWeight: 900, color: "#0f172a" }}>
-            ⏱ {Math.floor(elapsedMs / 1000)}с
+    <div className="min-h-screen bg-gray-50">
+      <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+        {/* Шапка как в test-02-main */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
           </div>
-          <div style={{ width: 1, height: 22, background: "#e5e7eb" }} />
-          <div style={{ fontWeight: 900, color: "#0f172a" }}>
-            Задание {task.id} / {prefixTasks.length}
-          </div>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontWeight: 900, color: "#10b981" }}>Верно: {correctCount}</div>
-          <div style={{ fontWeight: 900, color: "#ef4444" }}>Ошибок: {incorrectCount}</div>
-          <div style={{ fontWeight: 900, color: "#64748b" }}>Попытка: {Math.min(attempt + 1, 3)} / 3</div>
-        </div>
-      </div>
 
-      <div style={{ textAlign: "center", fontSize: 18, fontWeight: 900, color: "#334155", marginBottom: 12 }}>
-        Добавьте приставку к глаголу
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              value={taskIndex}
+              onChange={(e) => setTaskIndex(Math.max(0, Math.min(prefixTasks.length - 1, Number(e.target.value))))}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор задания"
+              disabled={isValidating || readyToProceed}
+            >
+              {prefixTasks.map((t, idx) => (
+                <option key={t.id} value={idx}>
+                  Задание {t.id}
+                </option>
+              ))}
+            </select>
+            <div className="text-lg font-semibold">
+              Задание {task.id} из {prefixTasks.length}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="font-semibold text-green-600">✓ {correctCount}</span>
+            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+            <span className="font-mono">{formatTime(Math.floor(elapsedMs / 1000))}</span>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+              disabled={isValidating}
+            >
+              Завершить тест
+            </button>
+          </div>
+        </div>
+
+      <div style={{ textAlign: "center", marginBottom: 18 }}>
+        <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+          Добавьте приставку к глаголу
+        </div>
+        <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
+          Заполните пропуски в каждом предложении
+        </div>
       </div>
 
       <div
@@ -297,25 +349,25 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
         }}
       >
         {task.prefixes.map((p, pIdx) => {
-          const used = filled.includes(p);
+          if (!isPrefixBankSlotVisible(task.prefixes, filled, pIdx)) return null;
           const active = selectedPrefix === p;
-          const highlight = selectedBlankIndex !== null && !used;
+          const highlight = selectedBlankIndex !== null;
           return (
             <button
               key={`${p}-${pIdx}`}
               type="button"
-              onClick={() => (!used ? onPrefixClick(p) : undefined)}
-              disabled={used || isValidating}
+              onClick={() => onPrefixClick(p)}
+              disabled={isValidating || readyToProceed}
               style={{
                 minWidth: 92,
                 padding: "12px 14px",
                 borderRadius: 14,
                 border: active || highlight ? "2px solid #00CED1" : "2px solid #e5e7eb",
-                background: used ? "#e2e8f0" : active ? "#e6fffe" : "#f8fafc",
+                background: active ? "#e6fffe" : "#f8fafc",
                 fontWeight: 900,
                 fontSize: 18,
-                cursor: used || isValidating ? "not-allowed" : "pointer",
-                opacity: used ? 0.55 : 1,
+                cursor: isValidating || readyToProceed ? "not-allowed" : "pointer",
+                opacity: 1,
                 transition: "all 0.15s ease",
               }}
             >
@@ -359,7 +411,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
               <button
                 type="button"
                 onClick={() => (val ? clearBlank(idx) : onBlankClick(idx))}
-                disabled={isValidating || isLocked}
+                disabled={isValidating || isLocked || readyToProceed}
                 style={{
                   minWidth: 88,
                   padding: "10px 12px",
@@ -368,7 +420,7 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
                   background: val ? "#e6fffe" : "#f1f5f9",
                   fontWeight: 900,
                   fontSize: 18,
-                  cursor: isValidating || isLocked ? "not-allowed" : "pointer",
+                  cursor: isValidating || isLocked || readyToProceed ? "not-allowed" : "pointer",
                   opacity: isLocked ? 0.75 : 1,
                 }}
               >
@@ -379,6 +431,63 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
           );
         })}
       </div>
+
+        {readyToProceed && !isLastTask && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleNextTask}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Дальше &gt;
+            </button>
+          </div>
+        )}
+
+        {readyToProceed && isLastTask && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Завершить
+            </button>
+          </div>
+        )}
+      </div>
+
+      {feedback && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+          <div className="rounded-full bg-green-500 p-8 text-6xl text-white">✓</div>
+        </div>
+      )}
     </div>
   );
 }

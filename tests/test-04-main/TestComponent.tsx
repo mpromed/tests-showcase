@@ -325,7 +325,7 @@ export default function Test04Main({ config, onComplete }: TestComponentProps) {
           <button
             type="button"
             onClick={finishTest}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+            className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
           >
             Завершить тест
           </button>
@@ -483,12 +483,13 @@ export default function Test04Main({ config, onComplete }: TestComponentProps) {
             type="button"
             onClick={handleNextBlock}
             disabled={isChecking}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
             style={{
               height: 50,
               minWidth: 240,
               padding: "0 28px",
               borderRadius: 999,
-              background: "#7dd3fc",
+              background: "#10b981",
               color: "#ffffff",
               fontWeight: 400,
               fontSize: 24,
@@ -509,12 +510,13 @@ export default function Test04Main({ config, onComplete }: TestComponentProps) {
             type="button"
             onClick={finishTest}
             disabled={isChecking}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
             style={{
               height: 50,
               minWidth: 240,
               padding: "0 28px",
               borderRadius: 999,
-              background: "#7dd3fc",
+              background: "#10b981",
               color: "#ffffff",
               fontWeight: 400,
               fontSize: 24,

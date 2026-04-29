@@ -7,4 +7,7 @@ export default createKod06CommonWordTestComponent({
   title: "Распределить слова (признаки)",
   subtitle: "Подберите слова-признаки к существительным.",
   exercises,
+  wordLabelsLayout: "stacked",
+  shellStyle: "test02",
+  stackedCardTheme: "dei",
 });
