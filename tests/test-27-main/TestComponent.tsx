@@ -19,7 +19,8 @@ type WordToken = { id: string; text: string; cat: 0 | 1 | 2 };
 const TASKS = tasksRaw as unknown as TaskDef[];
 const LEVEL_LABELS = ["1", "2", "3"] as const;
 
-function formatTime(totalSeconds: number) {
+function formatTime(ms: number) {
+  const totalSeconds = Math.floor(ms / 1000);
   const mins = Math.floor(totalSeconds / 60);
   const secs = totalSeconds % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
@@ -65,9 +66,9 @@ function buildTokens(taskNumber: number, phrases: PhraseDef[]): WordToken[] {
 }
 
 export default function Test27Main({ config, onComplete }: TestComponentProps) {
-  const [screen, setScreen] = useState<"menu" | "play">("menu");
   const [levelIdx, setLevelIdx] = useState<LevelIndex>(0);
   const [taskIdx, setTaskIdx] = useState(0); // 0..16
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const [slots, setSlots] = useState<SlotState[]>([]);
   const [results, setResults] = useState<ResultState[]>([]);
@@ -75,9 +76,10 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
 
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
   const tokenByIdRef = useRef<Map<string, WordToken>>(new Map());
   const validatedKeyRef = useRef<Set<string>>(new Set());
@@ -107,18 +109,22 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
     setSlots(list.map(() => [null, null, null]));
     setResults(list.map(() => "idle"));
     setSelectedId(null);
+    setReadyToProceed(false);
   }, [task, levelIdx, taskNumber]);
 
   useEffect(() => {
-    if (screen !== "play") return;
     initRound();
-  }, [screen, taskIdx, levelIdx, initRound]);
+  }, [taskIdx, levelIdx, initRound]);
 
   useEffect(() => {
-    if (screen !== "play") return;
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
-  }, [screen]);
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
+  }, []);
 
   function clearValidatedForPhrase(pi: number) {
     const s = validatedKeyRef.current;
@@ -133,10 +139,10 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
   }
@@ -144,7 +150,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
   const allTokens = useMemo(() => buildTokens(taskNumber, phrases), [taskNumber, phrases]);
 
   const bankByCat = useMemo(() => {
-    if (!task || screen !== "play") return [[], [], []] as [WordToken[], WordToken[], WordToken[]];
+    if (!task) return [[], [], []] as [WordToken[], WordToken[], WordToken[]];
     const placed = new Set<string>();
     slots.forEach((row) => row.forEach((id) => id && placed.add(id)));
     const free = allTokens.filter((t) => !placed.has(t.id));
@@ -153,9 +159,10 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
       free.filter((x) => x.cat === 1),
       free.filter((x) => x.cat === 2),
     ] as [WordToken[], WordToken[], WordToken[]];
-  }, [task, allTokens, slots, screen]);
+  }, [task, allTokens, slots]);
 
   function placeToken(phraseIdx: number, slotIdx: 0 | 1 | 2, tokenId: string) {
+    if (readyToProceed) return;
     if (results[phraseIdx] === "ok") return;
     clearValidatedForPhrase(phraseIdx);
     setResults((prev) => {
@@ -177,6 +184,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
   }
 
   function clearSlot(phraseIdx: number, slotIdx: 0 | 1 | 2) {
+    if (readyToProceed) return;
     if (results[phraseIdx] === "ok") return;
     clearValidatedForPhrase(phraseIdx);
     setSlots((prev) => {
@@ -192,6 +200,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
   }
 
   function onSlotClick(phraseIdx: number, slotIdx: 0 | 1 | 2) {
+    if (readyToProceed) return;
     if (results[phraseIdx] === "ok") return;
     const cur = slots[phraseIdx]?.[slotIdx];
     if (selectedId) {
@@ -202,12 +211,12 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
   }
 
   function onBankClick(tok: WordToken) {
+    if (readyToProceed) return;
     setSelectedId((s) => (s === tok.id ? null : tok.id));
   }
 
   // авто-проверка при заполнении 3 секторов
   useEffect(() => {
-    if (screen !== "play") return;
     phrases.forEach((p, pi) => {
       if (results[pi] !== "idle") return;
       const tri = slots[pi];
@@ -221,7 +230,9 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
         string,
       ];
       const ok =
-        texts[0] === p.words[0].word && texts[1] === p.words[1].word && texts[2] === p.words[2].word;
+        texts[0].toLowerCase() === p.words[0].word.toLowerCase() &&
+        texts[1].toLowerCase() === p.words[1].word.toLowerCase() &&
+        texts[2].toLowerCase() === p.words[2].word.toLowerCase();
       setResults((prev) => {
         if (prev[pi] !== "idle") return prev;
         const next = [...prev];
@@ -231,79 +242,23 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
       if (ok) setCorrectCount((c) => c + 1);
       else setIncorrectCount((c) => c + 1);
     });
-  }, [slots, results, phrases, screen]);
+  }, [slots, results, phrases]);
 
   const allOk = results.length > 0 && results.every((r) => r === "ok");
 
-  // авто-переход по заданиям, а после конца уровня — меню
   useEffect(() => {
-    if (screen !== "play" || !allOk) return;
-    const t = window.setTimeout(() => {
-      if (taskIdx < TASKS.length - 1) {
-        setTaskIdx((i) => i + 1);
-      } else {
-        setScreen("menu");
-      }
-    }, 900);
+    if (!allOk) return;
+    const t = window.setTimeout(() => setReadyToProceed(true), 900);
     return () => window.clearTimeout(t);
-  }, [allOk, screen, taskIdx]);
+  }, [allOk]);
 
-  function startLevel(level: LevelIndex) {
-    completedRef.current = false;
-    startedAtRef.current = new Date().toISOString();
-    setSeconds(0);
-    setCorrectCount(0);
-    setIncorrectCount(0);
-    setLevelIdx(level);
-    setTaskIdx(0);
-    setScreen("play");
-  }
+  const isLastTask = taskIdx >= TASKS.length - 1;
 
-  function backToMenu() {
-    setScreen("menu");
-  }
-
-  if (screen === "menu") {
-    return (
-      <div className="min-h-screen bg-sky-50 p-4 md:p-8">
-        <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow md:p-10">
-          <h1 className="mb-2 text-center text-3xl font-extrabold text-sky-900 md:text-4xl">
-            {config.name}
-          </h1>
-          <p className="mb-8 text-center text-base text-slate-600 md:text-lg">
-            Выберите уровень сложности
-          </p>
-
-          <div className="grid gap-4">
-            <button
-              type="button"
-              onClick={() => startLevel(0)}
-              className="rounded-3xl bg-emerald-500 px-6 py-6 text-2xl font-extrabold text-white shadow hover:bg-emerald-600"
-            >
-              1 уровень
-              <div className="mt-1 text-base font-semibold opacity-90">2 фразы</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => startLevel(1)}
-              className="rounded-3xl bg-indigo-500 px-6 py-6 text-2xl font-extrabold text-white shadow hover:bg-indigo-600"
-            >
-              2 уровень
-              <div className="mt-1 text-base font-semibold opacity-90">3 фразы</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => startLevel(2)}
-              className="rounded-3xl bg-orange-500 px-6 py-6 text-2xl font-extrabold text-white shadow hover:bg-orange-600"
-            >
-              3 уровень
-              <div className="mt-1 text-base font-semibold opacity-90">4 фразы</div>
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const handleNextTask = () => {
+    if (!readyToProceed) return;
+    if (isLastTask) return;
+    setTaskIdx((i) => Math.min(TASKS.length - 1, i + 1));
+  };
 
   if (!task) return null;
 
@@ -311,20 +266,33 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
     <div className="min-h-screen bg-gray-50 p-3 md:p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={backToMenu}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
+            <select
+              value={levelIdx + 1}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                const nextIdx = (Math.max(1, Math.min(3, Math.trunc(next))) - 1) as LevelIndex;
+                setLevelIdx(nextIdx);
+                setTaskIdx(0);
+              }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор уровня"
+              disabled={readyToProceed}
             >
-              ← Вернуться назад
-            </button>
+              <option value={1}>Уровень 1</option>
+              <option value={2}>Уровень 2</option>
+              <option value={3}>Уровень 3</option>
+            </select>
             <select
               value={taskIdx}
               onChange={(e) => setTaskIdx(Number(e.target.value))}
               className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
               aria-label="Выбор задания"
+              disabled={readyToProceed}
             >
               {TASKS.map((_, idx) => (
                 <option key={idx} value={idx}>
@@ -340,30 +308,72 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-semibold text-green-600">✓ {correctCount}</span>
             <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
-            <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-semibold text-gray-700">
-              Уровень {LEVEL_LABELS[levelIdx]}
-            </div>
-            <button
-              type="button"
-              onClick={initRound}
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
-            >
-              Начать заново
-            </button>
+            <span className="font-mono">{formatTime(elapsedMs)}</span>
             <button
               type="button"
               onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
-        <h2 className="mb-6 text-center text-xl font-bold text-gray-800 md:text-2xl">
-          Составь фразу
-        </h2>
+        <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>Составьте фразу</div>
+          <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
+            Нажмите слово в банке, затем сектор под картинкой. Нажмите на заполненный сектор, чтобы вернуть слово обратно
+          </div>
+        </div>
+
+        <div className="mb-8 rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {(
+              [
+                { title: "Кто?", cat: 0 as const, color: "emerald" as const },
+                { title: "Что делает?", cat: 1 as const, color: "indigo" as const },
+                { title: objColumnLabel, cat: 2 as const, color: "orange" as const },
+              ] as const
+            ).map(({ title, cat, color }) => (
+              <div key={`${title}-${cat}`}>
+                <h3 className="mb-3 text-center text-sm font-bold tracking-wide text-gray-700">
+                  {title}
+                </h3>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {bankByCat[cat].map((tok) => (
+                    <button
+                      key={tok.id}
+                      type="button"
+                      draggable
+                      disabled={readyToProceed}
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("tokenId", tok.id);
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      onClick={() => onBankClick(tok)}
+                      className={[
+                        "rounded-full border-2 px-3 py-2 text-base font-semibold shadow-sm transition-colors",
+                        selectedId === tok.id
+                          ? color === "emerald"
+                            ? "border-emerald-500 bg-emerald-100 text-emerald-900"
+                            : color === "indigo"
+                            ? "border-indigo-500 bg-indigo-100 text-indigo-900"
+                            : "border-orange-500 bg-orange-100 text-orange-900"
+                          : color === "emerald"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400"
+                          : color === "indigo"
+                          ? "border-indigo-200 bg-indigo-50 text-indigo-900 hover:border-indigo-400"
+                          : "border-orange-200 bg-orange-50 text-orange-900 hover:border-orange-400",
+                      ].join(" ")}
+                    >
+                      {tok.text.toLowerCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:justify-center">
           {phrases.map((p, pi) => {
@@ -397,6 +407,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
                           const tid = e.dataTransfer.getData("tokenId");
                           if (tid) placeToken(pi, si, tid);
                         }}
+                        disabled={readyToProceed}
                         className={[
                           "min-h-[62px] rounded-xl px-3 py-2 text-left transition-colors",
                           filled ? "border-2 border-solid" : "border-2 border-dashed",
@@ -420,57 +431,55 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
           })}
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
-          <div className="mb-4 text-center text-sm font-semibold text-gray-500">
-            Нажмите слово в банке, затем сектор под картинкой. Нажмите на заполненный сектор, чтобы
-            вернуть слово обратно.
+        {readyToProceed && !isLastTask ? (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleNextTask}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Дальше &gt;
+            </button>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {(
-              [
-                { title: "Кто?", cat: 0 as const, color: "emerald" as const },
-                { title: "Что делает?", cat: 1 as const, color: "indigo" as const },
-                { title: objColumnLabel, cat: 2 as const, color: "orange" as const },
-              ] as const
-            ).map(({ title, cat, color }) => (
-              <div key={`${title}-${cat}`}>
-                <h3 className="mb-3 text-center text-sm font-bold tracking-wide text-gray-700">
-                  {title}
-                </h3>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {bankByCat[cat].map((tok) => (
-                    <button
-                      key={tok.id}
-                      type="button"
-                      draggable
-                      onDragStart={(e) => {
-                        e.dataTransfer.setData("tokenId", tok.id);
-                        e.dataTransfer.effectAllowed = "move";
-                      }}
-                      onClick={() => onBankClick(tok)}
-                      className={[
-                        "rounded-full border-2 px-3 py-2 text-base font-semibold shadow-sm transition-colors",
-                        selectedId === tok.id
-                          ? color === "emerald"
-                            ? "border-emerald-500 bg-emerald-100 text-emerald-900"
-                            : color === "indigo"
-                            ? "border-indigo-500 bg-indigo-100 text-indigo-900"
-                            : "border-orange-500 bg-orange-100 text-orange-900"
-                          : color === "emerald"
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400"
-                          : color === "indigo"
-                          ? "border-indigo-200 bg-indigo-50 text-indigo-900 hover:border-indigo-400"
-                          : "border-orange-200 bg-orange-50 text-orange-900 hover:border-orange-400",
-                      ].join(" ")}
-                    >
-                      {tok.text}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+        ) : null}
+
+        {readyToProceed && isLastTask ? (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Завершить
+            </button>
           </div>
-        </div>
+        ) : null}
       </div>
     </div>
   );

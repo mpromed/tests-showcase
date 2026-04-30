@@ -107,16 +107,21 @@ function TaskBody({
   taskModel,
   onCorrect,
   onIncorrect,
+  onSolved,
+  disabled,
 }: {
   task: { id: number; letters: string[]; heading?: string };
   taskModel: ReturnType<typeof tokenizeTextWithVowelBlanks>;
   onCorrect: () => void;
   onIncorrect: () => void;
+  onSolved: () => void;
+  disabled: boolean;
 }) {
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [blanks, setBlanks] = useState<Record<string, BlankState>>(() =>
     buildInitialBlankState(taskModel.blankMeta),
   );
+  const solvedRef = useRef(false);
 
   function scheduleFlashClear(blankId: string) {
     window.setTimeout(() => {
@@ -129,6 +134,7 @@ function TaskBody({
   }
 
   function handleBlankClick(blankId: string) {
+    if (disabled) return;
     if (!selectedLetter) return;
     if (blanks[blankId]?.locked) return;
 
@@ -139,14 +145,25 @@ function TaskBody({
     if (isCorrect) onCorrect();
     else onIncorrect();
 
-    setBlanks((prev) => ({
-      ...prev,
-      [blankId]: {
-        filledLetter: isCorrect ? selectedLetter : null,
-        locked: isCorrect,
-        flash: isCorrect ? "correct" : "incorrect",
-      },
-    }));
+    setBlanks((prev) => {
+      const next = {
+        ...prev,
+        [blankId]: {
+          filledLetter: isCorrect ? selectedLetter : null,
+          locked: isCorrect,
+          flash: (isCorrect ? "correct" : "incorrect") as BlankState["flash"],
+        },
+      };
+
+      if (isCorrect && !solvedRef.current) {
+        const allLocked = Object.values(next).every((b) => b.locked);
+        if (allLocked) {
+          solvedRef.current = true;
+          window.setTimeout(() => onSolved(), 900);
+        }
+      }
+      return next;
+    });
 
     scheduleFlashClear(blankId);
     setSelectedLetter(null);
@@ -154,10 +171,6 @@ function TaskBody({
 
   return (
     <div className="rounded-xl bg-white p-6 shadow md:p-8">
-      <h2 className="mb-6 text-center text-2xl font-semibold">
-        Вставьте пропущенные буквы
-      </h2>
-
       <div className="mb-8 flex flex-wrap justify-center gap-3">
         {task.letters.map((letter) => {
           const isSelected = selectedLetter === letter;
@@ -165,12 +178,17 @@ function TaskBody({
             <button
               key={letter}
               type="button"
-              onClick={() => setSelectedLetter(letter)}
+              onClick={() => {
+                if (disabled) return;
+                setSelectedLetter(letter);
+              }}
+              disabled={disabled}
               className={[
                 "min-w-[64px] rounded-xl border-2 px-4 py-3 text-xl font-bold transition-colors duration-200",
                 isSelected
                   ? "border-green-500 bg-green-50"
                   : "border-gray-300 hover:border-indigo-400",
+                disabled ? "opacity-60 cursor-default" : "",
               ].join(" ")}
             >
               {letter}
@@ -196,12 +214,21 @@ function TaskBody({
           const hasFilledLetter = Boolean(state?.filledLetter);
 
           const className = [
-            "inline-flex items-center justify-center rounded-lg border-2 p-0 font-bold transition-colors duration-200",
-            hasFilledLetter ? "" : "min-w-[30px]",
+            // baseline alignment is important for inline text blanks
+            "inline-flex select-none items-center justify-center align-baseline",
+            "border-2 font-bold transition-colors duration-200",
+            "leading-none",
+            // no extra horizontal padding/space
+            hasFilledLetter ? "px-0 py-1" : "px-0 py-1",
+            "rounded-[4px]",
             isLocked ? "cursor-default" : "cursor-pointer",
             flash === "correct" ? "border-green-500 bg-green-100" : "",
             flash === "incorrect" ? "border-red-500 bg-red-50" : "",
-            !flash ? "border-gray-300 bg-white hover:border-indigo-400" : "",
+            !flash
+              ? hasFilledLetter
+                ? "border-gray-300 bg-white hover:border-indigo-400"
+                : "border-sky-100 bg-sky-100 hover:border-sky-200"
+              : "",
           ]
             .filter(Boolean)
             .join(" ");
@@ -214,7 +241,7 @@ function TaskBody({
                 if (isLocked) return;
                 handleBlankClick(token.id);
               }}
-              disabled={isLocked}
+              disabled={isLocked || disabled}
               className={className}
               aria-label="Пропуск"
             >
@@ -233,9 +260,11 @@ export default function Test21Main({ config, onComplete }: TestComponentProps) {
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
 
   const currentTask = tasks[currentTaskIndex];
@@ -246,9 +275,18 @@ export default function Test21Main({ config, onComplete }: TestComponentProps) {
   }, [currentTask, vowelSet]);
 
   useEffect(() => {
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
   }, []);
+
+  useEffect(() => {
+    setReadyToProceed(false);
+  }, [currentTaskIndex]);
 
   function finishTest() {
     if (completedRef.current) return;
@@ -256,61 +294,134 @@ export default function Test21Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
   }
 
   if (!currentTask || !taskModel) return null;
 
-  return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={currentTaskIndex}
-              onChange={(e) => setCurrentTaskIndex(Number(e.target.value))}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
-              aria-label="Выбор задания"
-            >
-              {tasks.map((t, idx) => (
-                <option key={t.id} value={idx}>
-                  Задание {t.id}
-                </option>
-              ))}
-            </select>
-            <div className="text-lg font-semibold">
-              Задание {currentTask.id} из {tasks.length}
-            </div>
-          </div>
+  const isLastTask = currentTaskIndex >= tasks.length - 1;
+  const handleNextTask = () => {
+    if (!readyToProceed) return;
+    if (isLastTask) return;
+    setReadyToProceed(false);
+    setCurrentTaskIndex((i) => Math.min(tasks.length - 1, i + 1));
+  };
 
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-green-600">✓ {correctCount}</span>
-            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
-            <button
-              type="button"
-              onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
-            >
-              Завершить тест
-            </button>
+  return (
+    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+      {/* Header (UI aligned with test-02-main, logic preserved) */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+        <div className="w-full text-xl font-bold text-slate-900">
+          {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+          {config.name}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={currentTaskIndex}
+            onChange={(e) => {
+              setCurrentTaskIndex(Number(e.target.value));
+              setReadyToProceed(false);
+            }}
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+            aria-label="Выбор задания"
+            disabled={readyToProceed}
+          >
+            {tasks.map((t, idx) => (
+              <option key={t.id} value={idx}>
+                Задание {t.id}
+              </option>
+            ))}
+          </select>
+          <div className="text-lg font-semibold">
+            Задание {currentTask.id} из {tasks.length}
           </div>
         </div>
 
-        <TaskBody
-          key={currentTaskIndex}
-          task={currentTask}
-          taskModel={taskModel}
-          onCorrect={() => setCorrectCount((c) => c + 1)}
-          onIncorrect={() => setIncorrectCount((c) => c + 1)}
-        />
+        <div className="flex items-center gap-4">
+          <span className="font-semibold text-green-600">✓ {correctCount}</span>
+          <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+          <span className="font-mono">{formatTime(Math.floor(elapsedMs / 1000))}</span>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+          >
+            Завершить тест
+          </button>
+        </div>
       </div>
+
+      <div style={{ textAlign: "center", marginBottom: 18 }}>
+        <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+          Вставьте пропущенные буквы
+        </div>
+      </div>
+
+      <TaskBody
+        key={currentTaskIndex}
+        task={currentTask}
+        taskModel={taskModel}
+        onCorrect={() => setCorrectCount((c) => c + 1)}
+        onIncorrect={() => setIncorrectCount((c) => c + 1)}
+        onSolved={() => setReadyToProceed(true)}
+        disabled={readyToProceed}
+      />
+
+      {readyToProceed && !isLastTask ? (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={handleNextTask}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Дальше &gt;
+          </button>
+        </div>
+      ) : null}
+
+      {readyToProceed && isLastTask ? (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Завершить
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

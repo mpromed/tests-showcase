@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { TestComponentProps } from "../shared/TestInterface";
-import { categories } from "./tasks-data";
+import { levels } from "./tasks-data";
 
 type PhraseUiState = {
   filledPreposition: string | null;
@@ -16,7 +16,8 @@ type PrepositionOption = {
   phraseId: string;
 };
 
-function formatTime(totalSeconds: number) {
+function formatTime(ms: number) {
+  const totalSeconds = Math.floor(ms / 1000);
   const mins = Math.floor(totalSeconds / 60);
   const secs = totalSeconds % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
@@ -54,12 +55,14 @@ function TaskBody({
   onTaskCompleted,
   onCorrectTask,
   onIncorrectTask,
+  disabled,
 }: {
   categoryId: string;
   task: { id: number; phrases: { id: string; before: string; after: string; correctPreposition: string }[] };
   onTaskCompleted: () => void;
   onCorrectTask: () => void;
   onIncorrectTask: () => void;
+  disabled: boolean;
 }) {
   const [phraseState, setPhraseState] = useState<Record<string, PhraseUiState>>(() =>
     buildInitialPhraseState(task.phrases.map((p) => p.id)),
@@ -125,6 +128,7 @@ function TaskBody({
   const taskStableKey = `${categoryId}-${task.id}`;
   // task в замыкании; taskStableKey меняется при смене задания. Колбэки через ref — иначе deps с onTaskCompleted сбрасывали бы таймер каждый рендер родителя (тик секунд).
   useEffect(() => {
+    if (disabled) return;
     const allFilled = task.phrases.every((p) => phraseState[p.id]?.locked);
     if (!allFilled) return;
 
@@ -138,6 +142,7 @@ function TaskBody({
   }, [phraseState, taskStableKey]);
 
   function handlePrepositionClick(optionId: string) {
+    if (disabled) return;
     const option = prepositionOptions.find((o) => o.id === optionId);
     if (!option || phraseState[option.phraseId]?.locked) return;
 
@@ -162,6 +167,7 @@ function TaskBody({
   }
 
   function handleBlankClick(phraseId: string) {
+    if (disabled) return;
     if (phraseState[phraseId]?.locked) return;
 
     if (selectedPrepositionOption) {
@@ -189,8 +195,6 @@ function TaskBody({
 
   return (
     <div className="rounded-xl bg-white p-6 shadow md:p-8">
-      <h2 className="mb-6 text-center text-2xl font-semibold">Вставьте предлоги</h2>
-
       <div className="mb-8 flex flex-wrap justify-center gap-3">
         {prepositionOptions.map((opt) => {
           const isSelected = selectedPrepositionOptionId === opt.id;
@@ -200,10 +204,10 @@ function TaskBody({
               key={opt.id}
               type="button"
               onClick={() => handlePrepositionClick(opt.id)}
-              disabled={isUsed}
+              disabled={isUsed || disabled}
               className={[
                 "min-w-[64px] rounded-xl border-2 px-4 py-3 text-xl font-bold transition-colors duration-200",
-                isUsed ? "cursor-not-allowed opacity-30" : "",
+                isUsed || disabled ? "cursor-not-allowed opacity-30" : "",
                 isSelected ? "border-green-500 bg-green-50" : "",
                 highlightedPrepositions && !isUsed && !isSelected
                   ? "border-green-500 bg-green-50"
@@ -256,7 +260,7 @@ function TaskBody({
                 <button
                   type="button"
                   onClick={() => handleBlankClick(phrase.id)}
-                  disabled={isLocked}
+                  disabled={isLocked || disabled}
                   className={blankClassName}
                   aria-label="Пропуск предлога"
                 >
@@ -275,24 +279,32 @@ function TaskBody({
 }
 
 export default function Test22Main({ config, onComplete }: TestComponentProps) {
-  const [currentCategoryId, setCurrentCategoryId] = useState(categories[0]?.id ?? "");
+  const availableLevels = levels;
+  const [currentLevel, setCurrentLevel] = useState<number>(availableLevels[0]?.level ?? 1);
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
 
-  const currentCategory = useMemo(() => {
-    return categories.find((c) => c.id === currentCategoryId) || categories[0] || null;
-  }, [currentCategoryId]);
+  const currentLevelModel = useMemo(() => {
+    return availableLevels.find((l) => l.level === currentLevel) || availableLevels[0] || null;
+  }, [availableLevels, currentLevel]);
 
-  const currentTask = currentCategory?.tasks[currentTaskIndex] || null;
+  const currentTask = currentLevelModel?.tasks[currentTaskIndex] || null;
 
   useEffect(() => {
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
   }, []);
 
   function finishTest() {
@@ -301,78 +313,161 @@ export default function Test22Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
   }
 
-  function handleCategoryChange(newCategoryId: string) {
-    setCurrentCategoryId(newCategoryId);
+  function handleLevelChange(newLevel: number) {
+    setCurrentLevel(newLevel);
     setCurrentTaskIndex(0);
     setCorrectCount(0);
     setIncorrectCount(0);
+    setReadyToProceed(false);
   }
+
+  const isLastTask = currentTaskIndex >= (currentLevelModel?.tasks.length ?? 1) - 1;
 
   function handleTaskCompleted() {
-    if (!currentCategory) return;
-    if (currentTaskIndex < currentCategory.tasks.length - 1) {
-      setCurrentTaskIndex((i) => i + 1);
-      return;
-    }
-    finishTest();
+    setReadyToProceed(true);
   }
 
-  if (!currentCategory || !currentTask) return null;
+  const handleNextTask = () => {
+    if (!readyToProceed) return;
+    if (isLastTask) return;
+    setReadyToProceed(false);
+    setCurrentTaskIndex((i) => Math.min((currentLevelModel?.tasks.length ?? 1) - 1, i + 1));
+  };
+
+  if (!currentLevelModel || !currentTask) return null;
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <select
-              value={currentCategoryId}
-              onChange={(e) => handleCategoryChange(e.target.value)}
+              value={currentLevel}
+              onChange={(e) => handleLevelChange(Number(e.target.value))}
               className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
-              aria-label="Выбор категории"
+              aria-label="Выбор уровня"
+              disabled={readyToProceed}
             >
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.title}
+              {availableLevels.map((l) => (
+                <option key={l.id} value={l.level}>
+                  Уровень {l.level}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={currentTaskIndex}
+              onChange={(e) => {
+                setCurrentTaskIndex(Number(e.target.value));
+                setReadyToProceed(false);
+              }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор задания"
+              disabled={readyToProceed}
+            >
+              {currentLevelModel.tasks.map((t, idx) => (
+                <option key={t.id} value={idx}>
+                  Задание {t.id}
                 </option>
               ))}
             </select>
 
             <div className="text-lg font-semibold">
-              Задание {currentTask.id} из {currentCategory.tasks.length}
+              Задание {currentTask.id} из {currentLevelModel.tasks.length}
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             <span className="font-semibold text-green-600">✓ {correctCount}</span>
             <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
+            <span className="font-mono">{formatTime(elapsedMs)}</span>
             <button
               type="button"
               onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
+        <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+            Вставьте предлоги
+          </div>
+        </div>
+
         <TaskBody
-          key={`${currentCategoryId}-${currentTaskIndex}`}
-          categoryId={currentCategory.id}
+          key={`${currentLevel}-${currentTaskIndex}`}
+          categoryId={String(currentLevel)}
           task={currentTask}
           onCorrectTask={() => setCorrectCount((c) => c + 1)}
           onIncorrectTask={() => setIncorrectCount((c) => c + 1)}
           onTaskCompleted={handleTaskCompleted}
+          disabled={readyToProceed}
         />
+
+        {readyToProceed && !isLastTask ? (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={handleNextTask}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Дальше &gt;
+            </button>
+          </div>
+        ) : null}
+
+        {readyToProceed && isLastTask ? (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={finishTest}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              Завершить
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
