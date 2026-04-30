@@ -32,6 +32,7 @@ export default function TestPage() {
     "test-kod-07-main",
     "test-kod-09-main",
     "test-kod-06-predmet",
+    "test-kod-06-priznak",
   ]).has(testId);
 
   const shouldPrefixName = typeof seqNum === "number" && seqNum > 5 && !shouldNeverPrefixInHeader;
