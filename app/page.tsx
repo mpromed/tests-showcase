@@ -58,6 +58,8 @@ export default async function HomePage({
   const endIndex = Math.min(startIndex + PAGE_SIZE, tests.length);
   const pageTests = tests.slice(startIndex, endIndex);
 
+  const currentListHref = currentPage === 1 ? "/" : `/?page=${currentPage}`;
+
   const discussionHref =
     startIndex + 1 <= 10
       ? "https://disk.yandex.ru/i/4of_JjSOUbEVxQ"
@@ -133,7 +135,7 @@ export default async function HomePage({
 
         <div style={{ display: "grid", gap: 10 }}>
           {pageTests.map((test) => {
-            const href = `/tests/${test.id}`;
+            const href = `/tests/${test.id}?from=${encodeURIComponent(currentListHref)}`;
             const title = test.seqNum ? `${test.seqNum}. ${test.title}` : test.title;
             return (
               <div

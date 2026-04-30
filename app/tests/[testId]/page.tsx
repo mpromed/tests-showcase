@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { getTestById } from "../../../lib/test-loader";
 import { TestWrapper } from "../../../tests/shared/TestWrapper";
@@ -8,6 +8,7 @@ import { TestWrapper } from "../../../tests/shared/TestWrapper";
 export default function TestPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const testId = params.testId as string;
 
   const test = useMemo(() => getTestById(testId), [testId]);
@@ -15,6 +16,14 @@ export default function TestPage() {
   if (!test) {
     return <div style={{ padding: 24 }}>Ошибка: тест "{testId}" не найден</div>;
   }
+
+  const returnHref = useMemo(() => {
+    const from = searchParams.get("from");
+    if (!from) return "/";
+    // Avoid open-redirects; only allow local paths.
+    if (!from.startsWith("/")) return "/";
+    return from;
+  }, [searchParams]);
 
   const seqNum =
     typeof (test.config as any)?.seqNum === "number" ? (test.config as any).seqNum : null;
@@ -69,7 +78,7 @@ export default function TestPage() {
       <button
         type="button"
         aria-label="Закрыть"
-        onClick={() => router.push("/")}
+        onClick={() => router.push(returnHref)}
         style={{
           position: "fixed",
           top: 16,
@@ -94,7 +103,7 @@ export default function TestPage() {
         <TestWrapper
           config={config}
           TestComponent={test.component}
-          onFinished={() => router.push("/")}
+          onFinished={() => router.push(returnHref)}
         />
       </div>
     </div>
