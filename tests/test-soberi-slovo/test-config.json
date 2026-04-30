@@ -1,9 +1,0 @@
-{
-    "id":  "test-soberi-slovo",
-    "seqNum":  18,
-    "category":  "1.2",
-    "estimatedTime":  300,
-    "difficulty":  "medium",
-    "name":  "Собери слово / фраза и картинка",
-    "description":  "Прослушайте фразу и подберите картинку."
-}
