@@ -4,6 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # Не тянуть базовый образ из registry при каждой сборке (обход таймаутов CDN Docker Hub).
+      pull: false
     restart: unless-stopped
     environment:
       PORT: ${PORT:-3010}
