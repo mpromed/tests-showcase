@@ -30,40 +30,14 @@ export default function TestPage() {
 
   const stripLeadingSeqPrefix = (name: string) => name.replace(/^\d+\.\s+/, "");
 
-  // For the first five tests we intentionally do NOT show the seqNum prefix in the in-test headers.
-  const shouldNeverPrefixInHeader = new Set([
-    "test-15-main",
-    "test-31-main",
-    "test-17-main",
-    "test-code-08-main",
-    "test-code-dei",
-    "test-code-priz",
-    "test-kod-07-main",
-    "test-kod-09-main",
-    "test-kod-06-predmet",
-    "test-kod-06-priznak",
-    "test-ponimanie-rechi",
-    "test-27-main",
-    "test-21-main",
-    "test-22-main",
-  ]).has(testId);
-
-  const shouldPrefixName = typeof seqNum === "number" && seqNum > 5 && !shouldNeverPrefixInHeader;
-
+  // Components render `${seqNum}. ` + name in the timer card; keep name without a leading "N. "
+  // so the number is not duplicated.
   const originalName = String(test.config.name ?? "");
-  const prefixedName =
-    typeof seqNum === "number" && originalName.startsWith(`${seqNum}. `)
-      ? originalName
-      : typeof seqNum === "number"
-        ? `${seqNum}. ${originalName}`
-        : originalName;
-
-  const unprefixedName = stripLeadingSeqPrefix(originalName);
+  const displayName =
+    typeof seqNum === "number" ? stripLeadingSeqPrefix(originalName) : originalName;
 
   const config =
-    typeof seqNum === "number"
-      ? { ...test.config, name: shouldPrefixName ? prefixedName : unprefixedName }
-      : test.config;
+    typeof seqNum === "number" ? { ...test.config, name: displayName } : test.config;
 
   return (
     <div

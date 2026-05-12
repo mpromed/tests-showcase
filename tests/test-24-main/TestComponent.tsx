@@ -237,7 +237,10 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={currentTaskIndex}
