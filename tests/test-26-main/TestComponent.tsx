@@ -12,10 +12,11 @@ type Side = "left" | "right";
 
 type CardModel = { side: Side; text: string; imageUrl: string | null };
 
-function formatTime(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+function formatTime(ms: number) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -27,12 +28,16 @@ function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-function speakPhrase(text: string) {
+function speakPhrase(text: string, onDone?: () => void) {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ru-RU";
   u.rate = 0.92;
+  if (onDone) {
+    u.onend = onDone;
+    u.onerror = onDone;
+  }
   window.speechSynthesis.speak(u);
 }
 
@@ -86,7 +91,7 @@ function pickRandomPhrase(leftText: string, rightText: string): string {
 }
 
 export default function Test26Main({ config, onComplete }: TestComponentProps) {
-  const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
+  const [difficulty, setDifficulty] = useState<Difficulty>(1);
   const [order, setOrder] = useState<number[]>([]);
   const [index, setIndex] = useState(0);
   const [pair, setPair] = useState<{ left: CardModel; right: CardModel } | null>(null);
@@ -94,31 +99,45 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
   /** Фраза, озвученная при нажатии микрофона (случайная из двух при первом нажатии). */
   const [activePhrase, setActivePhrase] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ side: Side; ok: boolean } | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
   const advanceTimerRef = useRef<number | null>(null);
 
   const total = STIMULI.length;
-  const inGame = difficulty !== null;
-  const done = inGame && index >= total;
+  const done = index >= total;
+
+  function handleTaskSelect(next: number) {
+    const clamped = Math.max(0, Math.min(total - 1, Math.trunc(next)));
+    setIndex(clamped);
+    setActivePhrase(null);
+    setFeedback(null);
+    setReadyToProceed(false);
+  }
 
   const currentRow = useMemo(() => {
-    if (!inGame || index >= order.length) return null;
+    if (index >= order.length) return null;
     const id = order[index];
     return STIMULI.find((r) => r.id === id) ?? null;
-  }, [inGame, index, order]);
+  }, [index, order]);
 
   useEffect(() => {
-    if (!inGame || done) return;
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
-  }, [inGame, done]);
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
+  }, []);
 
   const rebuildPair = useCallback(
     (row: StimulusRow, lev: Difficulty) => {
@@ -130,7 +149,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
   );
 
   useEffect(() => {
-    if (!currentRow || difficulty === null) {
+    if (!currentRow) {
       setPair(null);
       return;
     }
@@ -153,25 +172,23 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
-  }, [config.id, correctCount, incorrectCount, onComplete, seconds]);
+  }, [config.id, correctCount, incorrectCount, onComplete]);
 
   useEffect(() => {
-    if (done) {
-      const t = window.setTimeout(() => finishTest(), 600);
-      return () => window.clearTimeout(t);
-    }
+    // no auto-finish; finish via button
   }, [done, finishTest]);
 
   function playAudioFile(url: string, phrase: string) {
     const el = audioRef.current;
     if (!el) {
-      speakPhrase(phrase);
+      setIsPlaying(true);
+      speakPhrase(phrase, () => setIsPlaying(false));
       return;
     }
     el.pause();
@@ -180,15 +197,22 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
 
     const fallbackTts = () => {
       el.removeEventListener("error", onAudioError);
-      speakPhrase(phrase);
+      setIsPlaying(true);
+      speakPhrase(phrase, () => setIsPlaying(false));
     };
     const onAudioError = () => {
       fallbackTts();
     };
 
     el.addEventListener("error", onAudioError, { once: true });
+    setIsPlaying(true);
+    const clear = () => setIsPlaying(false);
+    el.addEventListener("ended", clear, { once: true });
+    el.addEventListener("error", clear, { once: true });
+
     void el.play().catch(() => {
       el.removeEventListener("error", onAudioError);
+      setIsPlaying(false);
       fallbackTts();
     });
   }
@@ -224,19 +248,26 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     window.speechSynthesis?.cancel();
     audioRef.current?.pause();
     completedRef.current = false;
-    startedAtRef.current = new Date().toISOString();
     setDifficulty(lev);
     setOrder(shuffle(STIMULI.map((r) => r.id)));
     setIndex(0);
     setCorrectCount(0);
     setIncorrectCount(0);
-    setSeconds(0);
+    elapsedMsRef.current = 0;
+    setElapsedMs(0);
     setActivePhrase(null);
     setFeedback(null);
+    setReadyToProceed(false);
   }
 
+  useEffect(() => {
+    // открываем сразу задание (уровень 1)
+    startLevel(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function handleMic() {
-    if (!pair || feedback || !currentRow || difficulty === null) return;
+    if (!pair || feedback || !currentRow || readyToProceed || isPlaying) return;
     if (activePhrase === null) {
       const phrase = pickRandomPhrase(pair.left.text, pair.right.text);
       setActivePhrase(phrase);
@@ -247,7 +278,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
   }
 
   function handleCardClick(side: Side, text: string) {
-    if (!pair || feedback || !activePhrase) return;
+    if (!pair || feedback || !activePhrase || readyToProceed) return;
     const isCorrect = text === activePhrase;
     setFeedback({ side, ok: isCorrect });
     if (isCorrect) setCorrectCount((c) => c + 1);
@@ -256,7 +287,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     if (advanceTimerRef.current != null) window.clearTimeout(advanceTimerRef.current);
     advanceTimerRef.current = window.setTimeout(() => {
       advanceTimerRef.current = null;
-      setIndex((i) => i + 1);
+      setReadyToProceed(true);
     }, 1100);
   }
 
@@ -266,40 +297,15 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     finishTest();
   }
 
-  if (difficulty === null) {
-    return (
-      <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="mb-2 text-center text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
-            {config.name}
-          </h1>
-          <p className="mb-10 text-center text-lg text-gray-600 md:text-xl">Выберите уровень сложности</p>
-          <div className="flex flex-col gap-4 md:flex-row md:gap-6">
-            <button
-              type="button"
-              onClick={() => startLevel(1)}
-              className="flex-1 rounded-2xl border-2 border-emerald-400 bg-emerald-50 py-10 text-2xl font-bold text-emerald-900 shadow-md transition-colors hover:bg-emerald-100 md:py-14 md:text-3xl"
-            >
-              Уровень 1
-            </button>
-            <button
-              type="button"
-              onClick={() => startLevel(2)}
-              className="flex-1 rounded-2xl border-2 border-amber-400 bg-amber-50 py-10 text-2xl font-bold text-amber-900 shadow-md transition-colors hover:bg-amber-100 md:py-14 md:text-3xl"
-            >
-              Уровень 2
-            </button>
-            <button
-              type="button"
-              onClick={() => startLevel(3)}
-              className="flex-1 rounded-2xl border-2 border-rose-400 bg-rose-50 py-10 text-2xl font-bold text-rose-900 shadow-md transition-colors hover:bg-rose-100 md:py-14 md:text-3xl"
-            >
-              Уровень 3
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+  const isLastTask = index >= total - 1;
+
+  function handleNextClick() {
+    window.speechSynthesis?.cancel();
+    audioRef.current?.pause();
+    setReadyToProceed(false);
+    setActivePhrase(null);
+    setFeedback(null);
+    setIndex((i) => i + 1);
   }
 
   if (done) {
@@ -310,7 +316,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
           <p className="mt-4 text-xl text-gray-600">
             Верно: {correctCount} · Ошибок: {incorrectCount}
           </p>
-          <p className="mt-2 font-mono text-gray-500">{formatTime(seconds)}</p>
+          <p className="mt-2 font-mono text-gray-500">{formatTime(elapsedMs)}</p>
         </div>
       </div>
     );
@@ -324,57 +330,120 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     );
   }
 
-  const diffLabel = `Сложность ${difficulty}`;
-
   return (
     <div className="min-h-screen bg-gray-50 p-3 sm:p-4 md:p-8 landscape:p-4">
       <audio ref={audioRef} preload="metadata" className="hidden" />
       <div className="mx-auto max-w-5xl">
+        {/* Header (взят по структуре из test-13-main) */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+          <div className="w-full text-xl font-bold text-slate-900">
+            {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+            {config.name}
+          </div>
+
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-lg bg-indigo-100 px-3 py-1.5 text-sm font-semibold text-indigo-900">
-              {diffLabel}
-            </span>
-            <div className="text-lg font-semibold text-gray-900 md:text-xl">
-              Пара {index + 1} из {total}
+            <select
+              value={difficulty}
+              onChange={(e) => startLevel(Number(e.target.value) as Difficulty)}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор уровня"
+            >
+              <option value={1}>Уровень 1</option>
+              <option value={2}>Уровень 2</option>
+              <option value={3}>Уровень 3</option>
+            </select>
+            <select
+              value={index}
+              onChange={(e) => handleTaskSelect(Number(e.target.value))}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              aria-label="Выбор задания"
+            >
+              {order.map((id, idx) => (
+                <option key={id} value={idx}>
+                  Задание {idx + 1}
+                </option>
+              ))}
+            </select>
+            <div className="text-lg font-semibold">
+              Пара {Math.min(index + 1, total)} из {total}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-lg font-semibold text-green-600 md:text-xl">✓ {correctCount}</span>
-            <span className="text-lg font-semibold text-red-600 md:text-xl">✗ {incorrectCount}</span>
-            <span className="font-mono text-lg text-gray-800">{formatTime(seconds)}</span>
+          <div className="flex items-center gap-4">
+            <span className="font-semibold text-green-600">✓ {correctCount}</span>
+            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+            <span className="font-mono">{formatTime(elapsedMs)}</span>
             <button
               type="button"
               onClick={handleFinishClick}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 md:px-5 md:text-base"
+              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-lg sm:p-6 md:p-10">
-          <p className="mb-6 text-center text-3xl font-bold tracking-wide text-gray-900 sm:text-4xl md:text-5xl">
+        <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div
+            style={{
+              fontSize: 28,
+              fontWeight: 500,
+              color: "#0f172a",
+              lineHeight: 1.1,
+            }}
+          >
             ПОКАЖИТЕ…
-          </p>
+          </div>
+        </div>
 
+        <style>{`
+          @keyframes listenGlow {
+            0% {
+              background-color: #22c55e;
+              box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+              filter: saturate(1) brightness(1);
+              transform: scale(1);
+            }
+            50% {
+              background-color: #15803d;
+              box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.35);
+              filter: saturate(1.6) brightness(1.15);
+              transform: scale(1.04);
+            }
+            100% {
+              background-color: #22c55e;
+              box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+              filter: saturate(1) brightness(1);
+              transform: scale(1);
+            }
+          }
+        `}</style>
+
+        <div className="rounded-2xl bg-white p-4 shadow-lg sm:p-6 md:p-10">
           <div className="mb-8 flex flex-col items-center gap-3">
             <button
               type="button"
               onClick={handleMic}
-              disabled={Boolean(feedback)}
+              disabled={Boolean(feedback || isPlaying)}
               className={[
-                "inline-flex items-center justify-center gap-3 rounded-full border-4 px-8 py-5 text-lg font-semibold transition-colors",
-                feedback
-                  ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400"
-                  : "border-indigo-500 bg-indigo-50 text-indigo-900 hover:bg-indigo-100",
+                "inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-xl font-semibold text-white transition-colors",
+                "bg-green-500",
+                feedback || isPlaying ? "cursor-not-allowed opacity-80" : "hover:bg-green-600",
               ].join(" ")}
+              style={
+                isPlaying
+                  ? {
+                      animation: "listenGlow 1.2s ease-in-out infinite",
+                      willChange: "transform, filter, box-shadow, background-color",
+                    }
+                  : undefined
+              }
               aria-label="Прослушать фразу"
             >
-              <MicIcon />
-              {activePhrase ? "Повторить фразу" : "Нажмите, чтобы услышать фразу"}
+              <span>Послушайте</span>
+              <span aria-hidden className="text-2xl">
+                🔊
+              </span>
             </button>
             {!activePhrase ? (
               <p className="max-w-md text-center text-base text-gray-500">
@@ -397,7 +466,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
                   : fb === false
                     ? "border-red-500 bg-red-50 ring-4 ring-red-400"
                     : "border-gray-200 bg-gray-50 hover:border-indigo-300 hover:bg-indigo-50/40";
-              const canClick = Boolean(activePhrase && !feedback);
+              const canClick = Boolean(activePhrase && !feedback && !readyToProceed);
               return (
                 <button
                   key={key}
@@ -449,6 +518,31 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
             })}
           </div>
         </div>
+
+        {readyToProceed && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              onClick={isLastTask ? handleFinishClick : handleNextClick}
+              className="transition-[filter] hover:brightness-95 active:brightness-90"
+              style={{
+                height: 50,
+                minWidth: 240,
+                padding: "0 28px",
+                borderRadius: 999,
+                background: "#10b981",
+                color: "#ffffff",
+                fontWeight: 400,
+                fontSize: 24,
+                lineHeight: 1,
+                border: "0",
+                cursor: "pointer",
+              }}
+            >
+              {isLastTask ? "Завершить" : "Дальше >"}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

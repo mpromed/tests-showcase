@@ -1,7 +1,7 @@
 {
     "id":  "test-30-main",
-    "seqNum":  28,
-    "category":  "1.5",
+    "seqNum":  26,
+    "category":  "1.6",
     "estimatedTime":  900,
     "difficulty":  "medium",
     "name":  "Выбери предмет по признаку",

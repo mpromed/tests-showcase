@@ -1,25 +1,41 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TestComponentProps } from "../shared/TestInterface";
-import task1Raw from "./task1.json";
+import dataRaw from "./data.json";
 
-const MEDIA_BASE = "/tests/test-25-main/media1";
-const STRIKES_TO_SKIP = 3;
+const MEDIA_BASE = "/tests/test-25-main/media";
+const ASSET_VERSION = "2026-05-08";
+
+/** URL к файлу в public/tests/test-25-main/media (картинки вида images/1_1.png, звук audio/word_1_1.mp3 — как в data.json). */
+function mediaUrl(pathUnderMedia: string): string {
+  const p = pathUnderMedia.replace(/^\/+/, "");
+  return `${MEDIA_BASE}/${p}?v=${ASSET_VERSION}`;
+}
+const MAX_WRONG_PHASE1 = 3;
+const MAX_WRONG_MULTI_STEP = 3;
+
+type RawWord = { id: number; text: string; image: string; audio: string };
+type WordSet = { id: number; words: RawWord[] };
 
 type WordItem = {
-  id: string;
+  key: string;
   text: string;
   image: string;
   audio: string;
 };
 
-type QueueState = { main: string[]; skipped: string[] };
+const WORD_SETS = dataRaw as WordSet[];
 
-type QueueAction =
-  | { type: "correct" }
-  | { type: "skip" }
-  | { type: "restart"; ids: string[] };
+function makeWordItem(setId: number, w: RawWord): WordItem {
+  const imageFile = w.image.replace(/^images\//, "");
+  return {
+    key: `${setId}-${w.id}`,
+    text: w.text,
+    image: `images/${imageFile}`,
+    audio: `audio/${w.audio.replace(/^audio\//, "")}`,
+  };
+}
 
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
@@ -30,228 +46,347 @@ function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-function refillMain(main: string[], skipped: string[]): QueueState {
-  if (main.length > 0) return { main, skipped };
-  if (skipped.length > 0) return { main: shuffle(skipped), skipped: [] };
-  return { main: [], skipped: [] };
-}
-
-function queueReducer(state: QueueState, action: QueueAction): QueueState {
-  switch (action.type) {
-    case "restart":
-      return { main: shuffle(action.ids), skipped: [] };
-    case "correct": {
-      if (state.main.length === 0) return state;
-      const [, ...rest] = state.main;
-      return refillMain(rest, state.skipped);
-    }
-    case "skip": {
-      if (state.main.length === 0) return state;
-      const [head, ...rest] = state.main;
-      const newSkipped = [...state.skipped, head];
-      return refillMain(rest, newSkipped);
-    }
-    default:
-      return state;
+function pairsFromSize(n: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i < n; i += 1) {
+    for (let j = i + 1; j < n; j += 1) out.push([i, j]);
   }
+  return out;
 }
 
-function formatTime(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+function triplesFromSize(n: number): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < n; i += 1) {
+    for (let j = i + 1; j < n; j += 1) {
+      for (let k = j + 1; k < n; k += 1) out.push([i, j, k]);
+    }
+  }
+  return out;
 }
 
-function buildGridForTarget(target: WordItem, pool: WordItem[], gridSize: number): WordItem[] {
-  const others = pool.filter((w) => w.id !== target.id);
-  const need = gridSize - 1;
-  const distractors = shuffle(others).slice(0, need);
-  return shuffle([target, ...distractors]);
+function formatTime(ms: number) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-function speakRu(text: string) {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
+/** Остановить текущий звук (файлы word_*.mp3 из media/audio). */
+function stopAudioSession(playbackRef: { current: HTMLAudioElement | null }) {
+  window.speechSynthesis?.cancel();
+  playbackRef.current?.pause();
+  playbackRef.current = null;
+}
+
+function speakRu(text: string, onDone: () => void) {
+  if (typeof window === "undefined" || !window.speechSynthesis) {
+    window.setTimeout(onDone, 600);
+    return;
+  }
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ru-RU";
+  u.onend = () => onDone();
+  u.onerror = () => window.setTimeout(onDone, 600);
   window.speechSynthesis.speak(u);
+  // Safety: если onend не пришёл
+  window.setTimeout(onDone, Math.min(5000, 900 + text.length * 120));
 }
 
-function MicIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      width="28"
-      height="28"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-      <line x1="12" y1="19" x2="12" y2="23" />
-      <line x1="8" y1="23" x2="16" y2="23" />
-    </svg>
-  );
+function isAutoplayDenied(err: unknown): boolean {
+  return typeof err === "object" && err !== null && "name" in err && (err as DOMException).name === "NotAllowedError";
 }
 
-function stopAudioSession(
-  audioEl: HTMLAudioElement | null,
-  ttsTimerRef: { current: number | null },
-) {
-  window.speechSynthesis?.cancel();
-  audioEl?.pause();
-  if (ttsTimerRef.current != null) {
-    window.clearTimeout(ttsTimerRef.current);
-    ttsTimerRef.current = null;
-  }
-}
+type Phase = 1 | 2 | 3;
+type Phase1Pass = "main" | "retry";
 
 export default function Test25Main({ config, onComplete }: TestComponentProps) {
-  const words = task1Raw as WordItem[];
-  const allIds = useMemo(() => words.map((w) => w.id), [words]);
+  const [level, setLevel] = useState<1 | 2>(1);
+  const [taskIndex, setTaskIndex] = useState(0);
 
-  const [level, setLevel] = useState<null | 1 | 2>(null);
-  const gridSize = level === 2 ? 6 : 4;
+  const [phase, setPhase] = useState<Phase>(1);
+  const [p1Pass, setP1Pass] = useState<Phase1Pass>("main");
+  const [p1Queue, setP1Queue] = useState<number[]>([]);
+  const [p1RetryBuffer, setP1RetryBuffer] = useState<number[]>([]);
+  const [p1Wrong, setP1Wrong] = useState(0);
 
-  const [queue, dispatchQueue] = useReducer(queueReducer, { main: [], skipped: [] });
+  const [p2Ri, setP2Ri] = useState(0);
+  const [p2Step, setP2Step] = useState(0);
+  const [p2Wrong, setP2Wrong] = useState(0);
+  const [p2Locked, setP2Locked] = useState<Set<string>>(() => new Set());
 
-  const byId = useMemo(() => {
-    const m = new Map<string, WordItem>();
-    for (const w of words) m.set(w.id, w);
-    return m;
-  }, [words]);
+  const [p3Ri, setP3Ri] = useState(0);
+  const [p3Step, setP3Step] = useState(0);
+  const [p3Wrong, setP3Wrong] = useState(0);
+  const [p3Locked, setP3Locked] = useState<Set<string>>(() => new Set());
 
-  const currentId = queue.main[0] ?? null;
-  const currentWord = currentId ? byId.get(currentId) ?? null : null;
+  const [gridOrder, setGridOrder] = useState<WordItem[]>([]);
+  const [audioLocked, setAudioLocked] = useState(true);
+  const [feedback, setFeedback] = useState<{ key: string; kind: "ok" | "bad" } | null>(null);
+  const [readyToFinish, setReadyToFinish] = useState(false);
+  const [textFallbackKeys, setTextFallbackKeys] = useState<Set<string>>(() => new Set());
 
   const [completedCount, setCompletedCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [consecutiveWrong, setConsecutiveWrong] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
 
-  const [grid, setGrid] = useState<WordItem[]>([]);
-  const [audioLocked, setAudioLocked] = useState(true);
-  const [feedback, setFeedback] = useState<{ id: string; kind: "ok" | "bad" } | null>(null);
-
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  /** Активное воспроизведение: только URL вида …/media/audio/word_1_1.mp3 из data.json */
+  const playbackRef = useRef<HTMLAudioElement | null>(null);
+  /** Инкремент на каждый новый play / последовательность — отбрасывать колбэки от предыдущего Audio. */
+  const playTokenRef = useRef(0);
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
-  const ttsEndTimerRef = useRef<number | null>(null);
+  const seqCancelRef = useRef<(() => void) | null>(null);
+  const p1InitedRef = useRef(false);
 
-  const totalWords = words.length;
-  const inGame = level !== null;
-  const done =
-    inGame && queue.main.length === 0 && queue.skipped.length === 0 && completedCount >= totalWords;
-
-  useEffect(() => {
-    if (!inGame) return;
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
-  }, [inGame]);
-
-  const syncGridForCurrent = useCallback(
-    (id: string | null, size: number) => {
-      if (!id) {
-        setGrid([]);
-        return;
-      }
-      const target = byId.get(id);
-      if (!target) {
-        setGrid([]);
-        return;
-      }
-      setGrid(buildGridForTarget(target, words, size));
-    },
-    [byId, words],
-  );
-
-  useEffect(() => {
-    if (!inGame) {
-      setGrid([]);
-      return;
-    }
-    syncGridForCurrent(currentId, gridSize);
-  }, [currentId, syncGridForCurrent, gridSize, inGame]);
-
-  const playCurrentWord = useCallback(
-    (mode: "auto" | "replay") => {
-      const w = currentId ? byId.get(currentId) : null;
-      if (!w) return;
-
-      if (ttsEndTimerRef.current != null) {
-        window.clearTimeout(ttsEndTimerRef.current);
-        ttsEndTimerRef.current = null;
-      }
-      window.speechSynthesis?.cancel();
-
-      setAudioLocked(true);
-      const url = `${MEDIA_BASE}/${w.audio}`;
-      const el = audioRef.current;
-      if (!el) {
-        speakRu(w.text);
-        const approxMs = Math.min(4000, 800 + w.text.length * 120);
-        ttsEndTimerRef.current = window.setTimeout(() => {
-          setAudioLocked(false);
-          ttsEndTimerRef.current = null;
-        }, approxMs);
-        return;
-      }
-
-      el.pause();
-      el.currentTime = 0;
-      el.src = url;
-
-      const onEnd = () => {
-        el.removeEventListener("ended", onEnd);
-        el.removeEventListener("error", onErr);
-        setAudioLocked(false);
-      };
-      const onErr = () => {
-        el.removeEventListener("ended", onEnd);
-        el.removeEventListener("error", onErr);
-        speakRu(w.text);
-        const approxMs = Math.min(4000, 800 + w.text.length * 120);
-        ttsEndTimerRef.current = window.setTimeout(() => {
-          setAudioLocked(false);
-          ttsEndTimerRef.current = null;
-        }, approxMs);
-      };
-
-      el.addEventListener("ended", onEnd, { once: true });
-      el.addEventListener("error", onErr, { once: true });
-
-      void el.play().catch(() => {
-        el.removeEventListener("ended", onEnd);
-        el.removeEventListener("error", onErr);
-        onErr();
-      });
-
-      if (mode === "replay") {
-        setFeedback(null);
-      }
-    },
-    [byId, currentId],
-  );
-
-  useEffect(() => {
-    if (!inGame || !currentWord) return;
-    playCurrentWord("auto");
-    return () => {
-      stopAudioSession(audioRef.current, ttsEndTimerRef);
-    };
-  }, [currentWord?.id, playCurrentWord, inGame]);
-
-  const secondsRef = useRef(seconds);
   const completedCountRef = useRef(completedCount);
   const incorrectCountRef = useRef(incorrectCount);
-  secondsRef.current = seconds;
   completedCountRef.current = completedCount;
   incorrectCountRef.current = incorrectCount;
+
+  const pool = useMemo(() => {
+    const group = WORD_SETS[taskIndex];
+    if (!group) return [] as WordItem[];
+    const words = group.words.map((w) => makeWordItem(group.id, w));
+    return level === 1 ? words.slice(0, 4) : words.slice(0, 6);
+  }, [taskIndex, level]);
+
+  const phase2Rounds = useMemo(() => {
+    if (pool.length < 2) return [] as WordItem[][];
+    const n = pool.length;
+    const count = level === 1 ? 3 : 4;
+    const pairs = shuffle(pairsFromSize(n)).slice(0, count);
+    return pairs.map(([a, b]) => [pool[a], pool[b]]);
+  }, [pool, level, taskIndex]);
+
+  const phase3Rounds = useMemo(() => {
+    if (pool.length < 3) return [] as WordItem[][];
+    const n = pool.length;
+    const count = level === 1 ? 3 : 4;
+    const triples = shuffle(triplesFromSize(n)).slice(0, count);
+    return triples.map(([a, b, c]) => [pool[a], pool[b], pool[c]]);
+  }, [pool, level, taskIndex]);
+
+  const p1HeadIdx = p1Queue[0] ?? null;
+  const p1Target = p1HeadIdx != null ? pool[p1HeadIdx] ?? null : null;
+
+  const gridSize = pool.length;
+
+  const gridClass =
+    gridSize === 6
+      ? "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-5"
+      : "grid grid-cols-2 gap-4 md:gap-6";
+
+  useEffect(() => {
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
+  }, []);
+
+  const resetSession = useCallback(() => {
+    p1InitedRef.current = false;
+    stopAudioSession(playbackRef);
+    seqCancelRef.current?.();
+    seqCancelRef.current = null;
+    completedRef.current = false;
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+    setElapsedMs(0);
+    setCompletedCount(0);
+    setIncorrectCount(0);
+    setPhase(1);
+    setP1Pass("main");
+    setP1RetryBuffer([]);
+    setP1Wrong(0);
+    setP2Ri(0);
+    setP2Step(0);
+    setP2Wrong(0);
+    setP2Locked(new Set());
+    setP3Ri(0);
+    setP3Step(0);
+    setP3Wrong(0);
+    setP3Locked(new Set());
+    setReadyToFinish(false);
+    setFeedback(null);
+    setTextFallbackKeys(new Set());
+    if (!pool.length) {
+      setP1Queue([]);
+      return;
+    }
+    setP1Queue(Array.from({ length: pool.length }, (_, i) => i));
+  }, [pool]);
+
+  useEffect(() => {
+    resetSession();
+  }, [taskIndex, level, resetSession]);
+
+  /** После commit непустой очереди этапа 1 — иначе эффект «пустой очереди» срабатывает до setState и пропускает этап 1. */
+  useEffect(() => {
+    if (p1Queue.length > 0) p1InitedRef.current = true;
+  }, [p1Queue]);
+
+  const playOneWord = useCallback((w: WordItem, onDone: () => void) => {
+    const token = ++playTokenRef.current;
+    const url = mediaUrl(w.audio);
+    playbackRef.current?.pause();
+    if (playbackRef.current) playbackRef.current = null;
+    const a = new Audio(url);
+    playbackRef.current = a;
+
+    const finishIfCurrent = () => {
+      if (playTokenRef.current !== token) return;
+      if (playbackRef.current === a) playbackRef.current = null;
+      onDone();
+    };
+
+    a.addEventListener("ended", () => finishIfCurrent(), { once: true });
+    a.addEventListener(
+      "error",
+      () => {
+        if (playTokenRef.current !== token) return;
+        if (playbackRef.current !== a) return;
+        const code = a.error?.code;
+        if (code === MediaError.MEDIA_ERR_ABORTED) {
+          if (playbackRef.current === a) playbackRef.current = null;
+          return;
+        }
+        stopAudioSession(playbackRef);
+        if (playTokenRef.current !== token) return;
+        speakRu(w.text, finishIfCurrent);
+      },
+      { once: true },
+    );
+    void a.play().catch((err: unknown) => {
+      if (playTokenRef.current !== token) return;
+      if (playbackRef.current !== a) return;
+      if (isAutoplayDenied(err)) {
+        if (playbackRef.current === a) playbackRef.current = null;
+        return;
+      }
+      stopAudioSession(playbackRef);
+      if (playTokenRef.current !== token) return;
+      speakRu(w.text, finishIfCurrent);
+    });
+  }, []);
+
+  const playSequential = useCallback(
+    (items: WordItem[], onCompleteSeq: () => void) => {
+      playTokenRef.current += 1;
+      stopAudioSession(playbackRef);
+      seqCancelRef.current?.();
+      let cancelled = false;
+      seqCancelRef.current = () => {
+        cancelled = true;
+      };
+      setAudioLocked(true);
+      let i = 0;
+      const step = () => {
+        if (cancelled) return;
+        if (i >= items.length) {
+          setAudioLocked(false);
+          onCompleteSeq();
+          return;
+        }
+        const w = items[i];
+        i += 1;
+        playOneWord(w, step);
+      };
+      step();
+    },
+    [playOneWord],
+  );
+
+  useEffect(() => {
+    if (readyToFinish || !pool.length) return;
+    if (phase !== 1 || !p1Target) return;
+    stopAudioSession(playbackRef);
+    seqCancelRef.current?.();
+    seqCancelRef.current = null;
+    setAudioLocked(true);
+    playOneWord(p1Target, () => setAudioLocked(false));
+    setGridOrder(shuffle([...pool]));
+    return () => {
+      stopAudioSession(playbackRef);
+    };
+  }, [phase, p1Target?.key, pool, readyToFinish, playOneWord]);
+
+  useEffect(() => {
+    if (readyToFinish || phase !== 2) return;
+    const round = phase2Rounds[p2Ri];
+    if (!round) return;
+    playSequential(round, () => {});
+    setGridOrder(shuffle([...pool]));
+    setP2Step(0);
+    setP2Wrong(0);
+    setP2Locked(new Set());
+    return () => {
+      seqCancelRef.current?.();
+    };
+  }, [phase, p2Ri, phase2Rounds, pool, readyToFinish, playSequential]);
+
+  useEffect(() => {
+    if (readyToFinish || phase !== 3) return;
+    const round = phase3Rounds[p3Ri];
+    if (!round) return;
+    playSequential(round, () => {});
+    setGridOrder(shuffle([...pool]));
+    setP3Step(0);
+    setP3Wrong(0);
+    setP3Locked(new Set());
+    return () => {
+      seqCancelRef.current?.();
+    };
+  }, [phase, p3Ri, phase3Rounds, pool, readyToFinish, playSequential]);
+
+  useEffect(() => {
+    if (phase !== 1 || !p1InitedRef.current || p1Queue.length > 0) return;
+    if (p1Pass === "main") {
+      if (p1RetryBuffer.length > 0) {
+        setP1Pass("retry");
+        setP1Queue([...p1RetryBuffer]);
+        setP1RetryBuffer([]);
+        setP1Wrong(0);
+      } else {
+        setPhase(2);
+        setP2Ri(0);
+        setP2Step(0);
+        setP2Wrong(0);
+        setP2Locked(new Set());
+      }
+    } else {
+      setPhase(2);
+      setP2Ri(0);
+      setP2Step(0);
+      setP2Wrong(0);
+      setP2Locked(new Set());
+    }
+  }, [phase, p1Queue, p1Pass, p1RetryBuffer]);
+
+  useEffect(() => {
+    if (phase !== 2) return;
+    if (p2Ri >= phase2Rounds.length && phase2Rounds.length > 0) {
+      setPhase(3);
+      setP3Ri(0);
+      setP3Step(0);
+      setP3Wrong(0);
+      setP3Locked(new Set());
+    }
+  }, [phase, p2Ri, phase2Rounds]);
+
+  useEffect(() => {
+    if (phase !== 3) return;
+    if (p3Ri >= phase3Rounds.length && phase3Rounds.length > 0) {
+      setReadyToFinish(true);
+      stopAudioSession(playbackRef);
+      seqCancelRef.current?.();
+      setAudioLocked(false);
+    }
+  }, [phase, p3Ri, phase3Rounds]);
 
   const finishTest = useCallback(() => {
     if (completedRef.current) return;
@@ -259,251 +394,503 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: secondsRef.current * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount: completedCountRef.current,
       incorrectCount: incorrectCountRef.current,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
   }, [config.id, onComplete]);
 
-  useEffect(() => {
-    if (done) {
-      const t = window.setTimeout(() => finishTest(), 400);
-      return () => window.clearTimeout(t);
-    }
-  }, [done, finishTest]);
-
-  function beginLevel(selected: 1 | 2) {
-    stopAudioSession(audioRef.current, ttsEndTimerRef);
-    completedRef.current = false;
-    startedAtRef.current = new Date().toISOString();
-    dispatchQueue({ type: "restart", ids: allIds });
-    setCompletedCount(0);
-    setIncorrectCount(0);
-    setConsecutiveWrong(0);
-    setSeconds(0);
+  const handleReplay = useCallback(() => {
+    if (feedback || readyToFinish) return;
     setFeedback(null);
-    setAudioLocked(true);
-    setLevel(selected);
-  }
-
-  function backToLevelMenu() {
-    stopAudioSession(audioRef.current, ttsEndTimerRef);
-    completedRef.current = false;
-    dispatchQueue({ type: "restart", ids: [] });
-    setCompletedCount(0);
-    setIncorrectCount(0);
-    setConsecutiveWrong(0);
-    setSeconds(0);
-    setFeedback(null);
-    setGrid([]);
-    setLevel(null);
-  }
-
-  function handleImageClick(clicked: WordItem) {
-    if (!currentWord || audioLocked || feedback) return;
-
-    if (clicked.id === currentWord.id) {
-      setFeedback({ id: clicked.id, kind: "ok" });
-      setConsecutiveWrong(0);
-
-      window.setTimeout(() => {
-        setFeedback(null);
-        setCompletedCount((c) => c + 1);
-        dispatchQueue({ type: "correct" });
-      }, 650);
+    stopAudioSession(playbackRef);
+    seqCancelRef.current?.();
+    if (phase === 1 && p1Target) {
+      setAudioLocked(true);
+      playOneWord(p1Target, () => setAudioLocked(false));
       return;
     }
+    if (phase === 2) {
+      const round = phase2Rounds[p2Ri];
+      if (round) playSequential(round, () => {});
+      return;
+    }
+    if (phase === 3) {
+      const round = phase3Rounds[p3Ri];
+      if (round) playSequential(round, () => {});
+    }
+  }, [
+    feedback,
+    readyToFinish,
+    phase,
+    p1Target,
+    phase2Rounds,
+    p2Ri,
+    phase3Rounds,
+    p3Ri,
+    playOneWord,
+    playSequential,
+  ]);
 
-    setIncorrectCount((c) => c + 1);
-    setFeedback({ id: clicked.id, kind: "bad" });
-    const nextStreak = consecutiveWrong + 1;
-    setConsecutiveWrong(nextStreak);
-
-    window.setTimeout(() => {
-      setFeedback(null);
-      if (nextStreak >= STRIKES_TO_SKIP) {
-        dispatchQueue({ type: "skip" });
-        setConsecutiveWrong(0);
-      }
-    }, 700);
-  }
-
-  function handleRestart() {
-    stopAudioSession(audioRef.current, ttsEndTimerRef);
-    completedRef.current = false;
-    startedAtRef.current = new Date().toISOString();
-    dispatchQueue({ type: "restart", ids: allIds });
-    setCompletedCount(0);
-    setIncorrectCount(0);
-    setConsecutiveWrong(0);
-    setSeconds(0);
+  const advancePhase1AfterCorrect = useCallback(() => {
+    setP1Queue((q) => q.slice(1));
+    setP1Wrong(0);
     setFeedback(null);
-  }
+  }, []);
 
-  function handleReplay() {
-    playCurrentWord("replay");
-  }
+  const advancePhase1AfterFail = useCallback((failedIdx: number, pass: Phase1Pass) => {
+    setP1Queue((q) => q.slice(1));
+    setP1Wrong(0);
+    setP1RetryBuffer((b) => (pass === "main" ? [...b, failedIdx] : b));
+    setFeedback(null);
+  }, []);
 
-  const progressRatio = totalWords > 0 ? completedCount / totalWords : 0;
-  const remaining = queue.main.length + queue.skipped.length;
+  const handlePhase1Click = useCallback(
+    (clicked: WordItem) => {
+      if (!p1Target || audioLocked || feedback) return;
+      if (clicked.key !== p1Target.key) {
+        setIncorrectCount((c) => c + 1);
+        setFeedback({ key: clicked.key, kind: "bad" });
+        const nextWrong = p1Wrong + 1;
+        setP1Wrong(nextWrong);
+        window.setTimeout(() => {
+          setFeedback(null);
+          if (nextWrong >= MAX_WRONG_PHASE1 && p1HeadIdx != null) {
+            advancePhase1AfterFail(p1HeadIdx, p1Pass);
+          }
+        }, 550);
+        return;
+      }
+      setCompletedCount((c) => c + 1);
+      setFeedback({ key: clicked.key, kind: "ok" });
+      window.setTimeout(() => {
+        advancePhase1AfterCorrect();
+      }, 550);
+    },
+    [
+      p1Target,
+      audioLocked,
+      feedback,
+      p1Wrong,
+      p1HeadIdx,
+      p1Pass,
+      advancePhase1AfterCorrect,
+      advancePhase1AfterFail,
+    ],
+  );
 
-  if (level === null) {
-    return (
-      <div className="mx-auto max-w-2xl px-4">
-        <audio ref={audioRef} preload="auto" className="hidden" />
-        <h1 className="mb-8 text-center text-2xl font-semibold text-slate-900 md:text-3xl">
-          {config.name}
-        </h1>
-        <p className="mb-8 text-center text-slate-600">Выберите уровень</p>
-        <div className="flex flex-col gap-4 md:gap-6">
-          <button
-            type="button"
-            onClick={() => beginLevel(1)}
-            className="w-full rounded-2xl border-2 border-indigo-400 bg-indigo-50 py-8 text-2xl font-bold text-indigo-900 shadow-md transition-colors hover:bg-indigo-100 md:py-12 md:text-3xl"
-          >
-            Уровень 1
-          </button>
-          <button
-            type="button"
-            onClick={() => beginLevel(2)}
-            className="w-full rounded-2xl border-2 border-violet-400 bg-violet-50 py-8 text-2xl font-bold text-violet-900 shadow-md transition-colors hover:bg-violet-100 md:py-12 md:text-3xl"
-          >
-            Уровень 2
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const goNextP2Round = useCallback(() => {
+    setP2Ri((r) => r + 1);
+    setP2Step(0);
+    setP2Wrong(0);
+    setP2Locked(new Set());
+    setFeedback(null);
+  }, []);
 
-  if (done) {
+  const handlePhase2Click = useCallback(
+    (clicked: WordItem) => {
+      const round = phase2Rounds[p2Ri];
+      if (!round || audioLocked || feedback || p2Locked.has(clicked.key)) return;
+      const target = round[p2Step];
+      if (!target) return;
+      if (clicked.key !== target.key) {
+        setIncorrectCount((c) => c + 1);
+        setFeedback({ key: clicked.key, kind: "bad" });
+        const nw = p2Wrong + 1;
+        setP2Wrong(nw);
+        window.setTimeout(() => {
+          setFeedback(null);
+          if (nw >= MAX_WRONG_MULTI_STEP) {
+            goNextP2Round();
+          }
+        }, 550);
+        return;
+      }
+      setCompletedCount((c) => c + 1);
+      setFeedback({ key: clicked.key, kind: "ok" });
+      setP2Locked((prev) => new Set(prev).add(clicked.key));
+      window.setTimeout(() => {
+        setFeedback(null);
+        if (p2Step >= 1) {
+          goNextP2Round();
+        } else {
+          setP2Step(1);
+          setP2Wrong(0);
+        }
+      }, 450);
+    },
+    [phase2Rounds, p2Ri, p2Step, p2Wrong, p2Locked, audioLocked, feedback, goNextP2Round],
+  );
+
+  const goNextP3Round = useCallback(() => {
+    setP3Ri((r) => r + 1);
+    setP3Step(0);
+    setP3Wrong(0);
+    setP3Locked(new Set());
+    setFeedback(null);
+  }, []);
+
+  const handlePhase3Click = useCallback(
+    (clicked: WordItem) => {
+      const round = phase3Rounds[p3Ri];
+      if (!round || audioLocked || feedback || p3Locked.has(clicked.key)) return;
+      const target = round[p3Step];
+      if (!target) return;
+      if (clicked.key !== target.key) {
+        setIncorrectCount((c) => c + 1);
+        setFeedback({ key: clicked.key, kind: "bad" });
+        const nw = p3Wrong + 1;
+        setP3Wrong(nw);
+        window.setTimeout(() => {
+          setFeedback(null);
+          if (nw >= MAX_WRONG_MULTI_STEP) {
+            goNextP3Round();
+          }
+        }, 550);
+        return;
+      }
+      setCompletedCount((c) => c + 1);
+      setFeedback({ key: clicked.key, kind: "ok" });
+      setP3Locked((prev) => new Set(prev).add(clicked.key));
+      window.setTimeout(() => {
+        setFeedback(null);
+        if (p3Step >= 2) {
+          goNextP3Round();
+        } else {
+          setP3Step((s) => s + 1);
+          setP3Wrong(0);
+        }
+      }, 450);
+    },
+    [phase3Rounds, p3Ri, p3Step, p3Wrong, p3Locked, audioLocked, feedback, goNextP3Round],
+  );
+
+  const handleImageClick = useCallback(
+    (item: WordItem) => {
+      if (phase === 1) handlePhase1Click(item);
+      else if (phase === 2) handlePhase2Click(item);
+      else if (phase === 3) handlePhase3Click(item);
+    },
+    [phase, handlePhase1Click, handlePhase2Click, handlePhase3Click],
+  );
+
+  const handleLevelChange = (next: 1 | 2) => {
+    setLevel(next);
+    setTaskIndex(0);
+  };
+
+  const progressLabel = useMemo(() => {
+    if (!pool.length) return "";
+    if (phase === 1) {
+      const passLabel = p1Pass === "main" ? "основной проход" : "повтор";
+      return `Этап 1 (${passLabel}): в очереди ${p1Queue.length} слов(а) · до ${MAX_WRONG_PHASE1} неверных подряд на слово`;
+    }
+    if (phase === 2) {
+      const total = phase2Rounds.length;
+      return `Этап 2: пара ${Math.min(p2Ri + 1, total)} из ${total} · шаг ${p2Step + 1}/2`;
+    }
+    const total = phase3Rounds.length;
+    return `Этап 3: тройка ${Math.min(p3Ri + 1, total)} из ${total} · шаг ${p3Step + 1}/3`;
+  }, [
+    pool.length,
+    phase,
+    p1Queue.length,
+    p1Pass,
+    phase2Rounds.length,
+    p2Ri,
+    p2Step,
+    phase3Rounds.length,
+    p3Ri,
+    p3Step,
+  ]);
+
+  const totalTasks = WORD_SETS.length;
+  const isLastTask = taskIndex >= totalTasks - 1;
+
+  const handleNextTask = useCallback(() => {
+    if (isLastTask) return;
+    // Важно: сбрасываем состояние ДО смены taskIndex, иначе на переходном рендере
+    // могут сработать эффекты этапа 3 со "старыми" p3Ri/phase и снова выставить readyToFinish=true.
+    p1InitedRef.current = false;
+    stopAudioSession(playbackRef);
+    seqCancelRef.current?.();
+    seqCancelRef.current = null;
+    setReadyToFinish(false);
+    setFeedback(null);
+    setTextFallbackKeys(new Set());
+    setAudioLocked(true);
+    setPhase(1);
+    setP1Pass("main");
+    setP1Queue([]);
+    setP1RetryBuffer([]);
+    setP1Wrong(0);
+    setP2Ri(0);
+    setP2Step(0);
+    setP2Wrong(0);
+    setP2Locked(new Set());
+    setP3Ri(0);
+    setP3Step(0);
+    setP3Wrong(0);
+    setP3Locked(new Set());
+    setTaskIndex((i) => Math.min(totalTasks - 1, i + 1));
+  }, [isLastTask, totalTasks]);
+
+  if (!pool.length) {
     return (
       <div className="mx-auto max-w-2xl rounded-xl bg-white p-8 text-center shadow">
-        <p className="text-xl font-semibold text-slate-800">Готово</p>
-        <p className="mt-2 text-slate-600">
-          Ошибок: {incorrectCount} · Время: {formatTime(seconds)}
-        </p>
+        <p className="text-slate-600">Нет данных для задания.</p>
       </div>
     );
   }
-
-  if (!currentWord) {
-    return (
-      <div className="mx-auto max-w-2xl rounded-xl bg-white p-8 text-center shadow">
-        <p className="text-slate-600">Загрузка…</p>
-      </div>
-    );
-  }
-
-  const gridClass =
-    gridSize === 6
-      ? "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-5"
-      : "grid grid-cols-2 gap-4 md:gap-6";
 
   return (
-    <div className={gridSize === 6 ? "mx-auto max-w-5xl" : "mx-auto max-w-4xl"}>
-      <audio ref={audioRef} preload="auto" className="hidden" />
+    <div
+      className={[
+        gridSize === 6 ? "mx-auto max-w-5xl" : "mx-auto max-w-4xl",
+        "h-full min-h-0 w-full px-3 pt-3 pb-6",
+        "flex flex-col",
+        "overflow-hidden",
+      ].join(" ")}
+    >
+      <style>{`
+        @keyframes listenGlow {
+          0% {
+            background-color: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            filter: saturate(1) brightness(1);
+            transform: scale(1);
+          }
+          50% {
+            background-color: #15803d;
+            box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.35);
+            filter: saturate(1.6) brightness(1.15);
+            transform: scale(1.04);
+          }
+          100% {
+            background-color: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            filter: saturate(1) brightness(1);
+            transform: scale(1);
+          }
+        }
+      `}</style>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-          <span className="font-medium text-slate-800">{config.name}</span>
-          <span>{gridSize === 6 ? "6 картинок" : "4 картинки"}</span>
-          <span>
-            {formatTime(seconds)} · Ошибок: {incorrectCount}
-          </span>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+        <div className="w-full text-xl font-bold text-slate-900">
+          {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+          {config.name}
         </div>
-        <button
-          type="button"
-          onClick={handleRestart}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          Заново
-        </button>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={level}
+            onChange={(e) => handleLevelChange(Number(e.target.value) as 1 | 2)}
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+            aria-label="Выбор уровня"
+          >
+            <option value={1}>Уровень 1 (4 слова)</option>
+            <option value={2}>Уровень 2 (6 слов)</option>
+          </select>
+          <select
+            value={taskIndex}
+            onChange={(e) => setTaskIndex(Number(e.target.value))}
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+            aria-label="Выбор задания"
+          >
+            {WORD_SETS.map((_, idx) => (
+              <option key={idx} value={idx}>
+                Задание {idx + 1}
+              </option>
+            ))}
+          </select>
+          <div className="text-lg font-semibold">
+            Задание {taskIndex + 1} из {totalTasks}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <span className="font-semibold text-green-600">✓ {completedCount}</span>
+          <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+          <span className="font-mono">{formatTime(elapsedMs)}</span>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+          >
+            Завершить тест
+          </button>
+        </div>
       </div>
 
-      <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200">
+      <p className="mb-1 text-center text-[11px] leading-tight text-slate-500">{progressLabel}</p>
+
+      <div style={{ textAlign: "center", marginBottom: 8, marginTop: 6 }}>
         <div
-          className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-          style={{ width: `${Math.round(progressRatio * 100)}%` }}
-        />
-      </div>
-      <p className="mb-1 text-center text-xs text-slate-500">
-        Угадано: {completedCount} / {totalWords} · В очереди: {remaining}
-        {queue.skipped.length > 0 ? ` · Отложено: ${queue.skipped.length}` : ""}
-      </p>
-
-      <div className="rounded-2xl bg-white p-6 shadow-lg md:p-10">
-        <p className="mb-6 text-center text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
+          style={{
+            fontSize: 22,
+            fontWeight: 500,
+            color: "#0f172a",
+            lineHeight: 1.1,
+          }}
+        >
           Покажите, где…
-        </p>
-
-        <div className="mb-8 flex justify-center">
-          <button
-            type="button"
-            disabled={Boolean(feedback)}
-            onClick={handleReplay}
-            className={[
-              "inline-flex items-center gap-2 rounded-full border-2 px-5 py-3 text-sm font-medium transition-colors",
-              feedback
-                ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
-                : "border-indigo-400 bg-indigo-50 text-indigo-800 hover:bg-indigo-100",
-            ].join(" ")}
-            aria-label="Повторить слово"
-          >
-            <MicIcon />
-            Повторить
-          </button>
-        </div>
-
-        <div className={gridClass}>
-          {grid.map((item) => {
-            const src = `${MEDIA_BASE}/${item.image}`;
-            const fb = feedback?.id === item.id ? feedback.kind : null;
-            const ring =
-              fb === "ok"
-                ? "ring-4 ring-emerald-500 ring-offset-2"
-                : fb === "bad"
-                  ? "ring-4 ring-red-500 ring-offset-2"
-                  : "";
-            return (
-              <button
-                key={`${currentId}-${item.id}`}
-                type="button"
-                disabled={Boolean(audioLocked || feedback)}
-                onClick={() => handleImageClick(item)}
-                className={[
-                  "relative aspect-square overflow-hidden rounded-2xl border-2 border-slate-200 bg-slate-50 shadow-md transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:pointer-events-none disabled:opacity-60",
-                  ring,
-                ].join(" ")}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={src}
-                  alt=""
-                  className="h-full w-full object-contain p-2"
-                  draggable={false}
-                />
-                {audioLocked && !feedback ? (
-                  <span className="absolute inset-0 flex items-center justify-center bg-white/40 text-sm font-medium text-slate-600">
-                    Слушайте…
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={backToLevelMenu}
-            className="rounded-xl border-2 border-slate-300 bg-white px-6 py-3 text-base font-medium text-slate-700 shadow-sm hover:bg-slate-50"
-          >
-            Назад к выбору уровня
-          </button>
         </div>
       </div>
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-lg md:p-6">
+          <div className="mb-4 flex justify-center">
+            <button
+              type="button"
+              disabled={Boolean(feedback || readyToFinish)}
+              onClick={handleReplay}
+              className={[
+                "inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-base font-semibold text-white transition-colors",
+                "bg-green-500",
+                audioLocked || feedback ? "cursor-not-allowed opacity-80" : "hover:bg-green-600",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              style={
+                audioLocked
+                  ? {
+                      animation: "listenGlow 1.2s ease-in-out infinite",
+                      willChange: "transform, filter, box-shadow, background-color",
+                    }
+                  : undefined
+              }
+              aria-label="Послушайте"
+            >
+              <span>Послушайте</span>
+              <span aria-hidden className="text-xl">
+                🔊
+              </span>
+            </button>
+          </div>
+
+          <div className={[gridClass, "min-h-0 flex-1 auto-rows-fr overflow-hidden"].join(" ")}>
+            {gridOrder.map((item) => {
+              const src = mediaUrl(item.image);
+              const fb = feedback?.key === item.key ? feedback.kind : null;
+              const ring =
+                fb === "ok"
+                  ? "ring-4 ring-inset ring-emerald-500"
+                  : fb === "bad"
+                    ? "ring-4 ring-inset ring-red-500"
+                    : "";
+              const locked =
+                (phase === 2 && p2Locked.has(item.key)) || (phase === 3 && p3Locked.has(item.key));
+              return (
+                <button
+                  key={`${phase}-${p1Target?.key ?? ""}-${p2Ri}-${p3Ri}-${item.key}`}
+                  type="button"
+                  disabled={Boolean(audioLocked || feedback || readyToFinish || locked)}
+                  onMouseUp={(e) => e.currentTarget.blur()}
+                  onTouchEnd={(e) => e.currentTarget.blur()}
+                  onClick={() => handleImageClick(item)}
+                  className={[
+                    "relative h-full w-full rounded-2xl border-2 border-slate-200 bg-slate-50 shadow-md transition-transform hover:scale-[1.02] focus:outline-none disabled:pointer-events-none disabled:opacity-60",
+                    ring,
+                    locked ? "ring-2 ring-inset ring-slate-300" : "",
+                  ].join(" ")}
+                >
+                  <div className="h-full w-full overflow-hidden rounded-2xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {textFallbackKeys.has(item.key) ? (
+                      <div className="flex h-full w-full items-center justify-center p-4 text-center text-xl font-semibold text-slate-800">
+                        {item.text}
+                      </div>
+                    ) : (
+                      <img
+                        src={src}
+                        alt=""
+                        className="h-full w-full object-contain p-2"
+                        draggable={false}
+                        onError={() =>
+                          setTextFallbackKeys((prev) => {
+                            const next = new Set(prev);
+                            next.add(item.key);
+                            return next;
+                          })
+                        }
+                        onLoad={(e) => {
+                          const el = e.currentTarget;
+                          if (el.naturalWidth <= 1 && el.naturalHeight <= 1) {
+                            setTextFallbackKeys((prev) => {
+                              const next = new Set(prev);
+                              next.add(item.key);
+                              return next;
+                            });
+                          }
+                        }}
+                      />
+                    )}
+                  </div>
+                  {audioLocked && !feedback ? (
+                    <span className="absolute inset-0 flex items-center justify-center bg-white/40 text-sm font-medium text-slate-600">
+                      Слушайте…
+                    </span>
+                  ) : null}
+                  {locked ? (
+                    <span className="absolute bottom-2 right-2 rounded bg-emerald-600/90 px-2 py-0.5 text-xs text-white">
+                      ✓
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      {readyToFinish && !isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={handleNextTask}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Дальше &gt;
+          </button>
+        </div>
+      )}
+
+      {readyToFinish && isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Завершить
+          </button>
+        </div>
+      )}
     </div>
   );
 }

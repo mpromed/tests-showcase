@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { TestComponentProps } from "../shared/TestInterface";
 import tasksRaw from "./tasks.json";
 
@@ -17,10 +17,10 @@ type PairTask = { pairId: number; cards: [CardDef, CardDef] };
 
 const TASKS = tasksRaw as unknown as PairTask[];
 
-function formatTime(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+function formatTime(seconds: number) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
 }
 
 
@@ -62,12 +62,15 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
   const [targetIdx, setTargetIdx] = useState<0 | 1>(0);
 
   const [attrFlash, setAttrFlash] = useState<{ idx: number; kind: "ok" | "bad" } | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [taskComplete, setTaskComplete] = useState(false);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
 
   const startedAtRef = useRef<string>(new Date().toISOString());
+  const elapsedMsRef = useRef(0);
   const completedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -89,6 +92,8 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     setCardsState(["idle", "idle"]);
     setPickedIdx(null);
     setAttrFlash(null);
+    setIsPlaying(false);
+    setTaskComplete(false);
   }, [task]);
 
   useEffect(() => {
@@ -96,8 +101,12 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
   }, [taskIdx, initTask]);
 
   useEffect(() => {
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
+    elapsedMsRef.current = 0;
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+    return () => window.clearInterval(t);
   }, []);
 
   useEffect(() => {
@@ -112,7 +121,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
       startedAt: startedAtRef.current,
@@ -140,18 +149,24 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
   async function playAudio(src: string) {
     const el = audioRef.current;
     if (!el) return;
+    setIsPlaying(true);
     el.pause();
     el.currentTime = 0;
     el.src = src;
+    const clear = () => setIsPlaying(false);
+    el.addEventListener("ended", clear, { once: true });
+    el.addEventListener("error", clear, { once: true });
     try {
       await el.play();
     } catch {
-      // даже если заглушка не проигрывается — считаем, что вопрос прослушан
+      clear();
     }
   }
 
   async function onListenClick() {
     if (!task || !targetCard) return;
+    if (taskComplete) return;
+    if (isPlaying) return;
     if (stage === "aEtot") {
       await playAudio(`/tests/test-30-main/media/audio/aetot.mp3`);
       return;
@@ -162,6 +177,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
 
   function onCardClick(i: 0 | 1) {
     if (!task || !targetCard || !otherCard) return;
+    if (taskComplete) return;
     if (!canPickCards) return;
     if (cardsState[i] === "disabled" || cardsState[i] === "otherFocus") return;
 
@@ -187,6 +203,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
 
   function onAttrPick(text: string) {
     if (!otherCard) return;
+    if (taskComplete) return;
     const ok = text === otherCard.trueCharacteristic;
     if (!ok) {
       setIncorrectCount((c) => c + 1);
@@ -204,65 +221,160 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       setAttrFlash(null);
-      const isLast = taskIdx >= TASKS.length - 1;
-      if (isLast) {
-        finishTest();
-        // остаёмся на последнем экране, но блокируем взаимодействия
-        setStage("listen");
-        setCardsState(["disabled", "disabled"]);
-      } else {
-        setTaskIdx((i) => i + 1);
-      }
+      setTaskComplete(true);
       timerRef.current = null;
     }, 650);
   }
 
   if (!task || !targetCard || !otherCard) return null;
 
-  return (
-    <div className="min-h-screen bg-gray-50 p-3 md:p-8">
-      <audio ref={audioRef} />
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={taskIdx}
-              onChange={(e) => setTaskIdx(Number(e.target.value))}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
-              aria-label="Выбор задания"
-            >
-              {TASKS.map((t, idx) => (
-                <option key={t.pairId} value={idx}>
-                  Задание {idx + 1}
-                </option>
-              ))}
-            </select>
-          </div>
+  const isLastTask = taskIdx >= TASKS.length - 1;
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-semibold text-green-600">✓ {correctCount}</span>
-            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
-            <button
-              type="button"
-              onClick={initTask}
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
-            >
-              Начать заново
-            </button>
-            <button
-              type="button"
-              onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
-            >
-              Завершить тест
-            </button>
+  const handleNextTask = () => {
+    if (!taskComplete || isLastTask) return;
+    setTaskIdx((i) => i + 1);
+  };
+
+  return (
+    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+      <audio ref={audioRef} />
+      <style>{`
+        @keyframes listenGlow {
+          0% {
+            background-color: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            filter: saturate(1) brightness(1);
+            transform: scale(1);
+          }
+          50% {
+            background-color: #15803d;
+            box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.35);
+            filter: saturate(1.6) brightness(1.15);
+            transform: scale(1.04);
+          }
+          100% {
+            background-color: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            filter: saturate(1) brightness(1);
+            transform: scale(1);
+          }
+        }
+      `}</style>
+      {/* Header (same card as test-02-main) */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+        <div className="w-full text-xl font-bold text-slate-900">
+          {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+          {config.name}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={taskIdx}
+            onChange={(e) => setTaskIdx(Number(e.target.value))}
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+            aria-label="Выбор задания"
+          >
+            {TASKS.map((t, idx) => (
+              <option key={t.pairId} value={idx}>
+                Задание {idx + 1}
+              </option>
+            ))}
+          </select>
+          <div className="text-lg font-semibold">
+            Задание {taskIdx + 1} из {TASKS.length}
           </div>
         </div>
 
-        <div className="mx-auto mb-5 grid max-w-3xl grid-cols-2 gap-4">
-          {task.cards.map((c, iRaw) => {
+        <div className="flex items-center gap-4">
+          <span className="font-semibold text-green-600">✓ {correctCount}</span>
+          <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+          <span className="font-mono">{formatTime(Math.floor(elapsedMs / 1000))}</span>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+          >
+            Завершить тест
+          </button>
+        </div>
+      </div>
+
+      {/* Instruction (same block style as test-02-main) */}
+      <div style={{ textAlign: "center", marginBottom: 18 }}>
+        <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+          Послушай и выбери предмет по признаку
+        </div>
+      </div>
+
+      <div className="mx-auto mb-6 max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={onListenClick}
+            disabled={taskComplete}
+            className={[
+              "inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-xl font-semibold text-white transition-colors",
+              "bg-green-500",
+              taskComplete ? "cursor-not-allowed opacity-50" : "",
+              !taskComplete && !isPlaying ? "hover:bg-green-600" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            style={
+              isPlaying
+                ? {
+                    animation: "listenGlow 1.2s ease-in-out infinite",
+                    willChange: "transform, filter, box-shadow, background-color",
+                  }
+                : undefined
+            }
+            aria-label="Послушайте"
+          >
+            <span>Послушайте</span>
+            <span aria-hidden className="text-2xl">
+              🔊
+            </span>
+          </button>
+        </div>
+        <div className="mt-3 text-center text-sm text-gray-500">
+          {stage === "listen" || stage === "pickCard" ? `Это — «${questionCharacteristic}»?` : "А этот?"}
+        </div>
+      </div>
+
+      {stage === "aEtot" && otherCard && (
+        <div className="mx-auto mb-6 max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
+          <div className="mb-3 text-center text-lg font-extrabold text-gray-900">А этот?</div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {otherCard.characteristics.map((ch, idx) => {
+              const flash =
+                attrFlash && attrFlash.idx === idx ? (attrFlash.kind === "ok" ? "ok" : "bad") : null;
+              const cls =
+                flash === "ok"
+                  ? "border-green-500 bg-green-100 text-green-900"
+                  : flash === "bad"
+                    ? "border-red-500 bg-red-100 text-red-900"
+                    : "border-gray-200 bg-white text-gray-900 hover:border-indigo-400";
+              return (
+                <button
+                  key={`${idx}-${ch}`}
+                  type="button"
+                  disabled={taskComplete}
+                  onClick={() => onAttrPick(ch)}
+                  className={[
+                    "rounded-full border-2 px-4 py-2 text-base font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    cls,
+                  ].join(" ")}
+                >
+                  {ch}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="mx-auto mb-5 grid max-w-3xl grid-cols-2 gap-4">
+        {task.cards.map((c, iRaw) => {
             const i = iRaw as 0 | 1;
             const st = cardsState[i];
             const frame =
@@ -275,7 +387,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
                     : st === "disabled"
                       ? "border-gray-200 bg-gray-100 opacity-60"
                       : "border-gray-200 bg-white";
-            const disabled = !canPickCards || st === "disabled" || st === "otherFocus";
+            const disabled = taskComplete || !canPickCards || st === "disabled" || st === "otherFocus";
             return (
               <button
                 key={c.id}
@@ -293,53 +405,57 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
               </button>
             );
           })}
-        </div>
+      </div>
 
-        <div className="mx-auto mb-6 max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
+      {taskComplete && !isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
           <button
             type="button"
-            onClick={onListenClick}
-            className="mx-auto flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-lg font-bold text-white hover:bg-indigo-700"
+            onClick={handleNextTask}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
           >
-            <span aria-hidden>🔊</span>
-            Слушать вопрос
+            Дальше &gt;
           </button>
-          <div className="mt-3 text-center text-sm text-gray-500">
-            {stage === "listen" || stage === "pickCard" ? `Это — «${questionCharacteristic}»?` : "А этот?"}
-          </div>
         </div>
+      )}
 
-        {stage === "aEtot" && otherCard && (
-          <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
-            <div className="mb-3 text-center text-lg font-extrabold text-gray-900">А этот?</div>
-            <div className="flex flex-wrap justify-center gap-2">
-              {otherCard.characteristics.map((ch, idx) => {
-                const flash =
-                  attrFlash && attrFlash.idx === idx ? (attrFlash.kind === "ok" ? "ok" : "bad") : null;
-                const cls =
-                  flash === "ok"
-                    ? "border-green-500 bg-green-100 text-green-900"
-                    : flash === "bad"
-                      ? "border-red-500 bg-red-100 text-red-900"
-                      : "border-gray-200 bg-white text-gray-900 hover:border-indigo-400";
-                return (
-                  <button
-                    key={`${idx}-${ch}`}
-                    type="button"
-                    onClick={() => onAttrPick(ch)}
-                    className={[
-                      "rounded-full border-2 px-4 py-2 text-base font-semibold shadow-sm transition-colors",
-                      cls,
-                    ].join(" ")}
-                  >
-                    {ch}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
+      {taskComplete && isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Завершить
+          </button>
+        </div>
+      )}
     </div>
   );
 }

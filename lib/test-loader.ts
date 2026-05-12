@@ -25,6 +25,10 @@ import { test28Main } from "../tests/test-28-main";
 import { test29Main } from "../tests/test-29-main";
 import { test30Main } from "../tests/test-30-main";
 import { test31Main } from "../tests/test-31-main";
+import { test32Main } from "../tests/test-32-main";
+import { test33Main } from "../tests/test-33-main";
+import { test34Main } from "../tests/test-34-main";
+import { test35Main } from "../tests/test-35-main";
 
 const allTests: RegisteredTest[] = [
   test01Mame,
@@ -53,6 +57,10 @@ const allTests: RegisteredTest[] = [
   test29Main,
   test30Main,
   test31Main,
+  test32Main,
+  test33Main,
+  test34Main,
+  test35Main,
 ];
 
 export function getAllTests(): RegisteredTest[] {

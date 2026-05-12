@@ -1,12 +1,15 @@
-export type Task = {
+import rawData from "./data_test23.json";
+
+export type TaskRow = {
   id: number;
+  letters: string;
   words: string[];
 };
 
-export const tasks: Task[] = [
-  {
-    id: 1,
-    words: ["мак", "май", "мир", "мёд", "мох", "море", "мука", "мост", "мать", "мгла"],
-  },
-];
+export type Task = {
+  id: number;
+  lettersList: TaskRow[];
+};
+
+export const tasks = rawData as Task[];
 

@@ -1,7 +1,7 @@
 {
     "id":  "test-28-main",
-    "seqNum":  26,
-    "category":  "1.5",
+    "seqNum":  24,
+    "category":  "1.6",
     "estimatedTime":  900,
     "difficulty":  "medium",
     "name":  "Подбери слово к картинке",

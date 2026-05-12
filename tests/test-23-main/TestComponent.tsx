@@ -5,7 +5,7 @@ import type { TestComponentProps } from "../shared/TestInterface";
 import { tasks } from "./tasks-data";
 
 type RowModel = {
-  word: string;
+  id: number;
   letters: string[];
   targetIndexes: Set<number>;
 };
@@ -21,45 +21,50 @@ function formatTime(totalSeconds: number) {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-function shuffle<T>(items: T[]) {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+function findNextNonOverlappingOccurrence(
+  haystack: string,
+  needle: string,
+  occupied: Set<number>,
+) {
+  if (!needle) return null;
+  let start = 0;
+  while (start <= haystack.length - needle.length) {
+    const idx = haystack.indexOf(needle, start);
+    if (idx === -1) return null;
+    let overlaps = false;
+    for (let i = 0; i < needle.length; i += 1) {
+      if (occupied.has(idx + i)) {
+        overlaps = true;
+        break;
+      }
+    }
+    if (!overlaps) return idx;
+    start = idx + 1;
   }
-  return arr;
+  return null;
 }
 
-function randomRussianLetter() {
-  const alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
-  return alphabet[Math.floor(Math.random() * alphabet.length)];
-}
-
-function buildRowModel(word: string, maxLen = 20): RowModel {
-  const normalizedWord = word.toLowerCase();
-  const wordLetters = Array.from(normalizedWord);
-  const maxExtras = Math.max(0, maxLen - wordLetters.length);
-
-  // Добавляем случайное количество букв (но не превышаем maxLen)
-  const extrasCount = Math.max(0, Math.min(maxExtras, Math.floor(maxExtras * 0.7)));
-  const extras = new Array(extrasCount).fill(null).map(() => randomRussianLetter());
-
-  const shuffledExtras = shuffle(extras);
-  const insertPos = Math.floor(Math.random() * (shuffledExtras.length + 1));
-  const letters = [
-    ...shuffledExtras.slice(0, insertPos),
-    ...wordLetters,
-    ...shuffledExtras.slice(insertPos),
-  ];
+function buildRowModelFromData(row: {
+  id: number;
+  letters: string;
+  words: string[];
+}): RowModel {
+  const letters = Array.from((row.letters || "").toLowerCase());
+  const haystack = letters.join("");
 
   const targetIndexes = new Set<number>();
-  for (let i = 0; i < wordLetters.length; i += 1) targetIndexes.add(insertPos + i);
+  const occupied = new Set<number>();
+  for (const w of row.words || []) {
+    const needle = (w || "").toLowerCase();
+    const idx = findNextNonOverlappingOccurrence(haystack, needle, occupied);
+    if (idx == null) continue;
+    for (let i = 0; i < needle.length; i += 1) {
+      targetIndexes.add(idx + i);
+      occupied.add(idx + i);
+    }
+  }
 
-  return {
-    word: normalizedWord,
-    letters,
-    targetIndexes,
-  };
+  return { id: row.id, letters, targetIndexes };
 }
 
 function isSelectionCorrect(selected: Set<number>, target: Set<number>) {
@@ -80,12 +85,12 @@ function TaskBody({
   rows,
   onRowCorrect,
   onRowIncorrect,
-  onAllRowsCompleted,
+  onTaskCompleted,
 }: {
   rows: RowModel[];
   onRowCorrect: () => void;
   onRowIncorrect: () => void;
-  onAllRowsCompleted: () => void;
+  onTaskCompleted: () => void;
 }) {
   const [activeRowIndex, setActiveRowIndex] = useState(0);
   const [rowStateByIndex, setRowStateByIndex] = useState<Record<number, RowUiState>>(() =>
@@ -94,10 +99,10 @@ function TaskBody({
 
   const onRowCorrectRef = useRef(onRowCorrect);
   const onRowIncorrectRef = useRef(onRowIncorrect);
-  const onAllRowsCompletedRef = useRef(onAllRowsCompleted);
+  const onTaskCompletedRef = useRef(onTaskCompleted);
   onRowCorrectRef.current = onRowCorrect;
   onRowIncorrectRef.current = onRowIncorrect;
-  onAllRowsCompletedRef.current = onAllRowsCompleted;
+  onTaskCompletedRef.current = onTaskCompleted;
 
   function clearSelection(rowIndex: number) {
     setRowStateByIndex((prev) => ({
@@ -142,7 +147,6 @@ function TaskBody({
     const correct = isSelectionCorrect(state.selectedIndexes, model.targetIndexes);
     if (!correct) {
       onRowIncorrectRef.current();
-      clearSelection(rowIndex);
       flashRowError(rowIndex);
       return;
     }
@@ -157,7 +161,7 @@ function TaskBody({
       setActiveRowIndex(rowIndex + 1);
     } else {
       window.setTimeout(() => {
-        onAllRowsCompletedRef.current();
+        onTaskCompletedRef.current();
       }, 350);
     }
   }
@@ -168,7 +172,7 @@ function TaskBody({
         Найдите слова на букву М среди букв
       </h2>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {rows.map((row, rowIndex) => {
           const ui = rowStateByIndex[rowIndex];
           const isActive = rowIndex === activeRowIndex;
@@ -177,7 +181,7 @@ function TaskBody({
           const isBlocked = !isActive || isDone;
 
           const rowClassName = [
-            "flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2 transition-colors duration-200",
+            "flex items-center justify-between gap-2 rounded-xl border-2 px-3 py-1.5 transition-colors duration-200",
             isDone ? "border-green-500 bg-green-50" : "",
             isError ? "border-red-500 bg-red-50" : "",
             !isDone && !isError ? "border-gray-200 bg-white" : "",
@@ -187,12 +191,12 @@ function TaskBody({
             .join(" ");
 
           return (
-            <div key={`${row.word}-${rowIndex}`} className={rowClassName}>
-              <div className="flex flex-wrap items-center gap-2">
+            <div key={`${row.id}-${rowIndex}`} className={rowClassName}>
+              <div className="flex flex-nowrap items-center gap-1 overflow-x-auto">
                 {row.letters.map((letter, letterIndex) => {
                   const selected = ui?.selectedIndexes?.has(letterIndex) ?? false;
                   const letterBtnClass = [
-                    "h-9 w-9 rounded-lg border-2 text-sm font-bold transition-colors duration-200",
+                    "h-8 w-8 shrink-0 rounded-lg border-2 text-base font-bold transition-colors duration-200",
                     isBlocked ? "cursor-not-allowed" : "cursor-pointer",
                     selected ? "border-blue-500 bg-blue-500 text-white" : "",
                     !selected ? "border-gray-300 bg-white hover:border-indigo-400" : "",
@@ -240,21 +244,33 @@ export default function Test23Main({ config, onComplete }: TestComponentProps) {
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [taskCompleted, setTaskCompleted] = useState(false);
 
-  const startedAtRef = useRef<string>(new Date().toISOString());
+  const startedAtIsoRef = useRef<string>("");
+  const elapsedMsRef = useRef<number>(0);
   const completedRef = useRef(false);
 
   const currentTask = tasks[currentTaskIndex];
 
   const rows = useMemo(() => {
     if (!currentTask) return [];
-    return currentTask.words.map((w) => buildRowModel(w, 20));
+    return (currentTask.lettersList || [])
+      .slice(0, 10)
+      .map((r) => buildRowModelFromData(r));
   }, [currentTask]);
 
   useEffect(() => {
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(t);
+    // общий таймер теста — поведение как в test-02-main
+    startedAtIsoRef.current = new Date().toISOString();
+    elapsedMsRef.current = 0;
+
+    const t = window.setInterval(() => {
+      elapsedMsRef.current += 100;
+      setElapsedMs(elapsedMsRef.current);
+    }, 100);
+
+    return () => window.clearInterval(t);
   }, []);
 
   function finishTest() {
@@ -263,54 +279,129 @@ export default function Test23Main({ config, onComplete }: TestComponentProps) {
     onComplete({
       testId: config.id,
       answers: [],
-      totalTime: seconds * 1000,
+      totalTime: elapsedMsRef.current,
       correctCount,
       incorrectCount,
-      startedAt: startedAtRef.current,
+      startedAt: startedAtIsoRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
     });
   }
 
-  function handleAllRowsCompleted() {
-    if (currentTaskIndex < tasks.length - 1) {
-      setCurrentTaskIndex((i) => i + 1);
-      return;
-    }
-    finishTest();
+  const isLastTask = currentTaskIndex >= tasks.length - 1;
+
+  function goNextTask() {
+    if (isLastTask) return;
+    setCurrentTaskIndex((i) => i + 1);
+    setTaskCompleted(false);
+  }
+
+  function handleTaskSelect(nextIndex: number) {
+    setCurrentTaskIndex(nextIndex);
+    setTaskCompleted(false);
   }
 
   if (!currentTask) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">{config.name}</div>
+    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
+      {/* Header (UI/functionality aligned with test-02-main timer) */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+        <div className="w-full text-xl font-bold text-slate-900">
+          {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
+          {config.name}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={currentTaskIndex}
+            onChange={(e) => handleTaskSelect(Number(e.target.value))}
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+            aria-label="Выбор задания"
+          >
+            {tasks.map((t, idx) => (
+              <option key={t.id} value={idx}>
+                Задание {t.id}
+              </option>
+            ))}
+          </select>
           <div className="text-lg font-semibold">
             Задание {currentTask.id} из {tasks.length}
           </div>
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-green-600">✓ {correctCount}</span>
-            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
-            <button
-              type="button"
-              onClick={finishTest}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
-            >
-              Завершить тест
-            </button>
-          </div>
         </div>
 
-        <TaskBody
-          key={currentTaskIndex}
-          rows={rows}
-          onRowCorrect={() => setCorrectCount((c) => c + 1)}
-          onRowIncorrect={() => setIncorrectCount((c) => c + 1)}
-          onAllRowsCompleted={handleAllRowsCompleted}
-        />
+        <div className="flex items-center gap-4">
+          <span className="font-semibold text-green-600">✓ {correctCount}</span>
+          <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
+          <span className="font-mono">
+            {formatTime(Math.floor(elapsedMs / 1000))}
+          </span>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+          >
+            Завершить тест
+          </button>
+        </div>
       </div>
+
+      <TaskBody
+        key={currentTaskIndex}
+        rows={rows}
+        onRowCorrect={() => setCorrectCount((c) => c + 1)}
+        onRowIncorrect={() => setIncorrectCount((c) => c + 1)}
+        onTaskCompleted={() => setTaskCompleted(true)}
+      />
+
+      {taskCompleted && !isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={goNextTask}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Дальше &gt;
+          </button>
+        </div>
+      )}
+
+      {taskCompleted && isLastTask && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            onClick={finishTest}
+            className="transition-[filter] hover:brightness-95 active:brightness-90"
+            style={{
+              height: 50,
+              minWidth: 240,
+              padding: "0 28px",
+              borderRadius: 999,
+              background: "#10b981",
+              color: "#ffffff",
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1,
+              border: "0",
+              cursor: "pointer",
+            }}
+          >
+            Завершить
+          </button>
+        </div>
+      )}
     </div>
   );
 }
