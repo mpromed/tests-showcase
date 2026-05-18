@@ -1,0 +1,9 @@
+{
+  "id": "test-45-main",
+  "seqNum": 40,
+  "category": "1.5",
+  "estimatedTime": 480,
+  "difficulty": "medium",
+  "name": "Расставьте окончания",
+  "description": "Выберите окончание и вставьте его в пропуск в слове словосочетания."
+}

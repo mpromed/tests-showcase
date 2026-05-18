@@ -1,0 +1,9 @@
+{
+  "id": "test-37-main",
+  "seqNum": 32,
+  "category": "1.5",
+  "estimatedTime": 900,
+  "difficulty": "medium",
+  "name": "Выбор предмета Категории 1-5",
+  "description": "Пять уровней по темам; нажмите «Послушайте» и выберите картинку."
+}

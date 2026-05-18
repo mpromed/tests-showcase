@@ -1,0 +1,9 @@
+{
+  "id": "test-44-main",
+  "seqNum": 39,
+  "category": "1.5",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "4 лишний",
+  "description": "Выберите лишнее слово из четырёх (или пяти) вариантов. Две попытки на задание."
+}

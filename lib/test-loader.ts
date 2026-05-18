@@ -29,6 +29,16 @@ import { test32Main } from "../tests/test-32-main";
 import { test33Main } from "../tests/test-33-main";
 import { test34Main } from "../tests/test-34-main";
 import { test35Main } from "../tests/test-35-main";
+import { test36Main } from "../tests/test-36-main";
+import { test37Main } from "../tests/test-37-main";
+import { test38Main } from "../tests/test-38-main";
+import { test39Main } from "../tests/test-39-main";
+import { test40Main } from "../tests/test-40-main";
+import { test41Main } from "../tests/test-41-main";
+import { test42Main } from "../tests/test-42-main";
+import { test43Main } from "../tests/test-43-main";
+import { test44Main } from "../tests/test-44-main";
+import { test45Main } from "../tests/test-45-main";
 
 const allTests: RegisteredTest[] = [
   test01Mame,
@@ -61,6 +71,16 @@ const allTests: RegisteredTest[] = [
   test33Main,
   test34Main,
   test35Main,
+  test36Main,
+  test37Main,
+  test38Main,
+  test39Main,
+  test40Main,
+  test41Main,
+  test42Main,
+  test43Main,
+  test44Main,
+  test45Main,
 ];
 
 export function getAllTests(): RegisteredTest[] {
