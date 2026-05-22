@@ -1,0 +1,9 @@
+{
+  "id": "test-54-main",
+  "seqNum": 49,
+  "category": "1.2",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Найти слово на букву К",
+  "description": "Выделите буквы слов на «К» в строке и нажмите «Готово»."
+}

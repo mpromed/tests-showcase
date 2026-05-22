@@ -1,0 +1,9 @@
+{
+  "id": "test-53-main",
+  "seqNum": 48,
+  "category": "1.2",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Найти слово на букву Ж",
+  "description": "Выделите буквы слов на «Ж» в строке и нажмите «Готово»."
+}

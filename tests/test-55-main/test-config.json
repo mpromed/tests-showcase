@@ -1,0 +1,9 @@
+{
+  "id": "test-55-main",
+  "seqNum": 50,
+  "category": "1.2",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Найти слово на букву Р",
+  "description": "Выделите буквы слов на «Р» в строке и нажмите «Готово»."
+}

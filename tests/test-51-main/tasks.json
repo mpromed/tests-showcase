@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "phrases": [
+      { "id": 1, "phrase": "КРАСНЫЙ _", "correctWord": "ПОМИДОР" },
+      { "id": 2, "phrase": "КРАСНАЯ _", "correctWord": "ПОМАДА" },
+      { "id": 3, "phrase": "КРАСНОЕ _", "correctWord": "ЗНАМЯ" },
+      { "id": 4, "phrase": "КРАСНЫЕ _", "correctWord": "САПОГИ" }
+    ]
+  },
+  {
+    "id": 2,
+    "phrases": [
+      { "id": 1, "phrase": "ЖЁЛТЫЙ _", "correctWord": "ЛИМОН" },
+      { "id": 2, "phrase": "ЖЁЛТАЯ _", "correctWord": "КАРТОЧКА" },
+      { "id": 3, "phrase": "ЖЁЛТОЕ _", "correctWord": "ПЯТНО" },
+      { "id": 4, "phrase": "ЖЁЛТЫЕ _", "correctWord": "ТЮЛЬПАНЫ" }
+    ]
+  },
+  {
+    "id": 3,
+    "phrases": [
+      { "id": 1, "phrase": "ЗЕЛЁНЫЙ _", "correctWord": "ЧАЙ" },
+      { "id": 2, "phrase": "ЗЕЛЁНАЯ _", "correctWord": "ТРАВА" },
+      { "id": 3, "phrase": "ЗЕЛЁНОЕ _", "correctWord": "ЯБЛОКО" },
+      { "id": 4, "phrase": "ЗЕЛЁНЫЕ _", "correctWord": "ГЛАЗА" }
+    ]
+  },
+  {
+    "id": 4,
+    "phrases": [
+      { "id": 1, "phrase": "ЧЁРНЫЙ _", "correctWord": "ВОРОН" },
+      { "id": 2, "phrase": "ЧЁРНАЯ _", "correctWord": "САЖА" },
+      { "id": 3, "phrase": "ЧЁРНОЕ _", "correctWord": "МОРЕ" },
+      { "id": 4, "phrase": "ЧЁРНЫЕ _", "correctWord": "ТУФЛИ" }
+    ]
+  },
+  {
+    "id": 5,
+    "phrases": [
+      { "id": 1, "phrase": "БЕЛЫЙ _", "correctWord": "СНЕГ" },
+      { "id": 2, "phrase": "БЕЛАЯ _", "correctWord": "СКАТЕРТЬ" },
+      { "id": 3, "phrase": "БЕЛОЕ _", "correctWord": "ОБЛАКО" },
+      { "id": 4, "phrase": "БЕЛЫЕ _", "correctWord": "НОСКИ" }
+    ]
+  },
+  {
+    "id": 6,
+    "phrases": [
+      { "id": 1, "phrase": "ШЕРСТЯНОЙ _", "correctWord": "ШАРФ" },
+      { "id": 2, "phrase": "ШЕРСТЯНАЯ _", "correctWord": "ШАПКА" },
+      { "id": 3, "phrase": "ШЕРСТЯНОЕ _", "correctWord": "ОДЕЯЛО" },
+      { "id": 4, "phrase": "ШЕРСТЯНЫЕ _", "correctWord": "ВАРЕЖКИ" }
+    ]
+  },
+  {
+    "id": 7,
+    "phrases": [
+      { "id": 1, "phrase": "КОЖАНЫЙ _", "correctWord": "РЕМЕНЬ" },
+      { "id": 2, "phrase": "КОЖАНАЯ _", "correctWord": "СУМКА" },
+      { "id": 3, "phrase": "КОЖАНОЕ _", "correctWord": "КРЕСЛО" },
+      { "id": 4, "phrase": "КОЖАНЫЕ _", "correctWord": "БОТИНКИ" }
+    ]
+  },
+  {
+    "id": 8,
+    "phrases": [
+      { "id": 1, "phrase": "ДЕРЕВЯННЫЙ _", "correctWord": "ЯЩИК" },
+      { "id": 2, "phrase": "ДЕРЕВЯННАЯ _", "correctWord": "ЛОЖКА" },
+      { "id": 3, "phrase": "ДЕРЕВЯННОЕ _", "correctWord": "КОРЫТО" },
+      { "id": 4, "phrase": "ДЕРЕВЯННЫЕ _", "correctWord": "СТУПЕНИ" }
+    ]
+  },
+  {
+    "id": 9,
+    "phrases": [
+      { "id": 1, "phrase": "СТЕКЛЯННЫЙ _", "correctWord": "СТАКАН" },
+      { "id": 2, "phrase": "СТЕКЛЯННАЯ _", "correctWord": "БУТЫЛКА" },
+      { "id": 3, "phrase": "СТЕКЛЯННОЕ _", "correctWord": "БЛЮДО" },
+      { "id": 4, "phrase": "СТЕКЛЯННЫЕ _", "correctWord": "ДВЕРИ" }
+    ]
+  },
+  {
+    "id": 10,
+    "phrases": [
+      { "id": 1, "phrase": "СЛАДКИЙ _", "correctWord": "КОМПОТ" },
+      { "id": 2, "phrase": "СЛАДКАЯ _", "correctWord": "ВАТА" },
+      { "id": 3, "phrase": "СЛАДКОЕ _", "correctWord": "ВАРЕНЬЕ" },
+      { "id": 4, "phrase": "СЛАДКИЕ _", "correctWord": "ЛЕДЕНЦЫ" }
+    ]
+  },
+  {
+    "id": 11,
+    "phrases": [
+      { "id": 1, "phrase": "ПУСТОЙ _", "correctWord": "ЧЕМОДАН" },
+      { "id": 2, "phrase": "ПУСТАЯ _", "correctWord": "КОМНАТА" },
+      { "id": 3, "phrase": "ПУСТОЕ _", "correctWord": "ВЕДРО" },
+      { "id": 4, "phrase": "ПУСТЫЕ _", "correctWord": "ТАРЕЛКИ" }
+    ]
+  },
+  {
+    "id": 12,
+    "phrases": [
+      { "id": 1, "phrase": "ТРУДНЫЙ _", "correctWord": "ВЫБОР" },
+      { "id": 2, "phrase": "ТРУДНАЯ _", "correctWord": "РАБОТА" },
+      { "id": 3, "phrase": "ТРУДНОЕ _", "correctWord": "ЗАДАНИЕ" },
+      { "id": 4, "phrase": "ТРУДНЫЕ _", "correctWord": "ВОПРОСЫ" }
+    ]
+  },
+  {
+    "id": 13,
+    "phrases": [
+      { "id": 1, "phrase": "СПЕЛЫЙ _", "correctWord": "АПЕЛЬСИН" },
+      { "id": 2, "phrase": "СПЕЛАЯ _", "correctWord": "ГРУША" },
+      { "id": 3, "phrase": "СПЕЛОЕ _", "correctWord": "МАНГО" },
+      { "id": 4, "phrase": "СПЕЛЫЕ _", "correctWord": "ВИШНИ" }
+    ]
+  },
+  {
+    "id": 14,
+    "phrases": [
+      { "id": 1, "phrase": "МЯГКИЙ _", "correctWord": "ДИВАН" },
+      { "id": 2, "phrase": "МЯГКАЯ _", "correctWord": "ПОДУШКА" },
+      { "id": 3, "phrase": "МЯГКОЕ _", "correctWord": "СИДЕНЬЕ" },
+      { "id": 4, "phrase": "МЯГКИЕ _", "correctWord": "ИГРУШКИ" }
+    ]
+  },
+  {
+    "id": 15,
+    "phrases": [
+      { "id": 1, "phrase": "ТЁПЛЫЙ _", "correctWord": "ВЕЧЕР" },
+      { "id": 2, "phrase": "ТЁПЛАЯ _", "correctWord": "ПОГОДА" },
+      { "id": 3, "phrase": "ТЁПЛОЕ _", "correctWord": "МОЛОКО" },
+      { "id": 4, "phrase": "ТЁПЛЫЕ _", "correctWord": "ТАПОЧКИ" }
+    ]
+  },
+  {
+    "id": 16,
+    "phrases": [
+      { "id": 1, "phrase": "ЧИСТЫЙ _", "correctWord": "ВОЗДУХ" },
+      { "id": 2, "phrase": "ЧИСТАЯ _", "correctWord": "РУБАШКА" },
+      { "id": 3, "phrase": "ЧИСТОЕ _", "correctWord": "НЕБО" },
+      { "id": 4, "phrase": "ЧИСТЫЕ _", "correctWord": "РУКИ" }
+    ]
+  },
+  {
+    "id": 17,
+    "phrases": [
+      { "id": 1, "phrase": "РЕДКИЙ _", "correctWord": "СЛУЧАЙ" },
+      { "id": 2, "phrase": "РЕДКАЯ _", "correctWord": "МОНЕТА" },
+      { "id": 3, "phrase": "РЕДКОЕ _", "correctWord": "ЯВЛЕНИЕ" },
+      { "id": 4, "phrase": "РЕДКИЕ _", "correctWord": "КНИГИ" }
+    ]
+  },
+  {
+    "id": 18,
+    "phrases": [
+      { "id": 1, "phrase": "ЛЕСНОЙ _", "correctWord": "ПОЖАР" },
+      { "id": 2, "phrase": "ЛЕСНАЯ _", "correctWord": "ОПУШКА" },
+      { "id": 3, "phrase": "ЛЕСНОЕ _", "correctWord": "ОЗЕРО" },
+      { "id": 4, "phrase": "ЛЕСНЫЕ _", "correctWord": "ЗВЕРИ" }
+    ]
+  },
+  {
+    "id": 19,
+    "phrases": [
+      { "id": 1, "phrase": "ТОНКИЙ _", "correctWord": "ЛЁД" },
+      { "id": 2, "phrase": "ТОНКАЯ _", "correctWord": "СТРУЙКА" },
+      { "id": 3, "phrase": "ТОНКОЕ _", "correctWord": "КРУЖЕВО" },
+      { "id": 4, "phrase": "ТОНКИЕ _", "correctWord": "ГУБЫ" }
+    ]
+  },
+  {
+    "id": 20,
+    "phrases": [
+      { "id": 1, "phrase": "НОЧНОЙ _", "correctWord": "СОН" },
+      { "id": 2, "phrase": "НОЧНАЯ _", "correctWord": "БАБОЧКА" },
+      { "id": 3, "phrase": "НОЧНОЕ _", "correctWord": "ЗРЕНИЕ" },
+      { "id": 4, "phrase": "НОЧНЫЕ _", "correctWord": "ЗАМОРОЗКИ" }
+    ]
+  },
+  {
+    "id": 21,
+    "phrases": [
+      { "id": 1, "phrase": "СТАРЫЙ _", "correctWord": "ГОРОД" },
+      { "id": 2, "phrase": "СТАРАЯ _", "correctWord": "КРЕПОСТЬ" },
+      { "id": 3, "phrase": "СТАРОЕ _", "correctWord": "РУЖЬЁ" },
+      { "id": 4, "phrase": "СТАРЫЕ _", "correctWord": "ДЖИНСЫ" }
+    ]
+  },
+  {
+    "id": 22,
+    "phrases": [
+      { "id": 1, "phrase": "ВЫСОКИЙ _", "correctWord": "КАБЛУК" },
+      { "id": 2, "phrase": "ВЫСОКАЯ _", "correctWord": "БЕРЁЗА" },
+      { "id": 3, "phrase": "ВЫСОКОЕ _", "correctWord": "КАЧЕСТВО" },
+      { "id": 4, "phrase": "ВЫСОКИЕ _", "correctWord": "ГОРЫ" }
+    ]
+  },
+  {
+    "id": 23,
+    "phrases": [
+      { "id": 1, "phrase": "ЗИМНИЙ _", "correctWord": "САД" },
+      { "id": 2, "phrase": "ЗИМНЯЯ _", "correctWord": "СПЯЧКА" },
+      { "id": 3, "phrase": "ЗИМНЕЕ _", "correctWord": "ПАЛЬТО" },
+      { "id": 4, "phrase": "ЗИМНИЕ _", "correctWord": "КАНИКУЛЫ" }
+    ]
+  },
+  {
+    "id": 24,
+    "phrases": [
+      { "id": 1, "phrase": "БУМАЖНЫЙ _", "correctWord": "КОНВЕРТ" },
+      { "id": 2, "phrase": "БУМАЖНАЯ _", "correctWord": "ФАБРИКА" },
+      { "id": 3, "phrase": "БУМАЖНОЕ _", "correctWord": "ПОЛОТЕНЦЕ" },
+      { "id": 4, "phrase": "БУМАЖНЫЕ _", "correctWord": "САЛФЕТКИ" }
+    ]
+  },
+  {
+    "id": 25,
+    "phrases": [
+      { "id": 1, "phrase": "ДЕТСКИЙ _", "correctWord": "САД" },
+      { "id": 2, "phrase": "ДЕТСКАЯ _", "correctWord": "КОЛЯСКА" },
+      { "id": 3, "phrase": "ДЕТСКОЕ _", "correctWord": "ПИТАНИЕ" },
+      { "id": 4, "phrase": "ДЕТСКИЕ _", "correctWord": "ФИЛЬМЫ" }
+    ]
+  },
+  {
+    "id": 26,
+    "phrases": [
+      { "id": 1, "phrase": "БОЛЬШОЙ _", "correctWord": "ДУБ" },
+      { "id": 2, "phrase": "БОЛЬШАЯ _", "correctWord": "КРОВАТЬ" },
+      { "id": 3, "phrase": "БОЛЬШОЕ _", "correctWord": "ВЕДРО" },
+      { "id": 4, "phrase": "БОЛЬШИЕ _", "correctWord": "ГЛАЗА" }
+    ]
+  },
+  {
+    "id": 27,
+    "phrases": [
+      { "id": 1, "phrase": "НИЗКИЙ _", "correctWord": "МОСТ" },
+      { "id": 2, "phrase": "НИЗКАЯ _", "correctWord": "ЦЕНА" },
+      { "id": 3, "phrase": "НИЗКОЕ _", "correctWord": "ДАВЛЕНИЕ" },
+      { "id": 4, "phrase": "НИЗКИЕ _", "correctWord": "МЫСЛИ" }
+    ]
+  },
+  {
+    "id": 28,
+    "phrases": [
+      { "id": 1, "phrase": "ЛЁГКИЙ _", "correctWord": "ЗАВТРАК" },
+      { "id": 2, "phrase": "ЛЁГКАЯ _", "correctWord": "ПРОХЛАДА" },
+      { "id": 3, "phrase": "ЛЁГКОЕ _", "correctWord": "ДЫХАНИЕ" },
+      { "id": 4, "phrase": "ЛЁГКИЕ _", "correctWord": "ЗАДАНИЯ" }
+    ]
+  },
+  {
+    "id": 29,
+    "phrases": [
+      { "id": 1, "phrase": "ГРЯЗНЫЙ _", "correctWord": "БАК" },
+      { "id": 2, "phrase": "ГРЯЗНАЯ _", "correctWord": "КАСТРЮЛЯ" },
+      { "id": 3, "phrase": "ГРЯЗНОЕ _", "correctWord": "БЕЛЬЁ" },
+      { "id": 4, "phrase": "ГРЯЗНЫЕ _", "correctWord": "ВОЛОСЫ" }
+    ]
+  },
+  {
+    "id": 30,
+    "phrases": [
+      { "id": 1, "phrase": "ГОРЬКИЙ _", "correctWord": "ШОКОЛАД" },
+      { "id": 2, "phrase": "ГОРЬКАЯ _", "correctWord": "МИКСТУРА" },
+      { "id": 3, "phrase": "ГОРЬКОЕ _", "correctWord": "РАЗОЧАРОВАНИЕ" },
+      { "id": 4, "phrase": "ГОРЬКИЕ _", "correctWord": "СЛЁЗЫ" }
+    ]
+  },
+  {
+    "id": 31,
+    "phrases": [
+      { "id": 1, "phrase": "ТВЁРДЫЙ _", "correctWord": "СЫР" },
+      { "id": 2, "phrase": "ТВЁРДАЯ _", "correctWord": "ПОЧВА" },
+      { "id": 3, "phrase": "ТВЁРДОЕ _", "correctWord": "ПОКРЫТИЕ" },
+      { "id": 4, "phrase": "ТВЁРДЫЕ _", "correctWord": "КАМНИ" }
+    ]
+  },
+  {
+    "id": 32,
+    "phrases": [
+      { "id": 1, "phrase": "ЛЕТНИЙ _", "correctWord": "ОТПУСК" },
+      { "id": 2, "phrase": "ЛЕТНЯЯ _", "correctWord": "ВЕРАНДА" },
+      { "id": 3, "phrase": "ЛЕТНЕЕ _", "correctWord": "КАФЕ" },
+      { "id": 4, "phrase": "ЛЕТНИЕ _", "correctWord": "БРЮКИ" }
+    ]
+  },
+  {
+    "id": 33,
+    "phrases": [
+      { "id": 1, "phrase": "ГОРЯЧИЙ _", "correctWord": "ПЕСОК" },
+      { "id": 2, "phrase": "ГОРЯЧАЯ _", "correctWord": "БАТАРЕЯ" },
+      { "id": 3, "phrase": "ГОРЯЧЕЕ _", "correctWord": "КАКАО" },
+      { "id": 4, "phrase": "ГОРЯЧИЕ _", "correctWord": "ИСТОЧНИКИ" }
+    ]
+  },
+  {
+    "id": 34,
+    "phrases": [
+      { "id": 1, "phrase": "МАЛЕНЬКИЙ _", "correctWord": "ЛЮК" },
+      { "id": 2, "phrase": "МАЛЕНЬКАЯ _", "correctWord": "КОРОБКА" },
+      { "id": 3, "phrase": "МАЛЕНЬКОЕ _", "correctWord": "ЗЕРКАЛО" },
+      { "id": 4, "phrase": "МАЛЕНЬКИЕ _", "correctWord": "РУЧКИ" }
+    ]
+  },
+  {
+    "id": 35,
+    "phrases": [
+      { "id": 1, "phrase": "ТОЛСТЫЙ _", "correctWord": "СТВОЛ" },
+      { "id": 2, "phrase": "ТОЛСТАЯ _", "correctWord": "КНИГА" },
+      { "id": 3, "phrase": "ТОЛСТОЕ _", "correctWord": "СТЕКЛО" },
+      { "id": 4, "phrase": "ТОЛСТЫЕ _", "correctWord": "ПРУТЬЯ" }
+    ]
+  },
+  {
+    "id": 36,
+    "phrases": [
+      { "id": 1, "phrase": "ДОБРЫЙ _", "correctWord": "СОВЕТ" },
+      { "id": 2, "phrase": "ДОБРАЯ _", "correctWord": "УЛЫБКА" },
+      { "id": 3, "phrase": "ДОБРОЕ _", "correctWord": "ДЕЛО" },
+      { "id": 4, "phrase": "ДОБРЫЕ _", "correctWord": "ГЛАЗА" }
+    ]
+  }
+]

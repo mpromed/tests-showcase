@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "letters": ["Ш", "Ж"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "_ АЛО", "correctLetters": ["Ж"] },
+          { "id": 2, "word": "_ ИЛО", "correctLetters": ["Ш"] },
+          { "id": 3, "word": "_ УК", "correctLetters": ["Ж"] },
+          { "id": 4, "word": "_ УТ", "correctLetters": ["Ш"] },
+          { "id": 5, "word": "_ АЛЬ", "correctLetters": ["Ш"] },
+          { "id": 6, "word": "_ АРИК", "correctLetters": ["Ш"] },
+          { "id": 7, "word": "ЛО _ КА", "correctLetters": ["Ж"] },
+          { "id": 8, "word": "ГРУ _ А", "correctLetters": ["Ш"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "ЛАНДЫ _", "correctLetters": ["Ш"] },
+          { "id": 2, "word": "_ ЕЛТОК", "correctLetters": ["Ж"] },
+          { "id": 3, "word": "_ УРНАЛ", "correctLetters": ["Ж"] },
+          { "id": 4, "word": "_ ОРТЫ", "correctLetters": ["Ш"] },
+          { "id": 5, "word": "_ АБРЫ", "correctLetters": ["Ш"] },
+          { "id": 6, "word": "_ КОЛА", "correctLetters": ["Ш"] },
+          { "id": 7, "word": "_ РЕБИЙ", "correctLetters": ["Ш"] },
+          { "id": 8, "word": "_ НУРОК", "correctLetters": ["Ш"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "_ ТУКА", "correctLetters": ["Ш"] },
+          { "id": 2, "word": "_ ПАГАТ", "correctLetters": ["Ш"] },
+          { "id": 3, "word": "МЕ _ ОК", "correctLetters": ["Ш"] },
+          { "id": 4, "word": "_ УРАВЛЬ", "correctLetters": ["Ж"] },
+          { "id": 5, "word": "КРУ _ ОК", "correctLetters": ["Ж"] },
+          { "id": 6, "word": "_ АХМАТЫ", "correctLetters": ["Ш"] },
+          { "id": 7, "word": "ПИРО _ ОК", "correctLetters": ["Ж"] },
+          { "id": 8, "word": "РЕ _ ЁТКА", "correctLetters": ["Ш"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "_ А _ КИ", "correctLetters": ["Ш", "Ш"] },
+          { "id": 2, "word": "_ ЕМЧУ _ ИНА", "correctLetters": ["Ж", "Ж"] },
+          { "id": 3, "word": "_ ЕНЬ _ ЕНЬ", "correctLetters": ["Ж", "Ш"] },
+          { "id": 4, "word": "_ А _ ОК", "correctLetters": ["Ш", "Ж"] },
+          { "id": 5, "word": "_ АНТА _ ИСТ", "correctLetters": ["Ш", "Ж"] },
+          { "id": 6, "word": "_ АР _", "correctLetters": ["Ш", "Ж"] },
+          { "id": 7, "word": "_ ПА _ КА", "correctLetters": ["Ш", "Ж"] },
+          { "id": 8, "word": "_ И _ КА", "correctLetters": ["Ш", "Ш"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "letters": ["З", "С"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "КРА _ КА", "correctLetters": ["С"] },
+          { "id": 2, "word": "БЛУ _ КА", "correctLetters": ["З"] },
+          { "id": 3, "word": "МИ _ КА", "correctLetters": ["С"] },
+          { "id": 4, "word": "УКА _ КА", "correctLetters": ["З"] },
+          { "id": 5, "word": "САЛА _ КИ", "correctLetters": ["З"] },
+          { "id": 6, "word": "ПЛЯ _ КА", "correctLetters": ["С"] },
+          { "id": 7, "word": "РЕДИ _ КА", "correctLetters": ["С"] },
+          { "id": 8, "word": "ЗАВЯ _ КА", "correctLetters": ["З"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "У _ КИЙ", "correctLetters": ["З"] },
+          { "id": 2, "word": "ВЯ _ КИЙ", "correctLetters": ["З"] },
+          { "id": 3, "word": "РЕ _ КИЙ", "correctLetters": ["З"] },
+          { "id": 4, "word": "СКОЛЬ _ КИЙ", "correctLetters": ["З"] },
+          { "id": 5, "word": "_ А _ УХА", "correctLetters": ["З", "С"] },
+          { "id": 6, "word": "_ АНО _ А", "correctLetters": ["З", "З"] },
+          { "id": 7, "word": "_ АВЕ _ А", "correctLetters": ["З", "С"] },
+          { "id": 8, "word": "_ А _ АДА", "correctLetters": ["З", "С"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "_ ЛЁ _ Ы", "correctLetters": ["С", "З"] },
+          { "id": 2, "word": "_ ВЕ _ ДА", "correctLetters": ["З", "З"] },
+          { "id": 3, "word": "_ А _ АН", "correctLetters": ["С", "З"] },
+          { "id": 4, "word": "РА _ _ КА _", "correctLetters": ["С", "С", "З"] },
+          { "id": 5, "word": "_ РА _ Ы", "correctLetters": ["З", "З"] },
+          { "id": 6, "word": "_ АПА _ Ы", "correctLetters": ["З", "С"] },
+          { "id": 7, "word": "_ АПИ _ КА", "correctLetters": ["З", "С"] },
+          { "id": 8, "word": "УК _ У _", "correctLetters": ["С", "С"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "_ ТРАУ _", "correctLetters": ["С", "С"] },
+          { "id": 2, "word": "_ А _ ОЛКА", "correctLetters": ["З", "С"] },
+          { "id": 3, "word": "_ О _ И _ КА", "correctLetters": ["С", "С", "С"] },
+          { "id": 4, "word": "_ ТРЕКО _ А", "correctLetters": ["С", "З"] },
+          { "id": 5, "word": "_ КА _ АТЬ", "correctLetters": ["С", "З"] },
+          { "id": 6, "word": "_ ВЯ _ АТЬ", "correctLetters": ["С", "З"] },
+          { "id": 7, "word": "_ ВО _ ИТЬ", "correctLetters": ["С", "З"] },
+          { "id": 8, "word": "_ А _ ЕВАТЬ", "correctLetters": ["З", "С"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "letters": ["К", "Г"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "_ ЛЮЧ", "correctLetters": ["К"] },
+          { "id": 2, "word": "_ ОНГ", "correctLetters": ["Г"] },
+          { "id": 3, "word": "_ РЕХ", "correctLetters": ["Г"] },
+          { "id": 4, "word": "_ РУГ", "correctLetters": ["К"] },
+          { "id": 5, "word": "_ ОЧКА", "correctLetters": ["К"] },
+          { "id": 6, "word": "_ ОРЛО", "correctLetters": ["Г"] },
+          { "id": 7, "word": "ПО _ ОЙ", "correctLetters": ["К"] },
+          { "id": 8, "word": "ЛО _ ОН", "correctLetters": ["К"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "ПО _ ОН", "correctLetters": ["Г"] },
+          { "id": 2, "word": "РА _ ЕТА", "correctLetters": ["К"] },
+          { "id": 3, "word": "Ш _ ОЛА", "correctLetters": ["К"] },
+          { "id": 4, "word": "ПА _ ЕТ", "correctLetters": ["К"] },
+          { "id": 5, "word": "ДЁ _ ОТЬ", "correctLetters": ["Г"] },
+          { "id": 6, "word": "ПИРО _", "correctLetters": ["Г"] },
+          { "id": 7, "word": "ВРА _", "correctLetters": ["К"] },
+          { "id": 8, "word": "ЧУЛО _", "correctLetters": ["К"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "ЧЕРДА _", "correctLetters": ["К"] },
+          { "id": 2, "word": "ПО _ ЛОН", "correctLetters": ["Г"] },
+          { "id": 3, "word": "ФЛА _ ШТО _", "correctLetters": ["К", "К"] },
+          { "id": 4, "word": "_ ЛЯ _ СА", "correctLetters": ["К", "К"] },
+          { "id": 5, "word": "_ ОЛ _ ОТКИ", "correctLetters": ["К", "Г"] },
+          { "id": 6, "word": "_ О _ ОТЬ", "correctLetters": ["К", "Г"] },
+          { "id": 7, "word": "_ РОМ _ ОСТЬ", "correctLetters": ["Г", "К"] },
+          { "id": 8, "word": "ВА _ ОНЕТ _ А", "correctLetters": ["Г", "К"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "_ ОРБУШ _ А", "correctLetters": ["Г", "К"] },
+          { "id": 2, "word": "_ ИОС _", "correctLetters": ["К", "К"] },
+          { "id": 3, "word": "ЗА _ ЛУШ _ А", "correctLetters": ["Г", "К"] },
+          { "id": 4, "word": "ТРА _ И _ ОМЕДИЯ", "correctLetters": ["Г", "К"] },
+          { "id": 5, "word": "ВИНО _ РАДНИ _", "correctLetters": ["Г", "К"] },
+          { "id": 6, "word": "_ О _ АРДА", "correctLetters": ["К", "К"] },
+          { "id": 7, "word": "РО _ АТ _ А", "correctLetters": ["Г", "К"] },
+          { "id": 8, "word": "ПО _ РЕМУШ _ А", "correctLetters": ["Г", "К"] }
+        ]
+      }
+    ]
+  }
+]

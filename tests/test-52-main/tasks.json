@@ -1,0 +1,173 @@
+[
+  {
+    "id": 1,
+    "items": ["у", "е"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "ехать на машин_", "correctItem": "е" },
+          { "id": 2, "phrase": "говорить по телефон_", "correctItem": "у" },
+          { "id": 3, "phrase": "есть каш_", "correctItem": "у" },
+          { "id": 4, "phrase": "написать на лист_", "correctItem": "е" },
+          { "id": 5, "phrase": "сидеть на стул_", "correctItem": "е" },
+          { "id": 6, "phrase": "доить коров_", "correctItem": "у" },
+          { "id": 7, "phrase": "читать книг_", "correctItem": "у" },
+          { "id": 8, "phrase": "лежать на печк_", "correctItem": "е" },
+          { "id": 9, "phrase": "жевать солом_", "correctItem": "у" },
+          { "id": 10, "phrase": "переходить улиц_", "correctItem": "у" },
+          { "id": 11, "phrase": "загорать на пляж_", "correctItem": "е" },
+          { "id": 12, "phrase": "нарисовать на стен_", "correctItem": "е" },
+          { "id": 13, "phrase": "подниматься в гор_", "correctItem": "у" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "items": ["у", "е"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "ходить в майк_", "correctItem": "е" },
+          { "id": 2, "phrase": "купить шуб_", "correctItem": "у" },
+          { "id": 3, "phrase": "мечтать об отпуск_", "correctItem": "е" },
+          { "id": 4, "phrase": "сидеть в комнат_", "correctItem": "е" },
+          { "id": 5, "phrase": "зажечь свеч_", "correctItem": "у" },
+          { "id": 6, "phrase": "выйти на террас_", "correctItem": "у" },
+          { "id": 7, "phrase": "прочитать в газет_", "correctItem": "е" },
+          { "id": 8, "phrase": "залить вод_", "correctItem": "у" },
+          { "id": 9, "phrase": "плавать в рек_", "correctItem": "е" },
+          { "id": 10, "phrase": "выкопать ям_", "correctItem": "у" },
+          { "id": 11, "phrase": "зашить дырк_", "correctItem": "у" },
+          { "id": 12, "phrase": "увидеть на экран_", "correctItem": "е" },
+          { "id": 13, "phrase": "забыть о встреч_", "correctItem": "е" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "items": ["ой", "а"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "заниматься музык_", "correctItem": "ой" },
+          { "id": 2, "phrase": "смотреть с балкон_", "correctItem": "а" },
+          { "id": 3, "phrase": "пить из стакан_", "correctItem": "а" },
+          { "id": 4, "phrase": "обливаться вод_", "correctItem": "ой" },
+          { "id": 5, "phrase": "достать из короб_", "correctItem": "а" },
+          { "id": 6, "phrase": "идти за ед_", "correctItem": "ой" },
+          { "id": 7, "phrase": "интересоваться игр_", "correctItem": "ой" },
+          { "id": 8, "phrase": "уехать из город_", "correctItem": "а" },
+          { "id": 9, "phrase": "стоять за осин_", "correctItem": "ой" },
+          { "id": 10, "phrase": "достать из колодц_", "correctItem": "а" },
+          { "id": 11, "phrase": "вынуть из карман_", "correctItem": "а" },
+          { "id": 12, "phrase": "писать ручк_", "correctItem": "ой" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "items": ["у", "а"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "решить задач_", "correctItem": "у" },
+          { "id": 2, "phrase": "открыть банк_", "correctItem": "у" },
+          { "id": 3, "phrase": "выгуливать щенк_", "correctItem": "а" },
+          { "id": 4, "phrase": "сушить одежд_", "correctItem": "у" },
+          { "id": 5, "phrase": "уехать из город_", "correctItem": "а" },
+          { "id": 6, "phrase": "выглянуть из окн_", "correctItem": "а" },
+          { "id": 7, "phrase": "качать ребенк_", "correctItem": "а" },
+          { "id": 8, "phrase": "выливать вод_", "correctItem": "у" },
+          { "id": 9, "phrase": "водить машин_", "correctItem": "у" },
+          { "id": 10, "phrase": "посетить врач_", "correctItem": "а" },
+          { "id": 11, "phrase": "поднять бочк_", "correctItem": "у" },
+          { "id": 12, "phrase": "достать из рюкзак_", "correctItem": "а" },
+          { "id": 13, "phrase": "перелить из стакан_", "correctItem": "а" },
+          { "id": 14, "phrase": "спросить совет_", "correctItem": "а" },
+          { "id": 15, "phrase": "забросить удочк_", "correctItem": "у" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "items": ["и", "ой"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "прятаться за стен_", "correctItem": "ой" },
+          { "id": 2, "phrase": "махать рук_", "correctItem": "ой" },
+          { "id": 3, "phrase": "выпустить из рук_", "correctItem": "и" },
+          { "id": 4, "phrase": "лежать на кроват_", "correctItem": "и" },
+          { "id": 5, "phrase": "вытирать тряпк_", "correctItem": "ой" },
+          { "id": 6, "phrase": "есть из тарелк_", "correctItem": "и" },
+          { "id": 7, "phrase": "достать из сумк_", "correctItem": "и" },
+          { "id": 8, "phrase": "отмерять пипетк_", "correctItem": "ой" },
+          { "id": 9, "phrase": "обливаться вод_", "correctItem": "ой" },
+          { "id": 10, "phrase": "выйти из кухн_", "correctItem": "и" },
+          { "id": 11, "phrase": "раскатать скалк_", "correctItem": "ой" },
+          { "id": 12, "phrase": "поливать из лейк_", "correctItem": "и" },
+          { "id": 13, "phrase": "достать из папк_", "correctItem": "и" },
+          { "id": 14, "phrase": "ударить ног_", "correctItem": "ой" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "items": ["а", "ом"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "заниматься футбол_", "correctItem": "ом" },
+          { "id": 2, "phrase": "слезть с дерев_", "correctItem": "а" },
+          { "id": 3, "phrase": "рубить топор_", "correctItem": "ом" },
+          { "id": 4, "phrase": "выплеснуть из ведр_", "correctItem": "а" },
+          { "id": 5, "phrase": "подметать веник_", "correctItem": "ом" },
+          { "id": 6, "phrase": "пригласить капитан_", "correctItem": "а" },
+          { "id": 7, "phrase": "сходить за ребенк_", "correctItem": "ом" },
+          { "id": 8, "phrase": "ждать сигнал_", "correctItem": "а" },
+          { "id": 9, "phrase": "кататься верх_", "correctItem": "ом" },
+          { "id": 10, "phrase": "мигать фонарик_", "correctItem": "ом" },
+          { "id": 11, "phrase": "скинуть с плеч_", "correctItem": "а" },
+          { "id": 12, "phrase": "читать с лист_", "correctItem": "а" },
+          { "id": 13, "phrase": "лежать под ковр_", "correctItem": "ом" },
+          { "id": 14, "phrase": "поймать грач_", "correctItem": "а" },
+          { "id": 15, "phrase": "прихлопнуть комар_", "correctItem": "а" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "items": ["ем", "а"],
+    "cards": [
+      {
+        "id": 1,
+        "phrases": [
+          { "id": 1, "phrase": "выйти из банк_", "correctItem": "а" },
+          { "id": 2, "phrase": "расчесать гребн_", "correctItem": "ем" },
+          { "id": 3, "phrase": "достать из мешк_", "correctItem": "а" },
+          { "id": 4, "phrase": "следить за солнц_", "correctItem": "ем" },
+          { "id": 5, "phrase": "сидеть с младенц_", "correctItem": "ем" },
+          { "id": 6, "phrase": "ударить камн_", "correctItem": "ем" },
+          { "id": 7, "phrase": "посетить врач_", "correctItem": "а" },
+          { "id": 8, "phrase": "вернуться из театр_", "correctItem": "а" },
+          { "id": 9, "phrase": "ехать с водител_", "correctItem": "ем" },
+          { "id": 10, "phrase": "наблюдать за лебед_", "correctItem": "ем" },
+          { "id": 11, "phrase": "учиться на актёр_", "correctItem": "а" },
+          { "id": 12, "phrase": "познакомиться с писател_", "correctItem": "ем" }
+        ]
+      }
+    ]
+  }
+]

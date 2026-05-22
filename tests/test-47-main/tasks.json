@@ -1,0 +1,188 @@
+[
+  {
+    "id": 1,
+    "letters": ["Ш", "Ж"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "НАДЕ_НАЯ ДРУ_БА", "correctLetters": ["Ж", "Ж"] },
+          { "id": 2, "word": "СВЕ_АЯ КА_А", "correctLetters": ["Ж", "Ш"] },
+          { "id": 3, "word": "МЕ_ОК КАРТО_КИ", "correctLetters": ["Ш", "Ш"] },
+          { "id": 4, "word": "_ЕРСТЯНАЯ ОДЕ_ДА", "correctLetters": ["Ш", "Ж"] },
+          { "id": 5, "word": "РЫ_АЯ КО_КА", "correctLetters": ["Ж", "Ш"] },
+          { "id": 6, "word": "_ЕЛЕЗНАЯ КРЫ_А", "correctLetters": ["Ж", "Ш"] },
+          { "id": 7, "word": "КНИ_НЫЙ _КАФ", "correctLetters": ["Ж", "Ш"] },
+          { "id": 8, "word": "БУМА_НЫЙ МЕ_ОК", "correctLetters": ["Ж", "Ш"] },
+          { "id": 9, "word": "_ВЕЙНАЯ МА_ИНКА", "correctLetters": ["Ш", "Ш"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "БЛИ_НЯЯ _КОЛА", "correctLetters": ["Ж", "Ш"] },
+          { "id": 2, "word": "ДОМА_НЕЕ _ИВОТНОЕ", "correctLetters": ["Ш", "Ж"] },
+          { "id": 3, "word": "ТЯ_ЁЛЫЙ _ЛЕМ", "correctLetters": ["Ж", "Ш"] },
+          { "id": 4, "word": "_ЕЛЕЗНАЯ КРУ_КА", "correctLetters": ["Ж", "Ж"] },
+          { "id": 5, "word": "ЛО_АДИНОЕ Р_АНИЕ", "correctLetters": ["Ш", "Ж"] },
+          { "id": 6, "word": "ПАСТУ_ИЙ РО_ОК", "correctLetters": ["Ш", "Ж"] },
+          { "id": 7, "word": "КО_АНАЯ _АПКА", "correctLetters": ["Ж", "Ш"] },
+          { "id": 8, "word": "НУ_НЫЕ МА_ИНЫ", "correctLetters": ["Ж", "Ш"] },
+          { "id": 9, "word": "_ИРНОЕ _АРКОЕ", "correctLetters": ["Ж", "Ж"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "НЕ_НЫЙ ТВОРО_ОК", "correctLetters": ["Ж", "Ж"] },
+          { "id": 2, "word": "_АДНЫЙ МЕДВЕ_ОНОК", "correctLetters": ["Ж", "Ж"] },
+          { "id": 3, "word": "КРО_ЕЧНЫЙ МЫ_ОНОК", "correctLetters": ["Ш", "Ш"] },
+          { "id": 4, "word": "_УСТРЫЙ _ЕРЕБЕНОК", "correctLetters": ["Ш", "Ж"] },
+          { "id": 5, "word": "ПЫ_НЫЙ ПИРО_ОК", "correctLetters": ["Ш", "Ж"] },
+          { "id": 6, "word": "А_УРНАЯ РЕ_ЁТКА", "correctLetters": ["Ж", "Ш"] },
+          { "id": 7, "word": "РЕ_ИТЕЛЬНЫЙ _ПА_ИСТ", "correctLetters": ["Ш", "Ш", "Ж"] },
+          { "id": 8, "word": "ВЫС_ИЙ ПИЛОТА_", "correctLetters": ["Ш", "Ж"] },
+          { "id": 9, "word": "_ЁЛТЫЙ ДО_ДЕВИК", "correctLetters": ["Ж", "Ж"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "ГОВЯ_ИЙ ФАР_", "correctLetters": ["Ж", "Ш"] },
+          { "id": 2, "word": "ВОЗДУ_НЫЙ _АР", "correctLetters": ["Ш", "Ш"] },
+          { "id": 3, "word": "ШЕР_АВАЯ КО_А", "correctLetters": ["Ш", "Ж"] },
+          { "id": 4, "word": "_ИКАРНЫЙ _ИНЬОН", "correctLetters": ["Ш", "Ш"] },
+          { "id": 5, "word": "_ИРОКИЙ _ЕСТ", "correctLetters": ["Ш", "Ж"] },
+          { "id": 6, "word": "КРУ_ЕВНАЯ МАНИ_КА", "correctLetters": ["Ж", "Ш", "Ш"] },
+          { "id": 7, "word": "МАЛЕНЬ_АЯ БУ_АШКА", "correctLetters": ["К", "К"] },
+          { "id": 8, "word": "СУ_ЕНАЯ ГРУ_А", "correctLetters": ["Ш", "Ш"] },
+          { "id": 9, "word": "ВА_НОЕ ДОСТИ_ЕНИЕ", "correctLetters": ["Ж", "Ж"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "letters": ["З", "С"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "КРА_НАЯ РО_А", "correctLetters": ["С", "З"] },
+          { "id": 2, "word": "_ИЛЬНАЯ ГРО_А", "correctLetters": ["С", "З"] },
+          { "id": 3, "word": "_ПЕЛЫЕ АРБУ_Ы", "correctLetters": ["С", "З"] },
+          { "id": 4, "word": "_КУПАЯ СЛЕ_А", "correctLetters": ["С", "З"] },
+          { "id": 5, "word": "_ТЕННАЯ ГА_ЕТА", "correctLetters": ["С", "З"] },
+          { "id": 6, "word": "_ЛОМАННЫЙ _ОНТИК", "correctLetters": ["С", "З"] },
+          { "id": 7, "word": "_АБАВНАЯ ОБЕ_ЬЯНКА", "correctLetters": ["З", "З"] },
+          { "id": 8, "word": "ИНТЕРЕ_НОЕ _АНЯТИЕ", "correctLetters": ["С", "З"] },
+          { "id": 9, "word": "РУС_КАЯ БЕРЁ_КА", "correctLetters": ["С", "З"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "КРА_НАЯ _ЫПЬ", "correctLetters": ["С", "С"] },
+          { "id": 2, "word": "ВКУ_НЫЙ _УП", "correctLetters": ["С", "С"] },
+          { "id": 3, "word": "_ДОРОВЫЙ _УБ", "correctLetters": ["З", "З"] },
+          { "id": 4, "word": "РУ_АЯ КО_ИЧКА", "correctLetters": ["С", "С"] },
+          { "id": 5, "word": "_ЛОЖНЫЙ КРО__ВОРД", "correctLetters": ["С", "С", "С"] },
+          { "id": 6, "word": "РЕ_ВЫЙ КО_ЛИК", "correctLetters": ["З", "З"] },
+          { "id": 7, "word": "МОРО_НЫЙ ВО_ДУХ", "correctLetters": ["З", "З"] },
+          { "id": 8, "word": "КУ_Т _МОРОДИНЫ", "correctLetters": ["С", "С"] },
+          { "id": 9, "word": "_ТАРАЯ ПО_ЛОВИЦА", "correctLetters": ["С", "С"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "НЕ_НАКОМАЯ _КА_КА", "correctLetters": ["З", "С", "З"] },
+          { "id": 2, "word": "МА_ЛЯНАЯ КРА_КА", "correctLetters": ["С", "С"] },
+          { "id": 3, "word": "ВЯ_АНЫЙ _ВИТЕР", "correctLetters": ["З", "С"] },
+          { "id": 4, "word": "_ЕКРЕТНЫЙ ГРУ_", "correctLetters": ["С", "З"] },
+          { "id": 5, "word": "_МЕЛЫЙ ВОДОЛА_", "correctLetters": ["С", "З"] },
+          { "id": 6, "word": "_АБАВНЫЙ _ВЕРЁК", "correctLetters": ["З", "З"] },
+          { "id": 7, "word": "ДЕР_КИЙ ПО_ТУПОК", "correctLetters": ["З", "С"] },
+          { "id": 8, "word": "БЛИ_КОЕ РАС_ТОЯНИЕ", "correctLetters": ["З", "С"] },
+          { "id": 9, "word": "РЕ_КОЕ _АМЕЧАНИЕ", "correctLetters": ["З", "З"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "СКОЛЬ_КАЯ _МЕЯ", "correctLetters": ["З", "С"] },
+          { "id": 2, "word": "_ИЛЬНАЯ _А_УХА", "correctLetters": ["С", "З", "С"] },
+          { "id": 3, "word": "_АКА_НОЕ ПИ_ЬМО", "correctLetters": ["З", "З", "С"] },
+          { "id": 4, "word": "_А_ОХШИЕ ЛИ_ТЬЯ", "correctLetters": ["З", "С", "С"] },
+          { "id": 5, "word": "_АПИ_АННОЕ _АДАНИЕ", "correctLetters": ["З", "С", "З"] },
+          { "id": 6, "word": "_ЕЛЁНАЯ _АНАВЕ_КА", "correctLetters": ["З", "З", "С", "С"] },
+          { "id": 7, "word": "_НЕЖНЫЕ _АНО_Ы", "correctLetters": ["С", "З", "С"] },
+          { "id": 8, "word": "КРА_ИВАЯ _ТРЕКО_А", "correctLetters": ["С", "С", "З"] },
+          { "id": 9, "word": "ВЕ_ЁЛЫЕ РАС_КА_Ы", "correctLetters": ["С", "С", "С", "З"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "letters": ["К", "Г"],
+    "cards": [
+      {
+        "id": 1,
+        "words": [
+          { "id": 1, "word": "НА_РУДНЫЙ _АРМАН", "correctLetters": ["К", "К"] },
+          { "id": 2, "word": "_ОРЬ_АЯ МИ_СТУРА", "correctLetters": ["Г", "К", "К"] },
+          { "id": 3, "word": "ЛАТЕ_СНЫЕ ПЕРЧАТ_И", "correctLetters": ["К", "К"] },
+          { "id": 4, "word": "_УБИНС_АЯ СИ_АРА", "correctLetters": ["К", "К", "Г"] },
+          { "id": 5, "word": "И_РИСТЫЙ НАПИТО_", "correctLetters": ["Г", "К"] },
+          { "id": 6, "word": "ЗА_ОРОДНЫЙ _ЛУБ", "correctLetters": ["Г", "К"] },
+          { "id": 7, "word": "_РЯЗНЫЕ САПО_И", "correctLetters": ["Г", "Г"] },
+          { "id": 8, "word": "ДРА_ОЦЕННЫЙ _АМЕНЬ", "correctLetters": ["Г", "К"] },
+          { "id": 9, "word": "ВЕЛИ_ИЙ _НЯЗЬ", "correctLetters": ["К", "К"] }
+        ]
+      },
+      {
+        "id": 2,
+        "words": [
+          { "id": 1, "word": "О_ОРОДНОЕ ПУ_АЛО", "correctLetters": ["Г", "Г"] },
+          { "id": 2, "word": "ЖУТ_ИЙ ВОЗ_ЛАС", "correctLetters": ["К", "Г"] },
+          { "id": 3, "word": "СТРО_ОЕ НА_АЗАНИЕ", "correctLetters": ["Г", "К"] },
+          { "id": 4, "word": "_АРТОЧНАЯ _ОЛОДА", "correctLetters": ["К", "К"] },
+          { "id": 5, "word": "_РУЗОВОЙ ВА_ОН", "correctLetters": ["Г", "Г"] },
+          { "id": 6, "word": "_ЛЯНЦЕВАЯ БУМА_А", "correctLetters": ["Г", "Г"] },
+          { "id": 7, "word": "МОРЯЦ_АЯ БЕС_ОЗЫР_А", "correctLetters": ["К", "К", "К"] },
+          { "id": 8, "word": "ПОЛО_ИЙ С_ЛОН", "correctLetters": ["Г", "К"] },
+          { "id": 9, "word": "РЕ_ИСТРАЦИОННЫЙ ЗНА_", "correctLetters": ["Г", "К"] }
+        ]
+      },
+      {
+        "id": 3,
+        "words": [
+          { "id": 1, "word": "_ОБЕЛЕН В _АМКЕ", "correctLetters": ["Г", "К"] },
+          { "id": 2, "word": "ПИРАТС_ИЙ _ЛАД", "correctLetters": ["К", "К"] },
+          { "id": 3, "word": "И_РА В ПЕТАН_", "correctLetters": ["Г", "К"] },
+          { "id": 4, "word": "ВЗЫС_АТЕЛЬНЫЙ _УРМАН", "correctLetters": ["К", "Г"] },
+          { "id": 5, "word": "_АС_АДЁРС_ИЙ ТРЮ_", "correctLetters": ["К", "К", "К", "К"] },
+          { "id": 6, "word": "А_РЕССИВНАЯ МА_А_А", "correctLetters": ["Г", "Г", "К"] },
+          { "id": 7, "word": "_ИСЛОЕ МОЛО_О", "correctLetters": ["К", "К"] },
+          { "id": 8, "word": "ЛЁ__ИЙ ЗАВТРА_", "correctLetters": ["Г", "К", "К"] },
+          { "id": 9, "word": "_РУПНЫЙ РО_АТЫЙ С_ОТ", "correctLetters": ["К", "Г", "К"] }
+        ]
+      },
+      {
+        "id": 4,
+        "words": [
+          { "id": 1, "word": "_УСТАЯ _РИВА", "correctLetters": ["Г", "Г"] },
+          { "id": 2, "word": "СЛЕПО_ _ИСТИ", "correctLetters": ["К", "К"] },
+          { "id": 3, "word": "ШО_ОЛАДНЫЙ _РЕМ", "correctLetters": ["К", "К"] },
+          { "id": 4, "word": "ШЁЛ_ОВАЯ БЛУЗ_А", "correctLetters": ["К", "К"] },
+          { "id": 5, "word": "_ОРЖЕТ_А ИЗ _УНИЦЫ", "correctLetters": ["Г", "К", "К"] },
+          { "id": 6, "word": "_ЕНЕРАЛЬНАЯ УБОР_А", "correctLetters": ["Г", "К"] },
+          { "id": 7, "word": "_РУШЕВЫЙ _ОМПОТ", "correctLetters": ["Г", "К"] },
+          { "id": 8, "word": "С_АЛИСТЫЙ БЕРЕ_", "correctLetters": ["К", "Г"] },
+          { "id": 9, "word": "_У_ОЛЬНЫЙ СПЕ_ТА_ЛЬ", "correctLetters": ["К", "К", "К", "К"] }
+        ]
+      }
+    ]
+  }
+]

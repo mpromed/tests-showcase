@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "analogs": [
+      { "id": 1, "analog": "СКРИПКА-ФУТЛЯР", "firstWord": "САБЛЯ", "wordVariants": ["клинок", "ножны", "шашка"], "correctWord": "ножны" },
+      { "id": 2, "analog": "ЗВУКИ-НОТЫ", "firstWord": "ЧИСЛА", "wordVariants": ["сумма", "буквы", "цифры"], "correctWord": "цифры" },
+      { "id": 3, "analog": "БАРАБАН-БОЙ", "firstWord": "КОЛОКОЛ", "wordVariants": ["звон", "язык", "звук"], "correctWord": "звон" },
+      { "id": 4, "analog": "МУЗЫКА-КОМПОЗИТОР", "firstWord": "ЗДАНИЕ", "wordVariants": ["строитель", "архитектор", "макет"], "correctWord": "архитектор" },
+      { "id": 5, "analog": "ИНЖЕНЕР-ИНСТИТУТ", "firstWord": "МУЗЫКАНТ", "wordVariants": ["филармония", "консерватория", "музыка"], "correctWord": "консерватория" }
+    ]
+  },
+  {
+    "id": 2,
+    "analogs": [
+      { "id": 1, "analog": "ТЕАТР-СЦЕНА", "firstWord": "ЦИРК", "wordVariants": ["клоун", "манеж", "занавес"], "correctWord": "манеж" },
+      { "id": 2, "analog": "ФУТБОЛИСТ-БУТСЫ", "firstWord": "БАЛЕРИНА", "wordVariants": ["пуанты", "балет", "пачка"], "correctWord": "пуанты" },
+      { "id": 3, "analog": "МОЛЬБЕРТ-КАРТИНА", "firstWord": "ПЮПИТР", "wordVariants": ["скрипка", "ноты", "колба"], "correctWord": "ноты" },
+      { "id": 4, "analog": "ДЕВУШКА-МАКИЯЖ", "firstWord": "КЛОУН", "wordVariants": ["цирк", "цирк", "грим"], "correctWord": "грим" },
+      { "id": 5, "analog": "АПТЕКА-ФАРМАЦЕВТ", "firstWord": "МАГАЗИН", "wordVariants": ["витрина", "покупатель", "продавец"], "correctWord": "продавец" }
+    ]
+  },
+  {
+    "id": 3,
+    "analogs": [
+      { "id": 1, "analog": "ДИНАМИК-ЗВУК", "firstWord": "РАМПА", "wordVariants": ["свет", "сцена", "театр"], "correctWord": "свет" },
+      { "id": 2, "analog": "СПЕКТАКЛЬ-ПЬЕСА", "firstWord": "ФИЛЬМ", "wordVariants": ["режиссер", "кино", "сценарий"], "correctWord": "сценарий" },
+      { "id": 3, "analog": "ПТИЦА-ЯЙЦА", "firstWord": "РЫБА", "wordVariants": ["чешуя", "икра", "река"], "correctWord": "икра" },
+      { "id": 4, "analog": "ЧАЙ-САМОВАР", "firstWord": "КОФЕ", "wordVariants": ["турка", "зерно", "гуща"], "correctWord": "турка" },
+      { "id": 5, "analog": "ВРАЧ-ХАЛАТ", "firstWord": "КОСМОНАВТ", "wordVariants": ["ракета", "скафандр", "космодром"], "correctWord": "скафандр" }
+    ]
+  },
+  {
+    "id": 4,
+    "analogs": [
+      { "id": 1, "analog": "ДОЖДЬ-КАПЛЯ", "firstWord": "СНЕГ", "wordVariants": ["сугроб", "снежинка", "зима"], "correctWord": "снежинка" },
+      { "id": 2, "analog": "МОЛНИЯ-СВЕТ", "firstWord": "ГРОМ", "wordVariants": ["звук", "гроза", "ветер"], "correctWord": "звук" },
+      { "id": 3, "analog": "ГОРА-ПЕЩЕРА", "firstWord": "ДЕРЕВО", "wordVariants": ["ствол", "гнездо", "дупло"], "correctWord": "дупло" },
+      { "id": 4, "analog": "ВОДА-ЖАЖДА", "firstWord": "ПИЩА", "wordVariants": ["кафе", "голод", "обед"], "correctWord": "голод" },
+      { "id": 5, "analog": "ЗЕРНО-АМБАР", "firstWord": "ДЕНЬГИ", "wordVariants": ["банк", "монета", "цена"], "correctWord": "банк" }
+    ]
+  },
+  {
+    "id": 5,
+    "analogs": [
+      { "id": 1, "analog": "ГРУНТ-ОПОЛЗЕНЬ", "firstWord": "СНЕГ", "wordVariants": ["метель", "лавина", "сугроб"], "correctWord": "лавина" },
+      { "id": 2, "analog": "МОРЕ-ВОДА", "firstWord": "ПУСТЫНЯ", "wordVariants": ["песок", "жара", "Сахара"], "correctWord": "песок" },
+      { "id": 3, "analog": "ВЕТЕР-ШКВАЛ", "firstWord": "ДОЖДЬ", "wordVariants": ["капля", "осень", "ливень"], "correctWord": "ливень" },
+      { "id": 4, "analog": "КАРТОФЕЛЬ-КОЖУРА", "firstWord": "ЛУК", "wordVariants": ["шелуха", "луковица", "грядка"], "correctWord": "шелуха" },
+      { "id": 5, "analog": "ВАГОН-ПОЕЗД", "firstWord": "ВЕРБЛЮД", "wordVariants": ["пустыня", "караван", "горб"], "correctWord": "караван" }
+    ]
+  },
+  {
+    "id": 6,
+    "analogs": [
+      { "id": 1, "analog": "ОГОНЬ-ПОЖАР", "firstWord": "ВОДА", "wordVariants": ["жажда", "наводнение", "озеро"], "correctWord": "наводнение" },
+      { "id": 2, "analog": "СНЕГ-СУГРОБ", "firstWord": "ПЕСОК", "wordVariants": ["пустыня", "бархан", "пляж"], "correctWord": "бархан" },
+      { "id": 3, "analog": "АВТОБУС-ВОДИТЕЛЬ", "firstWord": "ПОЕЗД", "wordVariants": ["вагон", "машинист", "вокзал"], "correctWord": "машинист" },
+      { "id": 4, "analog": "РЫБА-УДОЧКА", "firstWord": "БАБОЧКА", "wordVariants": ["сачок", "луг", "нектар"], "correctWord": "сачок" },
+      { "id": 5, "analog": "ПАСТА-ТЮБИК", "firstWord": "ДУХИ", "wordVariants": ["аромат", "флакон", "жидкость"], "correctWord": "флакон" }
+    ]
+  }
+]
