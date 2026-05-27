@@ -1,0 +1,225 @@
+[
+  {
+    "id": 1,
+    "wordPart": "СОК",
+    "words": [
+      { "id": 1, "wordBasis": "РОВИЩЕ", "correctWord": "СОКРОВИЩЕ" },
+      { "id": 2, "wordBasis": "КУ", "correctWord": "КУСОК" },
+      { "id": 3, "wordBasis": "СПИ", "correctWord": "СПИСОК" },
+      { "id": 4, "wordBasis": "ОЛ", "correctWord": "СОКОЛ" },
+      { "id": 5, "wordBasis": "ОТГОЛО", "correctWord": "ОТГОЛОСОК" },
+      { "id": 6, "wordBasis": "РАЩЕНИЕ", "correctWord": "СОКРАЩЕНИЕ" },
+      { "id": 7, "wordBasis": "БРО", "correctWord": "БРОСОК" },
+      { "id": 8, "wordBasis": "ВИ", "correctWord": "ВИСОК" }
+    ]
+  },
+  {
+    "id": 2,
+    "wordPart": "МО",
+    "words": [
+      { "id": 1, "wordBasis": "РЩИНА", "correctWord": "МОРЩИНА" },
+      { "id": 2, "wordBasis": "ЛОТОК", "correctWord": "МОЛОТОК" },
+      { "id": 3, "wordBasis": "ЧАЛКА", "correctWord": "МОЧАЛКА" },
+      { "id": 4, "wordBasis": "БЕЛЬ", "correctWord": "БЕЛЬМО" },
+      { "id": 5, "wordBasis": "НАХ", "correctWord": "МОНАХ" },
+      { "id": 6, "wordBasis": "РДА", "correctWord": "МОРДА" },
+      { "id": 7, "wordBasis": "СУ", "correctWord": "СУМО" },
+      { "id": 8, "wordBasis": "РЖ", "correctWord": "МОРЖ" }
+    ]
+  },
+  {
+    "id": 3,
+    "wordPart": "ЛО",
+    "words": [
+      { "id": 1, "wordBasis": "ТЕРЕЯ", "correctWord": "ЛОТЕРЕЯ" },
+      { "id": 2, "wordBasis": "ЗЕРКА", "correctWord": "ЗЕРКАЛО" },
+      { "id": 3, "wordBasis": "РЕМЕС", "correctWord": "РЕМЕСЛО" },
+      { "id": 4, "wordBasis": "КАТОР", "correctWord": "ЛОКАТОР" },
+      { "id": 5, "wordBasis": "ПОВИД", "correctWord": "ПОВИДЛО" },
+      { "id": 6, "wordBasis": "ВКОСТЬ", "correctWord": "ЛОВКОСТЬ" },
+      { "id": 7, "wordBasis": "СОСЬ", "correctWord": "ЛОСОСЬ" },
+      { "id": 8, "wordBasis": "КРЕС", "correctWord": "КРЕСЛО" }
+    ]
+  },
+  {
+    "id": 4,
+    "wordPart": "КО",
+    "words": [
+      { "id": 1, "wordBasis": "СИТЕЧ", "correctWord": "СИТЕЧКО" },
+      { "id": 2, "wordBasis": "ДРЕВ", "correctWord": "ДРЕВКО" },
+      { "id": 3, "wordBasis": "ЧЕГАР", "correctWord": "КОЧЕГАР" },
+      { "id": 4, "wordBasis": "ЛУКОШ", "correctWord": "ЛУКОШКО" },
+      { "id": 5, "wordBasis": "СТЫЛЬ", "correctWord": "КОСТЫЛЬ" },
+      { "id": 6, "wordBasis": "ЛОКОЛ", "correctWord": "КОЛОКОЛ" },
+      { "id": 7, "wordBasis": "ГОРЛЫШ", "correctWord": "ГОРЛЫШКО" },
+      { "id": 8, "wordBasis": "ЛДУН", "correctWord": "КОЛДУН" }
+    ]
+  },
+  {
+    "id": 5,
+    "wordPart": "ГОН",
+    "words": [
+      { "id": 1, "wordBasis": "ЩИК", "correctWord": "ГОНЩИК" },
+      { "id": 2, "wordBasis": "ЖАР", "correctWord": "ЖАРГОН" },
+      { "id": 3, "wordBasis": "ЧАР", "correctWord": "ГОНЧАР" },
+      { "id": 4, "wordBasis": "ФУР", "correctWord": "ФУРГОН" },
+      { "id": 5, "wordBasis": "ПО", "correctWord": "ПОГОН" },
+      { "id": 6, "wordBasis": "ДОЛА", "correctWord": "ГОНДОЛА" },
+      { "id": 7, "wordBasis": "ЕЦ", "correctWord": "ГОНЕЦ" },
+      { "id": 8, "wordBasis": "САМО", "correctWord": "САМОГОН" }
+    ]
+  },
+  {
+    "id": 6,
+    "wordPart": "ВО",
+    "words": [
+      { "id": 1, "wordBasis": "РОТНИК", "correctWord": "ВОРОТНИК" },
+      { "id": 2, "wordBasis": "ЦАРСТ", "correctWord": "ЦАРСТВО" },
+      { "id": 3, "wordBasis": "ЙЛОК", "correctWord": "ВОЙЛОК" },
+      { "id": 4, "wordBasis": "МУЖЕСТ", "correctWord": "МУЖЕСТВО" },
+      { "id": 5, "wordBasis": "КРУЖЕ", "correctWord": "КРУЖЕВО" },
+      { "id": 6, "wordBasis": "ЛКОДАВ", "correctWord": "ВОЛКОДАВ" },
+      { "id": 7, "wordBasis": "ТОПЛИ", "correctWord": "ТОПЛИВО" },
+      { "id": 8, "wordBasis": "ЛШЕБНИК", "correctWord": "ВОЛШЕБНИК" }
+    ]
+  },
+  {
+    "id": 7,
+    "wordPart": "БОЛ",
+    "words": [
+      { "id": 1, "wordBasis": "ОТО", "correctWord": "БОЛОТО" },
+      { "id": 2, "wordBasis": "ФУТ", "correctWord": "ФУТБОЛ" },
+      { "id": 3, "wordBasis": "ОНКА", "correctWord": "БОЛОНКА" },
+      { "id": 4, "wordBasis": "ВАН", "correctWord": "БОЛВАН" },
+      { "id": 5, "wordBasis": "БЕЙС", "correctWord": "БЕЙСБОЛ" },
+      { "id": 6, "wordBasis": "ТУН", "correctWord": "БОЛТУН" },
+      { "id": 7, "wordBasis": "ЕЗНЬ", "correctWord": "БОЛЕЗНЬ" },
+      { "id": 8, "wordBasis": "БАЛА", "correctWord": "БАЛАБОЛ" }
+    ]
+  },
+  {
+    "id": 8,
+    "wordPart": "ША",
+    "words": [
+      { "id": 1, "wordBasis": "ЛАП", "correctWord": "ЛАПША" },
+      { "id": 2, "wordBasis": "РМАНКА", "correctWord": "ШАРМАНКА" },
+      { "id": 3, "wordBasis": "ХТЁР", "correctWord": "ШАХТЁР" },
+      { "id": 4, "wordBasis": "КЛАВИ", "correctWord": "КЛАВИША" },
+      { "id": 5, "wordBasis": "ГЕЙ", "correctWord": "ГЕЙША" },
+      { "id": 6, "wordBasis": "МПУР", "correctWord": "ШАМПУР" },
+      { "id": 7, "wordBasis": "ХМАТЫ", "correctWord": "ШАХМАТЫ" },
+      { "id": 8, "wordBasis": "АФИ", "correctWord": "АФИША" }
+    ]
+  },
+  {
+    "id": 9,
+    "wordPart": "ЧА",
+    "words": [
+      { "id": 1, "wordBasis": "САРАН", "correctWord": "САРАНЧА" },
+      { "id": 2, "wordBasis": "СОВОЙ", "correctWord": "ЧАСОВОЙ" },
+      { "id": 3, "wordBasis": "ЙНИК", "correctWord": "ЧАЙНИК" },
+      { "id": 4, "wordBasis": "ПЕРЕДА", "correctWord": "ПЕРЕДАЧА" },
+      { "id": 5, "wordBasis": "КАЛАН", "correctWord": "КАЛАНЧА" },
+      { "id": 6, "wordBasis": "СТУШКА", "correctWord": "ЧАСТУШКА" },
+      { "id": 7, "wordBasis": "ВСТРЕ", "correctWord": "ВСТРЕЧА" },
+      { "id": 8, "wordBasis": "СТОКОЛ", "correctWord": "ЧАСТОКОЛ" }
+    ]
+  },
+  {
+    "id": 10,
+    "wordPart": "СА",
+    "words": [
+      { "id": 1, "wordBasis": "ЛЮТ", "correctWord": "САЛЮТ" },
+      { "id": 2, "wordBasis": "НИ", "correctWord": "САНИ" },
+      { "id": 3, "wordBasis": "КО", "correctWord": "САКО" },
+      { "id": 4, "wordBasis": "ЛФЕТКА", "correctWord": "САЛФЕТКА" },
+      { "id": 5, "wordBasis": "ТЕРРА", "correctWord": "ТЕРРАСА" },
+      { "id": 6, "wordBasis": "КОЛБА", "correctWord": "КОЛБАСА" },
+      { "id": 7, "wordBasis": "УНА", "correctWord": "САУНА" },
+      { "id": 8, "wordBasis": "ТИРА", "correctWord": "САТИРА" }
+    ]
+  },
+  {
+    "id": 11,
+    "wordPart": "РА",
+    "words": [
+      { "id": 1, "wordBasis": "ГИТА", "correctWord": "ГИТАРА" },
+      { "id": 2, "wordBasis": "ДУГА", "correctWord": "РАДУГА" },
+      { "id": 3, "wordBasis": "ШВАБ", "correctWord": "ШВАБРА" },
+      { "id": 4, "wordBasis": "ФАНЕ", "correctWord": "ФАНЕРА" },
+      { "id": 5, "wordBasis": "ДОСТЬ", "correctWord": "РАДОСТЬ" },
+      { "id": 6, "wordBasis": "К", "correctWord": "РАК" },
+      { "id": 7, "wordBasis": "ЙОН", "correctWord": "РАЙОН" }
+    ]
+  },
+  {
+    "id": 12,
+    "wordPart": "НА",
+    "words": [
+      { "id": 1, "wordBasis": "ГЛИ", "correctWord": "ГЛИНА" },
+      { "id": 2, "wordBasis": "ПЁРСТОК", "correctWord": "НАПЁРСТОК" },
+      { "id": 3, "wordBasis": "ЛЬДИ", "correctWord": "ЛЬДИНА" },
+      { "id": 4, "wordBasis": "КОРО", "correctWord": "КОРОНА" },
+      { "id": 5, "wordBasis": "ТУРА", "correctWord": "НАТУРА" },
+      { "id": 6, "wordBasis": "ЛИМ", "correctWord": "НАЛИМ" },
+      { "id": 7, "wordBasis": "АНГИ", "correctWord": "АНГИНА" },
+      { "id": 8, "wordBasis": "ВЕТЧИ", "correctWord": "ВЕТЧИНА" }
+    ]
+  },
+  {
+    "id": 13,
+    "wordPart": "МА",
+    "words": [
+      { "id": 1, "wordBasis": "ФИЯ", "correctWord": "МАФИЯ" },
+      { "id": 2, "wordBasis": "ЧЕХА", "correctWord": "МАЧЕХА" },
+      { "id": 3, "wordBasis": "РЕКЛА", "correctWord": "РЕКЛАМА" },
+      { "id": 4, "wordBasis": "ФИР", "correctWord": "ФИРМА" },
+      { "id": 5, "wordBasis": "ШИНИСТ", "correctWord": "МАШИНИСТ" },
+      { "id": 6, "wordBasis": "ЛАХИТ", "correctWord": "МАЛАХИТ" },
+      { "id": 7, "wordBasis": "ПУ", "correctWord": "ПУМА" },
+      { "id": 8, "wordBasis": "ТЮРЬ", "correctWord": "ТЮРЬМА" }
+    ]
+  },
+  {
+    "id": 14,
+    "wordPart": "ЛА",
+    "words": [
+      { "id": 1, "wordBasis": "ПЧЕ", "correctWord": "ПЧЕЛА" },
+      { "id": 2, "wordBasis": "ГЕРЬ", "correctWord": "ЛАГЕРЬ" },
+      { "id": 3, "wordBasis": "СТИК", "correctWord": "ЛАСТИК" },
+      { "id": 4, "wordBasis": "СВЕК", "correctWord": "СВЕКЛА" },
+      { "id": 5, "wordBasis": "МЕТ", "correctWord": "МЕТЛА" },
+      { "id": 6, "wordBasis": "КАПСУ", "correctWord": "КАПСУЛА" },
+      { "id": 7, "wordBasis": "ВАНДА", "correctWord": "ЛАВАНДА" },
+      { "id": 8, "wordBasis": "ВР", "correctWord": "ЛАВР" }
+    ]
+  },
+  {
+    "id": 15,
+    "wordPart": "КА",
+    "words": [
+      { "id": 1, "wordBasis": "СТРЮЛЯ", "correctWord": "КАСТРЮЛЯ" },
+      { "id": 2, "wordBasis": "ШТУ", "correctWord": "ШТУКА" },
+      { "id": 3, "wordBasis": "РУБАШ", "correctWord": "РУБАШКА" },
+      { "id": 4, "wordBasis": "ДР", "correctWord": "КАДР" },
+      { "id": 5, "wordBasis": "МЕНЬ", "correctWord": "КАМЕНЬ" },
+      { "id": 6, "wordBasis": "ЛЕЙ", "correctWord": "ЛЕЙКА" },
+      { "id": 7, "wordBasis": "РУЧ", "correctWord": "РУЧКА" },
+      { "id": 8, "wordBasis": "РТА", "correctWord": "КАРТА" }
+    ]
+  },
+  {
+    "id": 16,
+    "wordPart": "БА",
+    "words": [
+      { "id": 1, "wordBasis": "СВАДЬ", "correctWord": "СВАДЬБА" },
+      { "id": 2, "wordBasis": "ТАРЕЯ", "correctWord": "БАТАРЕЯ" },
+      { "id": 3, "wordBasis": "БУШКА", "correctWord": "БАБУШКА" },
+      { "id": 4, "wordBasis": "СЛУЖ", "correctWord": "СЛУЖБА" },
+      { "id": 5, "wordBasis": "СНЯ", "correctWord": "БАСНЯ" },
+      { "id": 6, "wordBasis": "ЯН", "correctWord": "БАЯН" },
+      { "id": 7, "wordBasis": "ЖАЛО", "correctWord": "ЖАЛОБА" },
+      { "id": 8, "wordBasis": "ТРУ", "correctWord": "ТРУБА" }
+    ]
+  }
+]

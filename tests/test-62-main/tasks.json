@@ -1,0 +1,3426 @@
+[
+  {
+    "id": 1,
+    "words": [
+      { "original": "ВАИ", "correct": "ИВА" },
+      { "original": "ЯМИ", "correct": "ИМЯ" },
+      { "original": "ХОЭ", "correct": "ЭХО" },
+      { "original": "МАЯ", "correct": "ЯМА" },
+      { "original": "ЕАД", "correct": "ЕДА" }
+    ]
+  },
+  {
+    "id": 2,
+    "words": [
+      { "original": "АОС", "correct": "ОСА" },
+      { "original": "СУЫ", "correct": "УСЫ" },
+      { "original": "ХУА", "correct": "УХА" },
+      { "original": "ЛЮА", "correct": "ЮЛА" },
+      { "original": "ЛБА", "correct": "БАЛ" }
+    ]
+  },
+  {
+    "id": 3,
+    "words": [
+      { "original": "САБ", "correct": "БАС" },
+      { "original": "ГЕБ", "correct": "БЕГ" },
+      { "original": "ОББ", "correct": "БОБ" },
+      { "original": "КБЫ", "correct": "БЫК" },
+      { "original": "СВЕ", "correct": "ВЕС" }
+    ]
+  },
+  {
+    "id": 4,
+    "words": [
+      { "original": "ДИВ", "correct": "ВИД" },
+      { "original": "ВЗО", "correct": "ВОЗ" },
+      { "original": "ЗАГ", "correct": "ГАЗ" },
+      { "original": "ОГД", "correct": "ГОД" },
+      { "original": "РДА", "correct": "ДАР" }
+    ]
+  },
+  {
+    "id": 5,
+    "words": [
+      { "original": "ДДЕ", "correct": "ДЕД" },
+      { "original": "ОДМ", "correct": "ДОМ" },
+      { "original": "БУД", "correct": "ДУБ" },
+      { "original": "УШД", "correct": "ДУШ" },
+      { "original": "МЫД", "correct": "ДЫМ" }
+    ]
+  },
+  {
+    "id": 6,
+    "words": [
+      { "original": "РЖА", "correct": "ЖАР" },
+      { "original": "ИРЖ", "correct": "ЖИР" },
+      { "original": "КУЖ", "correct": "ЖУК" },
+      { "original": "БУЗ", "correct": "ЗУБ" },
+      { "original": "ЛЗА", "correct": "ЗАЛ" }
+    ]
+  },
+  {
+    "id": 7,
+    "words": [
+      { "original": "ТКИ", "correct": "КИТ" },
+      { "original": "МОК", "correct": "КОМ" },
+      { "original": "АЙЛ", "correct": "ЛАЙ" },
+      { "original": "ЛКА", "correct": "ЛАК" },
+      { "original": "ЕЛВ", "correct": "ЛЕВ" }
+    ]
+  },
+  {
+    "id": 8,
+    "words": [
+      { "original": "ЛСЕ", "correct": "ЛЕС" },
+      { "original": "ЩЕЛ", "correct": "ЛЕЩ" },
+      { "original": "ДЁЛ", "correct": "ЛЁД" },
+      { "original": "БОЛ", "correct": "ЛОБ" },
+      { "original": "ЛГУ", "correct": "ЛУГ" }
+    ]
+  },
+  {
+    "id": 9,
+    "words": [
+      { "original": "УКЛ", "correct": "ЛУК" },
+      { "original": "УЧЛ", "correct": "ЛУЧ" },
+      { "original": "КЮЛ", "correct": "ЛЮК" },
+      { "original": "ЙАМ", "correct": "МАЙ" },
+      { "original": "КАМ", "correct": "МАК" }
+    ]
+  },
+  {
+    "id": 10,
+    "words": [
+      { "original": "ЛЕМ", "correct": "МЕЛ" },
+      { "original": "ХМЕ", "correct": "МЕХ" },
+      { "original": "ЧЕМ", "correct": "МЕЧ" },
+      { "original": "ДЁМ", "correct": "МЁД" },
+      { "original": "ОХМ", "correct": "МОХ" }
+    ]
+  },
+  {
+    "id": 11,
+    "words": [
+      { "original": "ЖМУ", "correct": "МУЖ" },
+      { "original": "ЯМЧ", "correct": "МЯЧ" },
+      { "original": "ОНЖ", "correct": "НОЖ" },
+      { "original": "ХНЮ", "correct": "НЮХ" },
+      { "original": "РПА", "correct": "ПАР" }
+    ]
+  },
+  {
+    "id": 12,
+    "words": [
+      { "original": "СЁП", "correct": "ПЁС" },
+      { "original": "ПЛО", "correct": "ПОЛ" },
+      { "original": "ХУП", "correct": "ПУХ" },
+      { "original": "КАР", "correct": "РАК" },
+      { "original": "ИСР", "correct": "РИС" }
+    ]
+  },
+  {
+    "id": 13,
+    "words": [
+      { "original": "ГРО", "correct": "РОГ" },
+      { "original": "ДОР", "correct": "РОД" },
+      { "original": "ЙОР", "correct": "РОЙ" },
+      { "original": "ТРО", "correct": "РОТ" },
+      { "original": "ЯДР", "correct": "РЯД" }
+    ]
+  },
+  {
+    "id": 14,
+    "words": [
+      { "original": "АДС", "correct": "САД" },
+      { "original": "ОСК", "correct": "СОК" },
+      { "original": "МСО", "correct": "СОМ" },
+      { "original": "ДУС", "correct": "СУД" },
+      { "original": "КСУ", "correct": "СУК" }
+    ]
+  },
+  {
+    "id": 15,
+    "words": [
+      { "original": "НЫС", "correct": "СЫН" },
+      { "original": "РЫС", "correct": "СЫР" },
+      { "original": "ЗТА", "correct": "ТАЗ" },
+      { "original": "ДОХ", "correct": "ХОД" },
+      { "original": "РОХ", "correct": "ХОР" }
+    ]
+  },
+  {
+    "id": 16,
+    "words": [
+      { "original": "ЙАЧ", "correct": "ЧАЙ" },
+      { "original": "САЧ", "correct": "ЧАС" },
+      { "original": "ИЖЧ", "correct": "ЧИЖ" },
+      { "original": "ГАШ", "correct": "ШАГ" },
+      { "original": "РША", "correct": "ШАР" }
+    ]
+  },
+  {
+    "id": 17,
+    "words": [
+      { "original": "МУШ", "correct": "ШУМ" },
+      { "original": "ТИЩ", "correct": "ЩИТ" },
+      { "original": "ЯАБН", "correct": "БАНЯ" },
+      { "original": "РЯБУ", "correct": "БУРЯ" },
+      { "original": "СЫБУ", "correct": "БУСЫ" }
+    ]
+  },
+  {
+    "id": 18,
+    "words": [
+      { "original": "ААВЗ", "correct": "ВАЗА" },
+      { "original": "ТАВА", "correct": "ВАТА" },
+      { "original": "ЯЛВО", "correct": "ВОЛЯ" },
+      { "original": "ЩУГА", "correct": "ГУЩА" },
+      { "original": "ААТД", "correct": "ДАТА" }
+    ]
+  },
+  {
+    "id": 19,
+    "words": [
+      { "original": "ЧААД", "correct": "ДАЧА" },
+      { "original": "ЕЛДО", "correct": "ДЕЛО" },
+      { "original": "ЛЯОД", "correct": "ДОЛЯ" },
+      { "original": "УМДА", "correct": "ДУМА" },
+      { "original": "ЯДЫН", "correct": "ДЫНЯ" }
+    ]
+  },
+  {
+    "id": 20,
+    "words": [
+      { "original": "АШАК", "correct": "КАША" },
+      { "original": "ЖОАК", "correct": "КОЖА" },
+      { "original": "ФЕОК", "correct": "КОФЕ" },
+      { "original": "АПАЛ", "correct": "ЛАПА" },
+      { "original": "РИАЛ", "correct": "ЛИРА" }
+    ]
+  },
+  {
+    "id": 21,
+    "words": [
+      { "original": "УЖЛА", "correct": "ЛУЖА" },
+      { "original": "УПАЛ", "correct": "ЛУПА" },
+      { "original": "ЮЛИД", "correct": "ЛЮДИ" },
+      { "original": "РЕОМ", "correct": "МОРЕ" },
+      { "original": "ОМЫЛ", "correct": "МЫЛО" }
+    ]
+  },
+  {
+    "id": 22,
+    "words": [
+      { "original": "СОЯМ", "correct": "МЯСО" },
+      { "original": "АШОН", "correct": "НОША" },
+      { "original": "ААПР", "correct": "ПАРА" },
+      { "original": "АЕНП", "correct": "ПЕНА" },
+      { "original": "ЩИПА", "correct": "ПИЩА" }
+    ]
+  },
+  {
+    "id": 23,
+    "words": [
+      { "original": "ЛЕПО", "correct": "ПОЛЕ" },
+      { "original": "АМРА", "correct": "РАМА" },
+      { "original": "НААР", "correct": "РАНА" },
+      { "original": "ПРЕА", "correct": "РЕПА" },
+      { "original": "ЗОРА", "correct": "РОЗА" }
+    ]
+  },
+  {
+    "id": 24,
+    "words": [
+      { "original": "ЩАОР", "correct": "РОЩА" },
+      { "original": "ЫБРА", "correct": "РЫБА" },
+      { "original": "ЖААС", "correct": "САЖА" },
+      { "original": "ЛАСО", "correct": "САЛО" },
+      { "original": "ЕМСЯ", "correct": "СЕМЯ" }
+    ]
+  },
+  {
+    "id": 25,
+    "words": [
+      { "original": "НОСЕ", "correct": "СЕНО" },
+      { "original": "ТИСО", "correct": "СИТО" },
+      { "original": "ДАСО", "correct": "СОДА" },
+      { "original": "НЯСО", "correct": "СОНЯ" },
+      { "original": "ТЫОС", "correct": "СОТЫ" }
+    ]
+  },
+  {
+    "id": 26,
+    "words": [
+      { "original": "УШСА", "correct": "СУША" },
+      { "original": "ЕТМА", "correct": "ТЕМА" },
+      { "original": "НИТА", "correct": "ТИНА" },
+      { "original": "ЧУТА", "correct": "ТУЧА" },
+      { "original": "ААЧШ", "correct": "ЧАША" }
+    ]
+  },
+  {
+    "id": 27,
+    "words": [
+      { "original": "ЩАЧА", "correct": "ЧАЩА" },
+      { "original": "ДОЧУ", "correct": "ЧУДО" },
+      { "original": "ОЛШИ", "correct": "ШИЛО" },
+      { "original": "НАШИ", "correct": "ШИНА" },
+      { "original": "БАУШ", "correct": "ШУБА" }
+    ]
+  },
+  {
+    "id": 28,
+    "words": [
+      { "original": "УЩКА", "correct": "ЩУКА" },
+      { "original": "СЫЕВ", "correct": "ВЕСЫ" },
+      { "original": "ДАВО", "correct": "ВОДА" },
+      { "original": "АГРО", "correct": "ГОРА" },
+      { "original": "БАУГ", "correct": "ГУБА" }
+    ]
+  },
+  {
+    "id": 29,
+    "words": [
+      { "original": "ПОДЕ", "correct": "ДЕПО" },
+      { "original": "ЯДТИ", "correct": "ДИТЯ" },
+      { "original": "ГАУД", "correct": "ДУГА" },
+      { "original": "ИХУД", "correct": "ДУХИ" },
+      { "original": "ШАУД", "correct": "ДУША" }
+    ]
+  },
+  {
+    "id": 30,
+    "words": [
+      { "original": "РЫДА", "correct": "ДЫРА" },
+      { "original": "АРАЖ", "correct": "ЖАРА" },
+      { "original": "ЕНЖА", "correct": "ЖЕНА" },
+      { "original": "АРЗЯ", "correct": "ЗАРЯ" },
+      { "original": "ИМАЗ", "correct": "ЗИМА" }
+    ]
+  },
+  {
+    "id": 31,
+    "words": [
+      { "original": "ЗОАК", "correct": "КОЗА" },
+      { "original": "РОКА", "correct": "КОРА" },
+      { "original": "ОКСА", "correct": "КОСА" },
+      { "original": "ЦОЛИ", "correct": "ЛИЦО" },
+      { "original": "НУЛА", "correct": "ЛУНА" }
+    ]
+  },
+  {
+    "id": 32,
+    "words": [
+      { "original": "ОГНА", "correct": "НОГА" },
+      { "original": "ЕРПО", "correct": "ПЕРО" },
+      { "original": "РАПО", "correct": "ПОРА" },
+      { "original": "РЕЮП", "correct": "ПЮРЕ" },
+      { "original": "ЕКАР", "correct": "РЕКА" }
+    ]
+  },
+  {
+    "id": 33,
+    "words": [
+      { "original": "КУРА", "correct": "РУКА" },
+      { "original": "СОРА", "correct": "РОСА" },
+      { "original": "ВОАС", "correct": "СОВА" },
+      { "original": "ЛЕСО", "correct": "СЕЛО" },
+      { "original": "ОСФА", "correct": "СОФА" }
+    ]
+  },
+  {
+    "id": 34,
+    "words": [
+      { "original": "ААФТ", "correct": "ФАТА" },
+      { "original": "ЕНАЦ", "correct": "ЦЕНА" },
+      { "original": "СЫЧА", "correct": "ЧАСЫ" },
+      { "original": "КАЩЕ", "correct": "ЩЕКА" },
+      { "original": "ЕЙНИ", "correct": "ИНЕЙ" }
+    ]
+  },
+  {
+    "id": 35,
+    "words": [
+      { "original": "ИИСР", "correct": "ИРИС" },
+      { "original": "ДОВО", "correct": "ОВОД" },
+      { "original": "ЩОВО", "correct": "ОВОЩ" },
+      { "original": "ТЫОП", "correct": "ОПЫТ" },
+      { "original": "ОЛГУ", "correct": "УГОЛ" }
+    ]
+  },
+  {
+    "id": 36,
+    "words": [
+      { "original": "ЗЕЛУ", "correct": "УЗЕЛ" },
+      { "original": "АСУЖ", "correct": "УЖАС" },
+      { "original": "НИЖУ", "correct": "УЖИН" },
+      { "original": "ЕЙЛУ", "correct": "УЛЕЙ" },
+      { "original": "РОЮМ", "correct": "ЮМОР" }
+    ]
+  },
+  {
+    "id": 37,
+    "words": [
+      { "original": "ЕРЯЩ", "correct": "ЯЩЕР" },
+      { "original": "КИЯЩ", "correct": "ЯЩИК" },
+      { "original": "НТОЕ", "correct": "ЕНОТ" },
+      { "original": "МЮЗИ", "correct": "ИЗЮМ" },
+      { "original": "ОТИГ", "correct": "ИТОГ" }
+    ]
+  },
+  {
+    "id": 38,
+    "words": [
+      { "original": "ЕОДБ", "correct": "ОБЕД" },
+      { "original": "ВАЛО", "correct": "ОВАЛ" },
+      { "original": "ЁВСО", "correct": "ОВЁС" },
+      { "original": "ЛЁСО", "correct": "ОСЁЛ" },
+      { "original": "ЦЕОТ", "correct": "ОТЕЦ" }
+    ]
+  },
+  {
+    "id": 39,
+    "words": [
+      { "original": "ГАЧО", "correct": "ОЧАГ" },
+      { "original": "УРОБ", "correct": "УБОР" },
+      { "original": "ВАДУ", "correct": "УДАВ" },
+      { "original": "РАУД", "correct": "УДАР" },
+      { "original": "ДДОУ", "correct": "УДОД" }
+    ]
+  },
+  {
+    "id": 40,
+    "words": [
+      { "original": "РЗОУ", "correct": "УЗОР" },
+      { "original": "КЛОУ", "correct": "УКОЛ" },
+      { "original": "УРПО", "correct": "УПОР" },
+      { "original": "КРОУ", "correct": "УРОК" },
+      { "original": "СЁТУ", "correct": "УТЁС" }
+    ]
+  },
+  {
+    "id": 41,
+    "words": [
+      { "original": "УГТЮ", "correct": "УТЮГ" },
+      { "original": "ДУОХ", "correct": "УХОД" },
+      { "original": "АТЭЖ", "correct": "ЭТАЖ" },
+      { "original": "ПАТЭ", "correct": "ЭТАП" },
+      { "original": "ЕНЦЮ", "correct": "ЮНЕЦ" }
+    ]
+  },
+  {
+    "id": 42,
+    "words": [
+      { "original": "КЫЗЯ", "correct": "ЯЗЫК" },
+      { "original": "ЕРЕВ", "correct": "ВЕЕР" },
+      { "original": "ЯЗАЦ", "correct": "ЗАЯЦ" },
+      { "original": "СЯПО", "correct": "ПОЯС" },
+      { "original": "КУПА", "correct": "ПАУК" }
+    ]
+  },
+  {
+    "id": 43,
+    "words": [
+      { "original": "ТЭОП", "correct": "ПОЭТ" },
+      { "original": "ЮЗСО", "correct": "СОЮЗ" },
+      { "original": "КАЁЛ", "correct": "ЁЛКА" },
+      { "original": "АКУТ", "correct": "УТКА" },
+      { "original": "ОРТУ", "correct": "УТРО" }
+    ]
+  },
+  {
+    "id": 44,
+    "words": [
+      { "original": "АКБЮ", "correct": "ЮБКА" },
+      { "original": "ГЮНА", "correct": "ЮНГА" },
+      { "original": "АТХЯ", "correct": "ЯХТА" },
+      { "original": "РАГИ", "correct": "ИГРА" },
+      { "original": "БАИЗ", "correct": "ИЗБА" }
+    ]
+  },
+  {
+    "id": 45,
+    "words": [
+      { "original": "ОЦВА", "correct": "ОВЦА" },
+      { "original": "КООН", "correct": "ОКНО" },
+      { "original": "ИЧКО", "correct": "ОЧКИ" },
+      { "original": "КОШУ", "correct": "УШКО" },
+      { "original": "ЯОРД", "correct": "ЯДРО" }
+    ]
+  },
+  {
+    "id": 46,
+    "words": [
+      { "original": "ЦОЯЙ", "correct": "ЯЙЦО" },
+      { "original": "НИЛБ", "correct": "БЛИН" },
+      { "original": "ОБЛК", "correct": "БЛОК" },
+      { "original": "ТАБР", "correct": "БРАТ" },
+      { "original": "КСУВ", "correct": "ВКУС" }
+    ]
+  },
+  {
+    "id": 47,
+    "words": [
+      { "original": "КНВУ", "correct": "ВНУК" },
+      { "original": "РВГА", "correct": "ВРАГ" },
+      { "original": "ЧАВР", "correct": "ВРАЧ" },
+      { "original": "ВДЕР", "correct": "ВРЕД" },
+      { "original": "АЛГЗ", "correct": "ГЛАЗ" }
+    ]
+  },
+  {
+    "id": 48,
+    "words": [
+      { "original": "МОНГ", "correct": "ГНОМ" },
+      { "original": "ДРАГ", "correct": "ГРАД" },
+      { "original": "ГЧАР", "correct": "ГРАЧ" },
+      { "original": "ИБГР", "correct": "ГРИБ" },
+      { "original": "РГУЗ", "correct": "ГРУЗ" }
+    ]
+  },
+  {
+    "id": 49,
+    "words": [
+      { "original": "РОДВ", "correct": "ДВОР" },
+      { "original": "ЖМЕД", "correct": "ДЖЕМ" },
+      { "original": "ГУДР", "correct": "ДРУГ" },
+      { "original": "НОВЗ", "correct": "ЗВОН" },
+      { "original": "ЗКУВ", "correct": "ЗВУК" }
+    ]
+  },
+  {
+    "id": 50,
+    "words": [
+      { "original": "ЙМЕЗ", "correct": "ЗМЕЙ" },
+      { "original": "ЗКАН", "correct": "ЗНАК" },
+      { "original": "ВСАК", "correct": "КВАС" },
+      { "original": "ДАЛК", "correct": "КЛАД" },
+      { "original": "ЕКЙЛ", "correct": "КЛЕЙ" }
+    ]
+  },
+  {
+    "id": 51,
+    "words": [
+      { "original": "НЁЛК", "correct": "КЛЁН" },
+      { "original": "ЩЕКЛ", "correct": "КЛЕЩ" },
+      { "original": "ЛНИК", "correct": "КЛИН" },
+      { "original": "ККОЛ", "correct": "КЛОК" },
+      { "original": "БУЛК", "correct": "КЛУБ" }
+    ]
+  },
+  {
+    "id": 52,
+    "words": [
+      { "original": "КЫКЛ", "correct": "КЛЫК" },
+      { "original": "ЮКВЛ", "correct": "КЛЮВ" },
+      { "original": "ЧЮКЛ", "correct": "КЛЮЧ" },
+      { "original": "РАБК", "correct": "КРАБ" },
+      { "original": "АЙКР", "correct": "КРАЙ" }
+    ]
+  },
+  {
+    "id": 53,
+    "words": [
+      { "original": "НАКР", "correct": "КРАН" },
+      { "original": "МЕКР", "correct": "КРЕМ" },
+      { "original": "РККИ", "correct": "КРИК" },
+      { "original": "РУКГ", "correct": "КРУГ" },
+      { "original": "ЮКРК", "correct": "КРЮК" }
+    ]
+  },
+  {
+    "id": 54,
+    "words": [
+      { "original": "УНГЛ", "correct": "ЛГУН" },
+      { "original": "РАМК", "correct": "МРАК" },
+      { "original": "АВРН", "correct": "НРАВ" },
+      { "original": "ПАНЛ", "correct": "ПЛАН" },
+      { "original": "ЧАПЛ", "correct": "ПЛАЧ" }
+    ]
+  },
+  {
+    "id": 55,
+    "words": [
+      { "original": "ЩАЛП", "correct": "ПЛАЩ" },
+      { "original": "ПДЛЕ", "correct": "ПЛЕД" },
+      { "original": "НЕПЛ", "correct": "ПЛЕН" },
+      { "original": "ОВПЛ", "correct": "ПЛОВ" },
+      { "original": "ДЛОП", "correct": "ПЛОД" }
+    ]
+  },
+  {
+    "id": 56,
+    "words": [
+      { "original": "ЖЯПЛ", "correct": "ПЛЯЖ" },
+      { "original": "УГЛП", "correct": "ПЛУГ" },
+      { "original": "ЮЩПЛ", "correct": "ПЛЮЩ" },
+      { "original": "ЗРИП", "correct": "ПРИЗ" },
+      { "original": "РУПД", "correct": "ПРУД" }
+    ]
+  },
+  {
+    "id": 57,
+    "words": [
+      { "original": "РЫПЩ", "correct": "ПРЫЩ" },
+      { "original": "ВЕТС", "correct": "СВЕТ" },
+      { "original": "ДЕСЛ", "correct": "СЛЕД" },
+      { "original": "ЛОГС", "correct": "СЛОГ" },
+      { "original": "ЙОСЛ", "correct": "СЛОЙ" }
+    ]
+  },
+  {
+    "id": 58,
+    "words": [
+      { "original": "ОЛНС", "correct": "СЛОН" },
+      { "original": "ХУСЛ", "correct": "СЛУХ" },
+      { "original": "ЕХМС", "correct": "СМЕХ" },
+      { "original": "ГНЕС", "correct": "СНЕГ" },
+      { "original": "СПНО", "correct": "СНОП" }
+    ]
+  },
+  {
+    "id": 59,
+    "words": [
+      { "original": "РПОС", "correct": "СПОР" },
+      { "original": "КОРС", "correct": "СРОК" },
+      { "original": "ХИСТ", "correct": "СТИХ" },
+      { "original": "ГСОТ", "correct": "СТОГ" },
+      { "original": "ТОСЛ", "correct": "СТОЛ" }
+    ]
+  },
+  {
+    "id": 60,
+    "words": [
+      { "original": "УТСЛ", "correct": "СТУЛ" },
+      { "original": "ЫСДТ", "correct": "СТЫД" },
+      { "original": "ЁСТЧ", "correct": "СЧЁТ" },
+      { "original": "КАТЧ", "correct": "ТКАЧ" },
+      { "original": "ПТАР", "correct": "ТРАП" }
+    ]
+  },
+  {
+    "id": 61,
+    "words": [
+      { "original": "УДТР", "correct": "ТРУД" },
+      { "original": "МЮТР", "correct": "ТРЮМ" },
+      { "original": "АФЛГ", "correct": "ФЛАГ" },
+      { "original": "МЕШЛ", "correct": "ШЛЕМ" },
+      { "original": "ЮЗЛШ", "correct": "ШЛЮЗ" }
+    ]
+  },
+  {
+    "id": 62,
+    "words": [
+      { "original": "РУНШ", "correct": "ШНУР" },
+      { "original": "БАТШ", "correct": "ШТАБ" },
+      { "original": "ВХОЩ", "correct": "ХВОЩ" },
+      { "original": "БЕЛХ", "correct": "ХЛЕБ" },
+      { "original": "РАПХ", "correct": "ХРАП" }
+    ]
+  },
+  {
+    "id": 63,
+    "words": [
+      { "original": "ВТЕЦ", "correct": "ЦВЕТ" },
+      { "original": "ФКАШ", "correct": "ШКАФ" },
+      { "original": "КНАБ", "correct": "БАНК" },
+      { "original": "ТАБН", "correct": "БАНТ" },
+      { "original": "ТИНБ", "correct": "БИНТ" }
+    ]
+  },
+  {
+    "id": 64,
+    "words": [
+      { "original": "КОСБ", "correct": "БОКС" },
+      { "original": "СРАБ", "correct": "БАРС" },
+      { "original": "ЛОТБ", "correct": "БОЛТ" },
+      { "original": "РОБТ", "correct": "БОРТ" },
+      { "original": "ЗИВГ", "correct": "ВИЗГ" }
+    ]
+  },
+  {
+    "id": 65,
+    "words": [
+      { "original": "ТИВН", "correct": "ВИНТ" },
+      { "original": "ЛОВК", "correct": "ВОЛК" },
+      { "original": "РЕБГ", "correct": "ГЕРБ" },
+      { "original": "ПИГС", "correct": "ГИПС" },
+      { "original": "СКИД", "correct": "ДИСК" }
+    ]
+  },
+  {
+    "id": 66,
+    "words": [
+      { "original": "ГЛОД", "correct": "ДОЛГ" },
+      { "original": "СТЕЖ", "correct": "ЖЕСТ" },
+      { "original": "НОЗТ", "correct": "ЗОНТ" },
+      { "original": "БРУЗ", "correct": "ЗУБР" },
+      { "original": "ДРЕК", "correct": "КЕДР" }
+    ]
+  },
+  {
+    "id": 67,
+    "words": [
+      { "original": "ККЕС", "correct": "КЕКС" },
+      { "original": "ВШОК", "correct": "КОВШ" },
+      { "original": "МОРК", "correct": "КОРМ" },
+      { "original": "РУСК", "correct": "КУРС" },
+      { "original": "СТИЛ", "correct": "ЛИСТ" }
+    ]
+  },
+  {
+    "id": 68,
+    "words": [
+      { "original": "ТИРЛ", "correct": "ЛИТР" },
+      { "original": "ТРАМ", "correct": "МАРТ" },
+      { "original": "ЧАМТ", "correct": "МАТЧ" },
+      { "original": "ТЕРМ", "correct": "МЕТР" },
+      { "original": "ЖРОМ", "correct": "МОРЖ" }
+    ]
+  },
+  {
+    "id": 69,
+    "words": [
+      { "original": "СОРМ", "correct": "МОРС" },
+      { "original": "СМОТ", "correct": "МОСТ" },
+      { "original": "КИПС", "correct": "ПИСК" },
+      { "original": "СУПК", "correct": "ПУСК" },
+      { "original": "ЕЙРС", "correct": "РЕЙС" }
+    ]
+  },
+  {
+    "id": 70,
+    "words": [
+      { "original": "СКИР", "correct": "РИСК" },
+      { "original": "МТИР", "correct": "РИТМ" },
+      { "original": "ФЕСЙ", "correct": "СЕЙФ" },
+      { "original": "СПЕР", "correct": "СЕРП" },
+      { "original": "ТТКА", "correct": "ТАКТ" }
+    ]
+  },
+  {
+    "id": 71,
+    "words": [
+      { "original": "МЕТП", "correct": "ТЕМП" },
+      { "original": "ЛОКТ", "correct": "ТОЛК" },
+      { "original": "РОФТ", "correct": "ТОРФ" },
+      { "original": "ТТОР", "correct": "ТОРТ" },
+      { "original": "КАФТ", "correct": "ФАКТ" }
+    ]
+  },
+  {
+    "id": 72,
+    "words": [
+      { "original": "ЛОМХ", "correct": "ХОЛМ" },
+      { "original": "КЛИЦ", "correct": "ЦИКЛ" },
+      { "original": "КРИЦ", "correct": "ЦИРК" },
+      { "original": "ЛЁНЧ", "correct": "ЧЁЛН" },
+      { "original": "САНШ", "correct": "ШАНС" }
+    ]
+  },
+  {
+    "id": 73,
+    "words": [
+      { "original": "РАФШ", "correct": "ШАРФ" },
+      { "original": "СТЕШ", "correct": "ШЕСТ" },
+      { "original": "ФРИШ", "correct": "ШИФР" }
+    ]
+  },  
+  {
+    "id": 74,
+    "words": [
+      { "original": "УААКЛ", "correct": "АКУЛА" },
+      { "original": "АНЕАР", "correct": "АРЕНА" },
+      { "original": "КАААТ", "correct": "АТАКА" },
+      { "original": "ШАФАИ", "correct": "АФИША" },
+      { "original": "ДОБИА", "correct": "ОБИДА" }
+    ]
+  },
+  {
+    "id": 75,
+    "words": [
+      { "original": "АОРОП", "correct": "ОПОРА" },
+      { "original": "АЯПТО", "correct": "ОПЯТА" },
+      { "original": "СКАОО", "correct": "ОСОКА" },
+      { "original": "ИНАСО", "correct": "ОСИНА" },
+      { "original": "ТАОХО", "correct": "ОХОТА" }
+    ]
+  },
+  {
+    "id": 76,
+    "words": [
+      { "original": "ДАЧАУ", "correct": "УДАЧА" },
+      { "original": "БАЁЧУ", "correct": "УЧЁБА" },
+      { "original": "ОЩИОВ", "correct": "ОВОЩИ" },
+      { "original": "РООЗЕ", "correct": "ОЗЕРО" },
+      { "original": "ИЛАЦУ", "correct": "УЛИЦА" }
+    ]
+  },
+  {
+    "id": 77,
+    "words": [
+      { "original": "ШЮНАО", "correct": "ЮНОША" },
+      { "original": "ЕДАБЯ", "correct": "ЯБЕДА" },
+      { "original": "АДОЯГ", "correct": "ЯГОДА" },
+      { "original": "ЕАТЯЗ", "correct": "ЗАТЕЯ" },
+      { "original": "ОККАА", "correct": "КАКАО" }
+    ]
+  },
+  {
+    "id": 78,
+    "words": [
+      { "original": "ЯИЛИЛ", "correct": "ЛИЛИЯ" },
+      { "original": "НИЯИЛ", "correct": "ЛИНИЯ" },
+      { "original": "ЕНЕИП", "correct": "ПЕНИЕ" },
+      { "original": "РИСЕЯ", "correct": "СЕРИЯ" },
+      { "original": "ОДИРА", "correct": "РАДИО" }
+    ]
+  },
+  {
+    "id": 79,
+    "words": [
+      { "original": "ЯЛАТИ", "correct": "ТАЛИЯ" },
+      { "original": "ШУЯЧЕ", "correct": "ЧЕШУЯ" },
+      { "original": "ЕНАИГ", "correct": "ГИЕНА" },
+      { "original": "ТАЕДИ", "correct": "ДИЕТА" },
+      { "original": "КАТЮА", "correct": "КАЮТА" }
+    ]
+  },
+  {
+    "id": 80,
+    "words": [
+      { "original": "АЛОКА", "correct": "КОАЛА" },
+      { "original": "НАИЛА", "correct": "ЛИАНА" },
+      { "original": "КУНАА", "correct": "НАУКА" },
+      { "original": "ЭОМАП", "correct": "ПОЭМА" },
+      { "original": "ЗАУПА", "correct": "ПАУЗА" }
+    ]
+  },
+  {
+    "id": 81,
+    "words": [
+      { "original": "ЕЕРБГ", "correct": "БЕРЕГ" },
+      { "original": "НЕУББ", "correct": "БУБЕН" },
+      { "original": "НЕКИВ", "correct": "ВЕНИК" },
+      { "original": "ЕРЕВТ", "correct": "ВЕТЕР" },
+      { "original": "РЕВЕЧ", "correct": "ВЕЧЕР" }
+    ]
+  },
+  {
+    "id": 82,
+    "words": [
+      { "original": "ЛООСВ", "correct": "ВОЛОС" },
+      { "original": "РОТВО", "correct": "ВОРОТ" },
+      { "original": "ЫБРОВ", "correct": "ВЫБОР" },
+      { "original": "ХИВВЫ", "correct": "ВЫВИХ" },
+      { "original": "ДВЫВО", "correct": "ВЫВОД" }
+    ]
+  },
+  {
+    "id": 83,
+    "words": [
+      { "original": "ЛОДГО", "correct": "ГОЛОД" },
+      { "original": "ОСЛОГ", "correct": "ГОЛОС" },
+      { "original": "ДРООГ", "correct": "ГОРОД" },
+      { "original": "КИМДО", "correct": "ДОМИК" },
+      { "original": "ЯЕЛТД", "correct": "ДЯТЕЛ" }
+    ]
+  },
+  {
+    "id": 84,
+    "words": [
+      { "original": "ПАДЗА", "correct": "ЗАПАД" },
+      { "original": "АПХАЗ", "correct": "ЗАПАХ" },
+      { "original": "ХЮНОК", "correct": "КОНЮХ" },
+      { "original": "УИББК", "correct": "КУБИК" },
+      { "original": "ЗУВОК", "correct": "КУЗОВ" }
+    ]
+  },
+  {
+    "id": 85,
+    "words": [
+      { "original": "ЛОПУК", "correct": "КУПОЛ" },
+      { "original": "ЧЕРКУ", "correct": "КУЧЕР" },
+      { "original": "ОТОСЛ", "correct": "ЛОТОС" },
+      { "original": "ЕДРИЛ", "correct": "ЛИДЕР" },
+      { "original": "ТЮТИЛ", "correct": "ЛЮТИК" }
+    ]
+  },
+  {
+    "id": 86,
+    "words": [
+      { "original": "ЯСМЕЦ", "correct": "МЕСЯЦ" },
+      { "original": "НУСИМ", "correct": "МИНУС" },
+      { "original": "ЯКШИМ", "correct": "МЯКИШ" },
+      { "original": "ВОДНЕ", "correct": "НЕВОД" },
+      { "original": "МЕРОН", "correct": "НОМЕР" }
+    ]
+  },
+  {
+    "id": 87,
+    "words": [
+      { "original": "ЕЦАЛП", "correct": "ПАЛЕЦ" },
+      { "original": "СУРАП", "correct": "ПАРУС" },
+      { "original": "ЕРЦЕП", "correct": "ПЕРЕЦ" },
+      { "original": "СЁПИК", "correct": "ПЁСИК" },
+      { "original": "АРВОП", "correct": "ПОВАР" }
+    ]
+  },
+  {
+    "id": 88,
+    "words": [
+      { "original": "ДВООП", "correct": "ПОВОД" },
+      { "original": "ЮЛСОП", "correct": "ПОЛЮС" },
+      { "original": "ЦЕРАН", "correct": "РАНЕЦ" },
+      { "original": "УСБРЕ", "correct": "РЕБУС" },
+      { "original": "БООРТ", "correct": "РОБОТ" }
+    ]
+  },
+  {
+    "id": 89,
+    "words": [
+      { "original": "ЖИКРЫ", "correct": "РЫЖИК" },
+      { "original": "ЁЛКУК", "correct": "КУЛЁК" },
+      { "original": "УСКОК", "correct": "КУСОК" },
+      { "original": "ЦЕРЛА", "correct": "ЛАРЕЦ" },
+      { "original": "ЛОЛИН", "correct": "ЛИМОН" }
+    ]
+  },
+  {
+    "id": 90,
+    "words": [
+      { "original": "УХОПЛ", "correct": "ЛОПУХ" },
+      { "original": "ШЫМЛА", "correct": "МАЛЫШ" },
+      { "original": "ЛЯРМА", "correct": "МАЛЯР" },
+      { "original": "ЖЕНАМ", "correct": "МАНЕЖ" },
+      { "original": "КОШЕМ", "correct": "МЕШОК" }
+    ]
+  },
+  {
+    "id": 91,
+    "words": [
+      { "original": "ОРЗОМ", "correct": "МОРОЗ" },
+      { "original": "ЯКОРМ", "correct": "МОРЯК" },
+      { "original": "ТИВМО", "correct": "МОТИВ" },
+      { "original": "ТОРМО", "correct": "МОТОР" },
+      { "original": "ЙЕЗМУ", "correct": "МУЗЕЙ" }
+    ]
+  },
+  {
+    "id": 92,
+    "words": [
+      { "original": "ОБНАР", "correct": "НАБОР" },
+      { "original": "ЁМНАК", "correct": "НАМЁК" },
+      { "original": "РОНАД", "correct": "НАРОД" },
+      { "original": "УРСОК", "correct": "СУРОК" },
+      { "original": "УСКОЧ", "correct": "СУЧОК" }
+    ]
+  },
+  {
+    "id": 93,
+    "words": [
+      { "original": "НОКЫС", "correct": "СЫНОК" },
+      { "original": "РЫСОК", "correct": "СЫРОК" },
+      { "original": "БУТНА", "correct": "ТАБУН" },
+      { "original": "ЛОНТА", "correct": "ТАЛОН" },
+      { "original": "МОТАТ", "correct": "ТОМАТ" }
+    ]
+  },
+  {
+    "id": 94,
+    "words": [
+      { "original": "ЛУТУП", "correct": "ТУЛУП" },
+      { "original": "УПИКТ", "correct": "ТУПИК" },
+      { "original": "ЯГЧАТ", "correct": "ТЯГАЧ" },
+      { "original": "ЗААНФ", "correct": "ФАЗАН" },
+      { "original": "НИЛФА", "correct": "ФИНАЛ" }
+    ]
+  },
+  {
+    "id": 95,
+    "words": [
+      { "original": "АХЛАТ", "correct": "ХАЛАТ" },
+      { "original": "МЯКОХ", "correct": "ХОМЯК" },
+      { "original": "ЁКРОХ", "correct": "ХОРЁК" },
+      { "original": "ЕЕПЦЧ", "correct": "ЧЕПЕЦ" },
+      { "original": "ХОЛЧЕ", "correct": "ЧЕХОЛ" }
+    ]
+  },
+  {
+    "id": 96,
+    "words": [
+      { "original": "КАЧУД", "correct": "ЧУДАК" },
+      { "original": "АЛУЧН", "correct": "ЧУЛАН" },
+      { "original": "ИЛЕТЖ", "correct": "ЖИЛЕТ" },
+      { "original": "РАФИЖ", "correct": "ЖИРАФ" },
+      { "original": "АГБЕЗ", "correct": "ЗАБЕГ" }
+    ]
+  },
+  {
+    "id": 97,
+    "words": [
+      { "original": "БОРЗА", "correct": "ЗАБОР" },
+      { "original": "ОВЗАД", "correct": "ЗАВОД" },
+      { "original": "РАГЗА", "correct": "ЗАГАР" },
+      { "original": "КАЗАЗ", "correct": "ЗАКАЗ" },
+      { "original": "ОНЗАК", "correct": "ЗАКОН" }
+    ]
+  },
+  {
+    "id": 98,
+    "words": [
+      { "original": "КОМЗА", "correct": "ЗАМОК" },
+      { "original": "СААПЗ", "correct": "ЗАПАС" },
+      { "original": "ФИРЕЗ", "correct": "ЗЕФИР" },
+      { "original": "АЛКАЧ", "correct": "КАЛАЧ" },
+      { "original": "ТОККА", "correct": "КАТОК" }
+    ]
+  },
+  {
+    "id": 99,
+    "words": [
+      { "original": "ФЕРКИ", "correct": "КЕФИР" },
+      { "original": "ЁРВОК", "correct": "КОВЁР" },
+      { "original": "ККООС", "correct": "КОКОС" },
+      { "original": "МРАКО", "correct": "КОМАР" },
+      { "original": "МОКОК", "correct": "КОМОК" }
+    ]
+  },
+  {
+    "id": 100,
+    "words": [
+      { "original": "ЦЕНОК", "correct": "КОНЕЦ" },
+      { "original": "АЧНОК", "correct": "КОЧАН" },
+      { "original": "АСНЯБ", "correct": "БАСНЯ" },
+      { "original": "БАНЯШ", "correct": "БАШНЯ" },
+      { "original": "ЕЛКБА", "correct": "БЕЛКА" }
+    ]
+  },
+  {
+    "id": 101,
+    "words": [
+      { "original": "БОКАЧ", "correct": "БОЧКА" },
+      { "original": "ДУБКА", "correct": "БУДКА" },
+      { "original": "КАВБУ", "correct": "БУКВА" },
+      { "original": "ЛКУАБ", "correct": "БУЛКА" },
+      { "original": "НВНАА", "correct": "ВАННА" }
+    ]
+  },
+  {
+    "id": 102,
+    "words": [
+      { "original": "РЕБАВ", "correct": "ВЕРБА" },
+      { "original": "ТКАЕВ", "correct": "ВЕТКА" },
+      { "original": "ЛИВКА", "correct": "ВИЛКА" },
+      { "original": "ШЯНВИ", "correct": "ВИШНЯ" },
+      { "original": "ЛААГК", "correct": "ГАЛКА" }
+    ]
+  },
+  {
+    "id": 103,
+    "words": [
+      { "original": "РОГКА", "correct": "ГОРКА" },
+      { "original": "ЛОРГО", "correct": "ГОРЛО" },
+      { "original": "БКАГУ", "correct": "ГУБКА" },
+      { "original": "ЧОКДА", "correct": "ДОЧКА" },
+      { "original": "ДДАКУ", "correct": "ДУДКА" }
+    ]
+  },
+  {
+    "id": 104,
+    "words": [
+      { "original": "ЖКАДУ", "correct": "ДУЖКА" },
+      { "original": "МЫДКА", "correct": "ДЫМКА" },
+      { "original": "КАРДЫ", "correct": "ДЫРКА" },
+      { "original": "ЖДАЖА", "correct": "ЖАЖДА" },
+      { "original": "ТАРКА", "correct": "КАРТА" }
+    ]
+  },
+  {
+    "id": 105,
+    "words": [
+      { "original": "САККА", "correct": "КАСКА" },
+      { "original": "ПЕККА", "correct": "КЕПКА" },
+      { "original": "АКРОК", "correct": "КОРКА" },
+      { "original": "ФАТКО", "correct": "КОФТА" },
+      { "original": "ЧОАКК", "correct": "КОЧКА" }
+    ]
+  },
+  {
+    "id": 106,
+    "words": [
+      { "original": "ШКАОК", "correct": "КОШКА" },
+      { "original": "НЯХУК", "correct": "КУХНЯ" },
+      { "original": "ПАЛАМ", "correct": "ЛАМПА" },
+      { "original": "ААСЛК", "correct": "ЛАСКА" },
+      { "original": "СТЫЛА", "correct": "ЛАСТЫ" }
+    ]
+  },
+  {
+    "id": 107,
+    "words": [
+      { "original": "ТЕНЛА", "correct": "ЛЕНТА" },
+      { "original": "ДОЛКА", "correct": "ЛОДКА" },
+      { "original": "ЖЛАКО", "correct": "ЛОЖКА" },
+      { "original": "ЙАМКА", "correct": "МАЙКА" },
+      { "original": "СМАКА", "correct": "МАСКА" }
+    ]
+  },
+  {
+    "id": 108,
+    "words": [
+      { "original": "СЛОМА", "correct": "МАСЛО" },
+      { "original": "ССАМА", "correct": "МАССА" },
+      { "original": "РЯЛМА", "correct": "МАРЛЯ" },
+      { "original": "ЧТАМА", "correct": "МАЧТА" },
+      { "original": "СЕМТО", "correct": "МЕСТО" }
+    ]
+  },
+  {
+    "id": 109,
+    "words": [
+      { "original": "СКИМА", "correct": "МИСКА" },
+      { "original": "ЙОМКА", "correct": "МОЙКА" },
+      { "original": "ЖАКНО", "correct": "НОЖКА" },
+      { "original": "РОНКА", "correct": "НОРКА" },
+      { "original": "КАЛПА", "correct": "ПАЛКА" }
+    ]
+  },
+  {
+    "id": 110,
+    "words": [
+      { "original": "АППАК", "correct": "ПАПКА" },
+      { "original": "РТАПА", "correct": "ПАРТА" },
+      { "original": "СПАТА", "correct": "ПАСТА" },
+      { "original": "КАЧПА", "correct": "ПАЧКА" },
+      { "original": "ШНЯПА", "correct": "ПАШНЯ" }
+    ]
+  },
+  {
+    "id": 111,
+    "words": [
+      { "original": "НЕКПА", "correct": "ПЕНКА" },
+      { "original": "СНЯЕП", "correct": "ПЕСНЯ" },
+      { "original": "ЧКЕАП", "correct": "ПЕЧКА" },
+      { "original": "ХТИПА", "correct": "ПИХТА" },
+      { "original": "ЛОПКА", "correct": "ПОЛКА" }
+    ]
+  },
+  {
+    "id": 112,
+    "words": [
+      { "original": "ЧВОПА", "correct": "ПОЧВА" },
+      { "original": "КЧПАО", "correct": "ПОЧКА" },
+      { "original": "ОЧТАП", "correct": "ПОЧТА" },
+      { "original": "ЯТПКА", "correct": "ПЯТКА" },
+      { "original": "КАЕЙР", "correct": "РЕЙКА" }
+    ]
+  },
+  {
+    "id": 113,
+    "words": [
+      { "original": "ФРИМА", "correct": "РИФМА" },
+      { "original": "ЖОРКИ", "correct": "РОЖКИ" },
+      { "original": "ЧУКРА", "correct": "РУЧКА" },
+      { "original": "ЯЛСАБ", "correct": "САБЛЯ" },
+      { "original": "КЕТСА", "correct": "СЕТКА" }
+    ]
+  },
+  {
+    "id": 114,
+    "words": [
+      { "original": "ЙОСКА", "correct": "СОЙКА" },
+      { "original": "ССАКО", "correct": "СОСКА" },
+      { "original": "ДНОУС", "correct": "СУДНО" },
+      { "original": "МАКУС", "correct": "СУМКА" },
+      { "original": "ММАУС", "correct": "СУММА" }
+    ]
+  },
+  {
+    "id": 115,
+    "words": [
+      { "original": "КИТСУ", "correct": "СУТКИ" },
+      { "original": "ШКАУС", "correct": "СУШКА" },
+      { "original": "НАЙТА", "correct": "ТАЙНА" },
+      { "original": "КААЧТ", "correct": "ТАЧКА" },
+      { "original": "ЁРКАТ", "correct": "ТЁРКА" }
+    ]
+  },
+  {
+    "id": 116,
+    "words": [
+      { "original": "СТЕТО", "correct": "ТЕСТО" },
+      { "original": "НАТОН", "correct": "ТОННА" },
+      { "original": "ОЧАКТ", "correct": "ТОЧКА" },
+      { "original": "МБАУТ", "correct": "ТУМБА" },
+      { "original": "ФИЛТУ", "correct": "ТУФЛИ" }
+    ]
+  },
+  {
+    "id": 117,
+    "words": [
+      { "original": "КВЫТА", "correct": "ТЫКВА" },
+      { "original": "ОРМАФ", "correct": "ФОРМА" },
+      { "original": "ШИФКА", "correct": "ФИШКА" },
+      { "original": "АЯЛПЦ", "correct": "ЦАПЛЯ" },
+      { "original": "ФИРЦА", "correct": "ЦИФРА" }
+    ]
+  },
+  {
+    "id": 118,
+    "words": [
+      { "original": "ЙАЧКА", "correct": "ЧАЙКА" },
+      { "original": "ШКАЧА", "correct": "ЧАШКА" },
+      { "original": "КИШЧЕ", "correct": "ЧЕШКИ" },
+      { "original": "БАЙАШ", "correct": "ШАЙБА" },
+      { "original": "КАПША", "correct": "ШАПКА" }
+    ]
+  },
+  {
+    "id": 119,
+    "words": [
+      { "original": "ШИАКШ", "correct": "ШАШКИ" },
+      { "original": "КИШИШ", "correct": "ШИШКА" },
+      { "original": "ШРОТЫ", "correct": "ШОРТЫ" },
+      { "original": "ПЕЩКА", "correct": "ЩЕПКА" },
+      { "original": "КАТЁЩ", "correct": "ЩЁТКА" }
+    ]
+  },
+  {
+    "id": 120,
+    "words": [
+      { "original": "ЧУРОБ", "correct": "ОБРУЧ" },
+      { "original": "ДЕРОН", "correct": "ОРДЕН" },
+      { "original": "КИСЛО", "correct": "ОСЛИК" },
+      { "original": "ХОДЫТ", "correct": "ОТДЫХ" },
+      { "original": "КИМУН", "correct": "УМНИК" }
+    ]
+  },
+  {
+    "id": 121,
+    "words": [
+      { "original": "ЗАЦАБ", "correct": "АБЗАЦ" },
+      { "original": "МАЗАЛ", "correct": "АЛМАЗ" },
+      { "original": "УБРАЗ", "correct": "АРБУЗ" },
+      { "original": "ЕЛЕТА", "correct": "АТЛЕТ" },
+      { "original": "ГЗИБИ", "correct": "ИЗГИБ" }
+    ]
+  },
+  {
+    "id": 122,
+    "words": [
+      { "original": "ДОЕКЗ", "correct": "ЕЗДОК" },
+      { "original": "ЮНДИК", "correct": "ИНДЮК" },
+      { "original": "ПУСИГ", "correct": "ИСПУГ" },
+      { "original": "ТОКСИ", "correct": "ИСТОК" },
+      { "original": "ВАЛОБ", "correct": "ОБВАЛ" }
+    ]
+  },
+  {
+    "id": 123,
+    "words": [
+      { "original": "ГООНБ", "correct": "ОБГОН" },
+      { "original": "БЗОРО", "correct": "ОБЗОР" },
+      { "original": "МОНБА", "correct": "ОБМАН" },
+      { "original": "БЕНМО", "correct": "ОБМЕН" },
+      { "original": "БРЫВО", "correct": "ОБРЫВ" }
+    ]
+  },
+  {
+    "id": 124,
+    "words": [
+      { "original": "ГАРОВ", "correct": "ОВРАГ" },
+      { "original": "ЛЕМОТ", "correct": "ОМЛЕТ" },
+      { "original": "ГРАНО", "correct": "ОРГАН" },
+      { "original": "ЕРОБО", "correct": "ОТБОР" },
+      { "original": "ВЕТТО", "correct": "ОТВЕТ" }
+    ]
+  },
+  {
+    "id": 125,
+    "words": [
+      { "original": "АКЗОТ", "correct": "ОТКАЗ" },
+      { "original": "КОСТО", "correct": "ОТКОС" },
+      { "original": "ВИЛТО", "correct": "ОТЛИВ" },
+      { "original": "ТРЯДО", "correct": "ОТРЯД" },
+      { "original": "ЧЁТТО", "correct": "ОТЧЁТ" }
+    ]
+  },
+  {
+    "id": 126,
+    "words": [
+      { "original": "ПРУКО", "correct": "УКРОП" },
+      { "original": "РЁПКУ", "correct": "УПРЁК" },
+      { "original": "СПЕХУ", "correct": "УСПЕХ" },
+      { "original": "УУПТС", "correct": "УСТУП" },
+      { "original": "КЛЕЭР", "correct": "ЭКЛЕР" }
+    ]
+  },
+  {
+    "id": 127,
+    "words": [
+      { "original": "РКАНЭ", "correct": "ЭКРАН" },
+      { "original": "ОДБЮД", "correct": "БЛЮДО" },
+      { "original": "ИКБРЮ", "correct": "БРЮКИ" },
+      { "original": "МЯЕВР", "correct": "ВРЕМЯ" },
+      { "original": "ИНАЛГ", "correct": "ГЛИНА" }
+    ]
+  },
+  {
+    "id": 128,
+    "words": [
+      { "original": "УШГРА", "correct": "ГРУША" },
+      { "original": "МЯЗНА", "correct": "ЗНАМЯ" },
+      { "original": "НИГАК", "correct": "КНИГА" },
+      { "original": "ШЫРКА", "correct": "КРЫША" },
+      { "original": "МЯЛАП", "correct": "ПЛАМЯ" }
+    ]
+  },
+  {
+    "id": 129,
+    "words": [
+      { "original": "ВОПРА", "correct": "ПРАВО" },
+      { "original": "ЯЖАРП", "correct": "ПРЯЖА" },
+      { "original": "ЦИПТА", "correct": "ПТИЦА" },
+      { "original": "БОАСД", "correct": "СДОБА" },
+      { "original": "ВААСЛ", "correct": "СЛАВА" }
+    ]
+  },
+  {
+    "id": 130,
+    "words": [
+      { "original": "ВИСЛА", "correct": "СЛИВА" },
+      { "original": "ООСЛВ", "correct": "СЛОВО" },
+      { "original": "СЕМНА", "correct": "СМЕНА" },
+      { "original": "ЦИПСА", "correct": "СПИЦА" },
+      { "original": "ДАОТС", "correct": "СТАДО" }
+    ]
+  },
+  {
+    "id": 131,
+    "words": [
+      { "original": "ЖУТСА", "correct": "СТУЖА" },
+      { "original": "ТУПАС", "correct": "СТУПА" },
+      { "original": "ХАМЕС", "correct": "СХЕМА" },
+      { "original": "НАСЕЦ", "correct": "СЦЕНА" },
+      { "original": "ЧЁТЫС", "correct": "СЧЁТЫ" }
+    ]
+  },
+  {
+    "id": 132,
+    "words": [
+      { "original": "РФАЗА", "correct": "ФРАЗА" },
+      { "original": "КОШЛА", "correct": "ШКОЛА" },
+      { "original": "УРКАШ", "correct": "ШКУРА" },
+      { "original": "ПЯЛША", "correct": "ШЛЯПА" },
+      { "original": "РОПША", "correct": "ШПОРА" }
+    ]
+  },
+  {
+    "id": 133,
+    "words": [
+      { "original": "ТОРАШ", "correct": "ШТОРА" },
+      { "original": "ХОБЛА", "correct": "БЛОХА" },
+      { "original": "НИЛДА", "correct": "ДЛИНА" },
+      { "original": "РОВДА", "correct": "ДРОВА" },
+      { "original": "САКРА", "correct": "КРАСА" }
+    ]
+  },
+  {
+    "id": 134,
+    "words": [
+      { "original": "РКУПА", "correct": "КРУПА" },
+      { "original": "РЫЛОК", "correct": "КРЫЛО" },
+      { "original": "ЛЕЧПО", "correct": "ПЛЕЧО" },
+      { "original": "ТИЛПА", "correct": "ПЛИТА" },
+      { "original": "ЛАЧЕП", "correct": "ПЧЕЛА" }
+    ]
+  },
+  {
+    "id": 135,
+    "words": [
+      { "original": "ШЕПНО", "correct": "ПШЕНО" },
+      { "original": "ВЕЧСА", "correct": "СВЕЧА" },
+      { "original": "КАЛАС", "correct": "СКАЛА" },
+      { "original": "ЛУСКА", "correct": "СКУЛА" },
+      { "original": "ЗЕЛСА", "correct": "СЛЕЗА" }
+    ]
+  },
+  {
+    "id": 136,
+    "words": [
+      { "original": "УГЛАС", "correct": "СЛУГА" },
+      { "original": "НЮСЛА", "correct": "СЛЮНА" },
+      { "original": "ЛАОМС", "correct": "СМОЛА" },
+      { "original": "ПИНСА", "correct": "СПИНА" },
+      { "original": "ЕДАСР", "correct": "СРЕДА" }
+    ]
+  },
+  {
+    "id": 137,
+    "words": [
+      { "original": "ТЕАНС", "correct": "СТЕНА" },
+      { "original": "ВАТРА", "correct": "ТРАВА" },
+      { "original": "РОПАТ", "correct": "ТРОПА" },
+      { "original": "БУРТА", "correct": "ТРУБА" },
+      { "original": "ТЫВЕЦ", "correct": "ЦВЕТЫ" }
+    ]
+  },
+  {
+    "id": 138,
+    "words": [
+      { "original": "АНЫТШ", "correct": "ШТАНЫ" },
+      { "original": "ТЯНОХ", "correct": "ЯХОНТ" },
+      { "original": "РАЗАТ", "correct": "АЗАРТ" },
+      { "original": "РЕТСА", "correct": "АРЕСТ" },
+      { "original": "РЕЩБУ", "correct": "УЩЕРБ" }
+    ]
+  },
+  {
+    "id": 139,
+    "words": [
+      { "original": "РИСЮТ", "correct": "ЮРИСТ" },
+      { "original": "СКЛЕБ", "correct": "БЛЕСК" },
+      { "original": "ЛАВГТ", "correct": "ГВАЛТ" },
+      { "original": "ТНУРГ", "correct": "ГРУНТ" },
+      { "original": "РОДДЗ", "correct": "ДРОЗД" }
+    ]
+  },
+  {
+    "id": 140,
+    "words": [
+      { "original": "САСКЛ", "correct": "КЛАСС" },
+      { "original": "ЛЁСТК", "correct": "КЛЁСТ" },
+      { "original": "РЕСКТ", "correct": "КРЕСТ" },
+      { "original": "ЛПАСТ", "correct": "ПЛАСТ" },
+      { "original": "КЛЕПС", "correct": "ПЛЕСК" }
+    ]
+  },
+  {
+    "id": 141,
+    "words": [
+      { "original": "РИПНЦ", "correct": "ПРИНЦ" },
+      { "original": "ВИССТ", "correct": "СВИСТ" },
+      { "original": "РЕМЧС", "correct": "СМЕРЧ" },
+      { "original": "ТОРМС", "correct": "СМОТР" },
+      { "original": "ЛСМСЫ", "correct": "СМЫСЛ" }
+    ]
+  },
+  {
+    "id": 142,
+    "words": [
+      { "original": "ТРОСП", "correct": "СПОРТ" },
+      { "original": "ПУССК", "correct": "СПУСК" },
+      { "original": "ТТРАС", "correct": "СТАРТ" },
+      { "original": "ДНЕСТ", "correct": "СТЕНД" },
+      { "original": "ТОЛБС", "correct": "СТОЛБ" }
+    ]
+  },
+  {
+    "id": 143,
+    "words": [
+      { "original": "РЕСКТ", "correct": "ТРЕСК" },
+      { "original": "ЛОКСФ", "correct": "ФЛОКС" },
+      { "original": "РАНТФ", "correct": "ФРАНТ" },
+      { "original": "КУРФТ", "correct": "ФРУКТ" },
+      { "original": "ТСОВХ", "correct": "ХВОСТ" }
+    ]
+  },
+  {
+    "id": 144,
+    "words": [
+      { "original": "ЛАНГШ", "correct": "ШЛАНГ" },
+      { "original": "РИТФШ", "correct": "ШРИФТ" },
+      { "original": "ТОРМШ", "correct": "ШТОРМ" },
+      { "original": "ЛЁЗВТ", "correct": "ВЗЛЁТ" },
+      { "original": "ХАМВЗ", "correct": "ВЗМАХ" }
+    ]
+  },
+  {
+    "id": 145,
+    "words": [
+      { "original": "КЛАДВ", "correct": "ВКЛАД" },
+      { "original": "ЛАДСК", "correct": "СКЛАД" },
+      { "original": "СЛОНК", "correct": "СКЛОН" },
+      { "original": "РИПСК", "correct": "СКРИП" },
+      { "original": "ПРОСС", "correct": "СПРОС" }
+    ]
+  },
+  {
+    "id": 146,
+    "words": [
+      { "original": "РУСПТ", "correct": "СПРУТ" },
+      { "original": "ЛОВСТ", "correct": "СТВОЛ" },
+      { "original": "ХТРАС", "correct": "СТРАХ" },
+      { "original": "ЖИСТР", "correct": "СТРИЖ" },
+      { "original": "РОЙСТ", "correct": "СТРОЙ" }
+    ]
+  },
+  {
+    "id": 147,
+    "words": [
+      { "original": "КВАЛШ", "correct": "ШКВАЛ" },
+      { "original": "РАФШТ", "correct": "ШТРАФ" },
+      { "original": "ТРИХШ", "correct": "ШТРИХ" },
+      { "original": "ЛИЯТА", "correct": "ТАЛИЯ" },
+      { "original": "ЧЕЯУШ", "correct": "ЧЕШУЯ" }
+    ]
+  },
+  {
+    "id": 148,
+    "words": [
+      { "original": "НАУФА", "correct": "ФАУНА" },
+      { "original": "ЕГНАИ", "correct": "ГИЕНА" },
+      { "original": "ЛИЗНАА", "correct": "АНАЛИЗ" },
+      { "original": "АХИСРА", "correct": "АРАХИС" },
+      { "original": "ЧАЙБЫО", "correct": "ОБЫЧАЙ" }
+    ]
+  },
+  {
+    "id": 149,
+    "words": [
+      { "original": "ГАОРОК", "correct": "ОГАРОК" },
+      { "original": "ЁНОПОК", "correct": "ОПЁНОК" },
+      { "original": "ЖОНОУК", "correct": "УЖОНОК" },
+      { "original": "МЕЛЕЦУ", "correct": "УМЕЛЕЦ" },
+      { "original": "ДОПАКУ", "correct": "УПАДОК" }
+    ]
+  },
+  {
+    "id": 150,
+    "words": [
+      { "original": "КОНУТЁ", "correct": "УТЁНОК" },
+      { "original": "УНЫЙЧЁ", "correct": "УЧЁНЫЙ" },
+      { "original": "АЖУРБА", "correct": "АБАЖУР" },
+      { "original": "НАСАНА", "correct": "АНАНАС" },
+      { "original": "АРМОТА", "correct": "АРОМАТ" }
+    ]
+  },
+  {
+    "id": 151,
+    "words": [
+      { "original": "ЛАРЕША", "correct": "ЕРАЛАШ" },
+      { "original": "ДОБОКО", "correct": "ОБОДОК" },
+      { "original": "ГОКЁНО", "correct": "ОГОНЁК" },
+      { "original": "РОГОДО", "correct": "ОГОРОД" },
+      { "original": "ОРОТОБ", "correct": "ОБОРОТ" }
+    ]
+  },
+  {
+    "id": 152,
+    "words": [
+      { "original": "УРЕЦОГ", "correct": "ОГУРЕЦ" },
+      { "original": "ГОРОВУ", "correct": "УГОВОР" },
+      { "original": "КЁЛУГО", "correct": "УГОЛЁК" },
+      { "original": "ЛООКУГ", "correct": "УГОЛОК" },
+      { "original": "ДАЛУЦЕ", "correct": "УДАЛЕЦ" }
+    ]
+  },
+  {
+    "id": 153,
+    "words": [
+      { "original": "КОЗЕЛУ", "correct": "УЗЕЛОК" },
+      { "original": "РАУГАН", "correct": "УРАГАН" },
+      { "original": "РОЖУАЙ", "correct": "УРОЖАЙ" },
+      { "original": "ЧЕНУИК", "correct": "УЧЕНИК" },
+      { "original": "ПАКИЭЖ", "correct": "ЭКИПАЖ" }
+    ]
+  },
+  {
+    "id": 154,
+    "words": [
+      { "original": "ТИКЭЕТ", "correct": "ЭТИКЕТ" },
+      { "original": "ЛИБЕЙЮ", "correct": "ЮБИЛЕЙ" },
+      { "original": "ВЕЛИРЮ", "correct": "ЮВЕЛИР" },
+      { "original": "ЗЫЯКОЧ", "correct": "ЯЗЫЧОК" },
+      { "original": "ЧЕАКЛИ", "correct": "КАЧЕЛИ" }
+    ]
+  },
+  {
+    "id": 155,
+    "words": [
+      { "original": "ЕЛОКНО", "correct": "КОЛЕНО" },
+      { "original": "ПЫКООТ", "correct": "КОПЫТО" },
+      { "original": "ОРКОНА", "correct": "КОРОНА" },
+      { "original": "РОКОВА", "correct": "КОРОВА" },
+      { "original": "ЫРОКТО", "correct": "КОРЫТО" }
+    ]
+  },
+  {
+    "id": 156,
+    "words": [
+      { "original": "ЯРГАКО", "correct": "КОРЯГА" },
+      { "original": "ИНУКЦА", "correct": "КУНИЦА" },
+      { "original": "ИВАЛНА", "correct": "ЛАВИНА" },
+      { "original": "ЧУГААЛ", "correct": "ЛАЧУГА" },
+      { "original": "ПАТОЛА", "correct": "ЛОПАТА" }
+    ]
+  },
+  {
+    "id": 157,
+    "words": [
+      { "original": "НИСОЛЫ", "correct": "ЛОСИНЫ" },
+      { "original": "АКАКМА", "correct": "МАКАКА" },
+      { "original": "ЛИМАНА", "correct": "МАЛИНА" },
+      { "original": "АНИМАХ", "correct": "МАХИНА" },
+      { "original": "НАИШМА", "correct": "МАШИНА" }
+    ]
+  },
+  {
+    "id": 158,
+    "words": [
+      { "original": "ММИОЗА", "correct": "МИМОЗА" },
+      { "original": "УНТАМИ", "correct": "МИНУТА" },
+      { "original": "НЕТОМА", "correct": "МОНЕТА" },
+      { "original": "ЧАЛАНО", "correct": "НАЧАЛО" },
+      { "original": "ЕДЕЛЯН", "correct": "НЕДЕЛЯ" }
+    ]
+  },
+  {
+    "id": 159,
+    "words": [
+      { "original": "РИАЛЕП", "correct": "ПЕРИЛА" },
+      { "original": "ИРЕНАП", "correct": "ПЕРИНА" },
+      { "original": "ЩЕПЕАР", "correct": "ПЕЩЕРА" },
+      { "original": "АЖМАПИ", "correct": "ПИЖАМА" },
+      { "original": "ГОДАОП", "correct": "ПОГОДА" }
+    ]
+  },
+  {
+    "id": 160,
+    "words": [
+      { "original": "ЯНОГОП", "correct": "ПОГОНЯ" },
+      { "original": "ЕДАПОБ", "correct": "ПОБЕДА" },
+      { "original": "ЕЛОНОП", "correct": "ПОЛЕНО" },
+      { "original": "ЛЯОПНА", "correct": "ПОЛЯНА" },
+      { "original": "РОДАПО", "correct": "ПОРОДА" }
+    ]
+  },
+  {
+    "id": 161,
+    "words": [
+      { "original": "УДАСОП", "correct": "ПОСУДА" },
+      { "original": "ОТРАБА", "correct": "РАБОТА" },
+      { "original": "ЗИНЯРА", "correct": "РАЗИНЯ" },
+      { "original": "ИТАКАР", "correct": "РАКИТА" },
+      { "original": "ЗИНАРЕ", "correct": "РЕЗИНА" }
+    ]
+  },
+  {
+    "id": 162,
+    "words": [
+      { "original": "ЯБИРАН", "correct": "РЯБИНА" },
+      { "original": "НИИЦАС", "correct": "СИНИЦА" },
+      { "original": "РЕСИНА", "correct": "СИРЕНА" },
+      { "original": "ОБАКАС", "correct": "СОБАКА" },
+      { "original": "ЛОМАСО", "correct": "СОЛОМА" }
+    ]
+  },
+  {
+    "id": 163,
+    "words": [
+      { "original": "КОРОСА", "correct": "СОРОКА" },
+      { "original": "ЕЛТЕГА", "correct": "ТЕЛЕГА" },
+      { "original": "ХОНЯИТ", "correct": "ТИХОНЯ" },
+      { "original": "ГУРИФА", "correct": "ФИГУРА" },
+      { "original": "РЕЗЁБА", "correct": "БЕРЁЗА" }
+    ]
+  },
+  {
+    "id": 164,
+    "words": [
+      { "original": "ЕСЕБДА", "correct": "БЕСЕДА" },
+      { "original": "ЛОТОБО", "correct": "БОЛОТО" },
+      { "original": "УМАБАГ", "correct": "БУМАГА" },
+      { "original": "ОРНАВО", "correct": "ВОРОНА" },
+      { "original": "ОТАРОВ", "correct": "ВОРОТА" }
+    ]
+  },
+  {
+    "id": 165,
+    "words": [
+      { "original": "ЕТАГАЗ", "correct": "ГАЗЕТА" },
+      { "original": "ШИЛОГА", "correct": "ГАЛОШИ" },
+      { "original": "ИТАРГА", "correct": "ГИТАРА" },
+      { "original": "СУНЯГЫ", "correct": "ГУСЫНЯ" },
+      { "original": "БЫЧАОД", "correct": "ДОБЫЧА" }
+    ]
+  },
+  {
+    "id": 166,
+    "words": [
+      { "original": "ОЛДИНА", "correct": "ДОЛИНА" },
+      { "original": "АСДОДА", "correct": "ДОСАДА" },
+      { "original": "РОГАОД", "correct": "ДОРОГА" },
+      { "original": "ЕЛЗОЖЕ", "correct": "ЖЕЛЕЗО" },
+      { "original": "БОЗАТА", "correct": "ЗАБОТА" }
+    ]
+  },
+  {
+    "id": 167,
+    "words": [
+      { "original": "АЧАДЗА", "correct": "ЗАДАЧА" },
+      { "original": "НОЗАЗА", "correct": "ЗАНОЗА" },
+      { "original": "ТИЩАЗА", "correct": "ЗАЩИТА" },
+      { "original": "БИКАНА", "correct": "КАБИНА" },
+      { "original": "ИЛАКНА", "correct": "КАЛИНА" }
+    ]
+  },
+  {
+    "id": 168,
+    "words": [
+      { "original": "АВАНАК", "correct": "КАНАВА" },
+      { "original": "РЕАКТА", "correct": "КАРЕТА" },
+      { "original": "ЛЫСОВО", "correct": "ВОЛОСЫ" },
+      { "original": "РОБЫВЫ", "correct": "ВЫБОРЫ" },
+      { "original": "ЕРДЕОВ", "correct": "ДЕРЕВО" }
+    ]
+  },
+  {
+    "id": 169,
+    "words": [
+      { "original": "ЖЛОБАА", "correct": "ЖАЛОБА" },
+      { "original": "АРЕВОЗ", "correct": "ЗАРЕВО" },
+      { "original": "ЗЛООТО", "correct": "ЗОЛОТО" },
+      { "original": "МЕРАКА", "correct": "КАМЕРА" },
+      { "original": "УРИКАЦ", "correct": "КУРИЦА" }
+    ]
+  },
+  {
+    "id": 170,
+    "words": [
+      { "original": "КОЛИЧИ", "correct": "ЛИЧИКО" },
+      { "original": "ОГЛОВО", "correct": "ЛОГОВО" },
+      { "original": "СЫНИЛА", "correct": "ЛЫСИНА" },
+      { "original": "ЫЗКАУМ", "correct": "МУЗЫКА" },
+      { "original": "ГОДАПА", "correct": "ПАГОДА" }
+    ]
+  },
+  {
+    "id": 171,
+    "words": [
+      { "original": "УХАЗАП", "correct": "ПАЗУХА" },
+      { "original": "УЛПАБА", "correct": "ПАЛУБА" },
+      { "original": "КАСЕПА", "correct": "ПАСЕКА" },
+      { "original": "ОХАПАТ", "correct": "ПАХОТА" },
+      { "original": "ГАЛУПО", "correct": "ПУГАЛО" }
+    ]
+  },
+  {
+    "id": 172,
+    "words": [
+      { "original": "ГАУРДА", "correct": "РАДУГА" },
+      { "original": "УШАТАР", "correct": "РАТУША" },
+      { "original": "ОДИНАР", "correct": "РОДИНА" },
+      { "original": "ЛИКОРИ", "correct": "РОЛИКИ" },
+      { "original": "ЩОРИЦА", "correct": "РОЩИЦА" }
+    ]
+  },
+  {
+    "id": 173,
+    "words": [
+      { "original": "ИНАБЯР", "correct": "РЯБИНА" },
+      { "original": "ЗИИКАФ", "correct": "ФИЗИКА" },
+      { "original": "ИИНКИФ", "correct": "ФИНИКИ" },
+      { "original": "ЖИНАИХ", "correct": "ХИЖИНА" },
+      { "original": "ИКИХОД", "correct": "ХОДИКИ" }
+    ]
+  },
+  {
+    "id": 174,
+    "words": [
+      { "original": "ЧАКИСИ", "correct": "ЧАСИКИ" },
+      { "original": "ЩЕДИЧУ", "correct": "ЧУДИЩЕ" },
+      { "original": "ЧЧЕЛОУ", "correct": "ЧУЧЕЛО" },
+      { "original": "РООБДА", "correct": "БОРОДА" },
+      { "original": "ОНАБОР", "correct": "БОРОНА" }
+    ]
+  },
+  {
+    "id": 175,
+    "words": [
+      { "original": "ЗУБИНА", "correct": "БУЗИНА" },
+      { "original": "ТОСЫВА", "correct": "ВЫСОТА" },
+      { "original": "ЛООВАГ", "correct": "ГОЛОВА" },
+      { "original": "ТОХУДА", "correct": "ДУХОТА" },
+      { "original": "ЛЕКОСО", "correct": "КОЛЕСО" }
+    ]
+  },
+  {
+    "id": 176,
+    "words": [
+      { "original": "УЖРАКО", "correct": "КОЖУРА" },
+      { "original": "НУРОКА", "correct": "КОНУРА" },
+      { "original": "ЛОМОКО", "correct": "МОЛОКО" },
+      { "original": "СЕБЕНА", "correct": "НЕБЕСА" },
+      { "original": "САЛОПО", "correct": "ПОЛОСА" }
+    ]
+  },
+  {
+    "id": 177,
+    "words": [
+      { "original": "ШЕТОРЕ", "correct": "РЕШЕТО" },
+      { "original": "ПОСИГА", "correct": "САПОГИ" },
+      { "original": "ДИЕСНА", "correct": "СЕДИНА" },
+      { "original": "ЕМСЕНА", "correct": "СЕМЕНА" },
+      { "original": "НЕВИСА", "correct": "СИНЕВА" }
+    ]
+  },
+  {
+    "id": 178,
+    "words": [
+      { "original": "РОТИСА", "correct": "СИРОТА" },
+      { "original": "ШИТИНА", "correct": "ТИШИНА" },
+      { "original": "ХАПУЧЕ", "correct": "ЧЕПУХА" },
+      { "original": "СЕАДУЧ", "correct": "ЧУДЕСА" },
+      { "original": "ЗЯХОНИ", "correct": "ХОЗЯИН" }
+    ]
+  },
+  {
+    "id": 179,
+    "words": [
+      { "original": "РИСЕАЛ", "correct": "СЕРИАЛ" },
+      { "original": "РАОНФА", "correct": "ФАРАОН" },
+      { "original": "КАПАТЕ", "correct": "АПТЕКА" },
+      { "original": "БОВАНО", "correct": "ОБНОВА" },
+      { "original": "ДАГОРА", "correct": "ОГРАДА" }
+    ]
+  },
+  {
+    "id": 180,
+    "words": [
+      { "original": "ВАТОКА", "correct": "ОКТАВА" },
+      { "original": "ЛАПОТА", "correct": "ОПЛАТА" },
+      { "original": "БИРОТА", "correct": "ОРБИТА" },
+      { "original": "НОСОВА", "correct": "ОСНОВА" },
+      { "original": "ВАТОАГ", "correct": "ОТВАГА" }
+    ]
+  },
+  {
+    "id": 181,
+    "words": [
+      { "original": "РАОХНА", "correct": "ОХРАНА" },
+      { "original": "ЛУСУГА", "correct": "УСЛУГА" },
+      { "original": "УБКААЗ", "correct": "АЗБУКА" },
+      { "original": "ТИСИНА", "correct": "ИСТИНА" },
+      { "original": "КОЛБАО", "correct": "ОБЛАКО" }
+    ]
+  },
+  {
+    "id": 182,
+    "words": [
+      { "original": "НИМУЦА", "correct": "УМНИЦА" },
+      { "original": "ОКОЛЯБ", "correct": "ЯБЛОКО" },
+      { "original": "ЯЛОНЯБ", "correct": "ЯБЛОНЯ" },
+      { "original": "ЦИЯДИК", "correct": "ДИКЦИЯ" },
+      { "original": "ЯЛЕКЦИ", "correct": "ЛЕКЦИЯ" }
+    ]
+  },
+  {
+    "id": 183,
+    "words": [
+      { "original": "ЖИЛЯДО", "correct": "ЛОДЖИЯ" },
+      { "original": "НИМОЛЯ", "correct": "МОЛНИЯ" },
+      { "original": "РЯТИПА", "correct": "ПАРТИЯ" },
+      { "original": "ЦИПОРЯ", "correct": "ПОРЦИЯ" },
+      { "original": "ЛЬМАПА", "correct": "ПАЛЬМА" }
+    ]
+  },
+  {
+    "id": 184,
+    "words": [
+      { "original": "ЗОЛЬПА", "correct": "ПОЛЬЗА" },
+      { "original": "КАРЕДЬ", "correct": "РЕДЬКА" },
+      { "original": "БОБРЬА", "correct": "БОРЬБА" },
+      { "original": "ЦОЛЬКО", "correct": "КОЛЬЦО" },
+      { "original": "КИНЬКО", "correct": "КОНЬКИ" }
+    ]
+  },
+  {
+    "id": 185,
+    "words": [
+      { "original": "АЛЬТОП", "correct": "ПАЛЬТО" },
+      { "original": "СИМЬПО", "correct": "ПИСЬМО" },
+      { "original": "ЦАЛЬПЫ", "correct": "ПЫЛЬЦА" },
+      { "original": "РИСКИА", "correct": "ИРИСКА" },
+      { "original": "ЖЕДОДА", "correct": "ОДЕЖДА" }
+    ]
+  },
+  {
+    "id": 186,
+    "words": [
+      { "original": "КООКШО", "correct": "ОКОШКО" },
+      { "original": "ЛИПИКО", "correct": "ОПИЛКИ" },
+      { "original": "КАПУШО", "correct": "ОПУШКА" },
+      { "original": "ДАСОКИ", "correct": "ОСАДКИ" },
+      { "original": "САНКАО", "correct": "ОСАНКА" }
+    ]
+  },
+  {
+    "id": 187,
+    "words": [
+      { "original": "КАНОЦЕ", "correct": "ОЦЕНКА" },
+      { "original": "ИШОБКА", "correct": "ОШИБКА" },
+      { "original": "РОБУКА", "correct": "УБОРКА" },
+      { "original": "АЗКАУК", "correct": "УКАЗКА" },
+      { "original": "КАЛИТУ", "correct": "УЛИТКА" }
+    ]
+  },
+  {
+    "id": 188,
+    "words": [
+      { "original": "БЫЛУКА", "correct": "УЛЫБКА" },
+      { "original": "КАЮЖТУ", "correct": "УТЮЖКА" },
+      { "original": "УШКААН", "correct": "УШАНКА" },
+      { "original": "КАЧЕЙЯ", "correct": "ЯЧЕЙКА" },
+      { "original": "КАЛЁОЧ", "correct": "ЁЛОЧКА" }
+    ]
+  },
+  {
+    "id": 189,
+    "words": [
+      { "original": "ГАЛОВИ", "correct": "ИВОЛГА" },
+      { "original": "ДУЧКОА", "correct": "УДОЧКА" },
+      { "original": "КАБОЧЮ", "correct": "ЮБОЧКА" },
+      { "original": "ДОГЯКА", "correct": "ЯГОДКА" },
+      { "original": "ТИКБАН", "correct": "БАНТИК" }
+    ]
+  },
+  {
+    "id": 190,
+    "words": [
+      { "original": "РХАТБА", "correct": "БАРХАТ" },
+      { "original": "ТИКОРБ", "correct": "БОРТИК" },
+      { "original": "БЛИКУБ", "correct": "БУБЛИК" },
+      { "original": "ВОЛЙУБ", "correct": "БУЙВОЛ" },
+      { "original": "КИТВИН", "correct": "ВИНТИК" }
+    ]
+  },
+  {
+    "id": 191,
+    "words": [
+      { "original": "ЗДУХВО", "correct": "ВОЗДУХ" },
+      { "original": "ЛОПХЫВ", "correct": "ВЫХЛОП" },
+      { "original": "КНИЧАД", "correct": "ДАЧНИК" },
+      { "original": "РОТКИД", "correct": "ДИКТОР" },
+      { "original": "ДЖОДИК", "correct": "ДОЖДИК" }
+    ]
+  },
+  {
+    "id": 192,
+    "words": [
+      { "original": "КОРТДО", "correct": "ДОКТОР" },
+      { "original": "ОЗНТИК", "correct": "ЗОНТИК" },
+      { "original": "ККТУАС", "correct": "КАКТУС" },
+      { "original": "РИВКОК", "correct": "КОВРИК" },
+      { "original": "САПКОМ", "correct": "КОМПАС" }
+    ]
+  },
+  {
+    "id": 193,
+    "words": [
+      { "original": "КИЖРОК", "correct": "КОРЖИК" },
+      { "original": "ОРПУСК", "correct": "КОРПУС" },
+      { "original": "РОКШУН", "correct": "КОРШУН" },
+      { "original": "СМОСКО", "correct": "КОСМОС" },
+      { "original": "ПАКЛОК", "correct": "КОЛПАК" }
+    ]
+  },
+  {
+    "id": 194,
+    "words": [
+      { "original": "ОПТОМК", "correct": "КОМПОТ" },
+      { "original": "ТЁСРОК", "correct": "КОСТЁР" },
+      { "original": "СЮМКОТ", "correct": "КОСТЮМ" },
+      { "original": "ВШИКУН", "correct": "КУВШИН" },
+      { "original": "ЦЕЗНУК", "correct": "КУЗНЕЦ" }
+    ]
+  },
+  {
+    "id": 195,
+    "words": [
+      { "original": "ПЛЕТУК", "correct": "КУПЛЕТ" },
+      { "original": "ДНИКЕЛ", "correct": "ЛЕДНИК" },
+      { "original": "СИНКЛЕ", "correct": "ЛЕСНИК" },
+      { "original": "ГИТНАМ", "correct": "МАГНИТ" },
+      { "original": "РИЗКМА", "correct": "МАРКИЗ" }
+    ]
+  },
+  {
+    "id": 196,
+    "words": [
+      { "original": "РОСТМА", "correct": "МАТРОС" },
+      { "original": "БОРМИК", "correct": "МИКРОБ" },
+      { "original": "МНОТЁР", "correct": "МОНТЁР" },
+      { "original": "ДЕЦРУМ", "correct": "МУДРЕЦ" },
+      { "original": "КЛОНАК", "correct": "НАКЛОН" }
+    ]
+  },
+  {
+    "id": 197,
+    "words": [
+      { "original": "ТАРНЕК", "correct": "НЕКТАР" },
+      { "original": "ГЕЛЧОН", "correct": "НОЧЛЕГ" },
+      { "original": "ККРЮАЗ", "correct": "РЮКЗАК" },
+      { "original": "КРЕСЕТ", "correct": "СЕКРЕТ" },
+      { "original": "РИЗСЕВ", "correct": "СЕРВИЗ" }
+    ]
+  },
+  {
+    "id": 198,
+    "words": [
+      { "original": "НАСИГЛ", "correct": "СИГНАЛ" },
+      { "original": "АТСОЛД", "correct": "СОЛДАТ" },
+      { "original": "НЯКРОС", "correct": "СОРНЯК" },
+      { "original": "ССАВТО", "correct": "СОСТАВ" },
+      { "original": "ГОРБУС", "correct": "СУГРОБ" }
+    ]
+  },
+  {
+    "id": 199,
+    "words": [
+      { "original": "НУТЛАС", "correct": "СУЛТАН" },
+      { "original": "НУУКСД", "correct": "СУНДУК" },
+      { "original": "УПРУГС", "correct": "СУПРУГ" },
+      { "original": "РЮТСУК", "correct": "СЮРТУК" },
+      { "original": "ЙАТНИК", "correct": "ТАЙНИК" }
+    ]
+  },
+  {
+    "id": 200,
+    "words": [
+      { "original": "НАЦТОР", "correct": "ТАНЦОР" },
+      { "original": "РЕШОРТ", "correct": "ТОРШЕР" },
+      { "original": "УРТНИК", "correct": "ТУРНИК" },
+      { "original": "РИНТУР", "correct": "ТУРНИР" },
+      { "original": "ЧОННИК", "correct": "НОЧНИК" }
+    ]
+  },
+  {
+    "id": 201,
+    "words": [
+      { "original": "ВАЛИНП", "correct": "ПАВЛИН" },
+      { "original": "КРИНПА", "correct": "ПАРНИК" },
+      { "original": "ТУХСАП", "correct": "ПАСТУХ" },
+      { "original": "ЧНЕПИК", "correct": "ПЕЧНИК" },
+      { "original": "ГЕЙМИП", "correct": "ПИГМЕЙ" }
+    ]
+  },
+  {
+    "id": 202,
+    "words": [
+      { "original": "ДЖАПИК", "correct": "ПИДЖАК" },
+      { "original": "ЦЕПНИТ", "correct": "ПИНЦЕТ" },
+      { "original": "ВАЛДОП", "correct": "ПОДВАЛ" },
+      { "original": "КОППДО", "correct": "ПОДКОП" },
+      { "original": "ДОПНОС", "correct": "ПОДНОС" }
+    ]
+  },
+  {
+    "id": 203,
+    "words": [
+      { "original": "КОЛНОП", "correct": "ПОКЛОН" },
+      { "original": "ППООМН", "correct": "ПОМПОН" },
+      { "original": "СТЯПУК", "correct": "ПУСТЯК" },
+      { "original": "БОРРЗА", "correct": "РАЗБОР" },
+      { "original": "ЗЛИВАР", "correct": "РАЗЛИВ" }
+    ]
+  },
+  {
+    "id": 204,
+    "words": [
+      { "original": "МАЗРАХ", "correct": "РАЗМАХ" },
+      { "original": "НЕМРАЗ", "correct": "РАЗМЕН" },
+      { "original": "МЕРЗАР", "correct": "РАЗМЕР" },
+      { "original": "ЗРЯРАД", "correct": "РАЗРЯД" },
+      { "original": "СКАТРА", "correct": "РАСКАТ" }
+    ]
+  },
+  {
+    "id": 205,
+    "words": [
+      { "original": "СХОРАД", "correct": "РАСХОД" },
+      { "original": "ЧРЕНИК", "correct": "РЕЧНИК" },
+      { "original": "ДОНКИР", "correct": "РОДНИК" },
+      { "original": "СТОКОР", "correct": "РОСТОК" },
+      { "original": "РАФРОФ", "correct": "ФАРФОР" }
+    ]
+  },
+  {
+    "id": 206,
+    "words": [
+      { "original": "ТОННАФ", "correct": "ФОНТАН" },
+      { "original": "ГУРФОН", "correct": "ФУРГОН" },
+      { "original": "ЛОБУТФ", "correct": "ФУТБОЛ" },
+      { "original": "ТЯРЛУФ", "correct": "ФУТЛЯР" },
+      { "original": "ТРЕХИЦ", "correct": "ХИТРЕЦ" }
+    ]
+  },
+  {
+    "id": 207,
+    "words": [
+      { "original": "БУСЛОГ", "correct": "ГЛОБУС" },
+      { "original": "ЯЦЕНГЛ", "correct": "ГЛЯНЕЦ" },
+      { "original": "РГАСУД", "correct": "ГРАДУС" },
+      { "original": "ФИКРАГ", "correct": "ГРАФИК" },
+      { "original": "УТИЖГК", "correct": "ЖГУТИК" }
+    ]
+  },
+  {
+    "id": 208,
+    "words": [
+      { "original": "БЕЙЖРИ", "correct": "ЖРЕБИЙ" },
+      { "original": "КАПЛАН", "correct": "КЛАПАН" },
+      { "original": "ВЕРЛЕК", "correct": "КЛЕВЕР" },
+      { "original": "ТАМЛИК", "correct": "КЛИМАТ" },
+      { "original": "ВЮЛКИК", "correct": "КЛЮВИК" }
+    ]
+  },
+  {
+    "id": 209,
+    "words": [
+      { "original": "РОККУС", "correct": "КРОКУС" },
+      { "original": "РОЛКИК", "correct": "КРОЛИК" },
+      { "original": "РАМРОМ", "correct": "МРАМОР" },
+      { "original": "ЛАНПЕР", "correct": "ПЛАНЕР" },
+      { "original": "КИТПЛО", "correct": "ПЛОТИК" }
+    ]
+  },
+  {
+    "id": 210,
+    "words": [
+      { "original": "РОВПОД", "correct": "ПРОВОД" },
+      { "original": "МАХРОП", "correct": "ПРОМАХ" },
+      { "original": "ТУРКИП", "correct": "ПРУТИК" },
+      { "original": "РЫЩКИП", "correct": "ПРЫЩИК" },
+      { "original": "ЯНКИПР", "correct": "ПРЯНИК" }
+    ]
+  },
+  {
+    "id": 211,
+    "words": [
+      { "original": "ТЕРВИС", "correct": "СВИТЕР" },
+      { "original": "ЧАЙЛУС", "correct": "СЛУЧАЙ" },
+      { "original": "СИСПОК", "correct": "СПИСОК" },
+      { "original": "СОБСОП", "correct": "СПОСОБ" },
+      { "original": "АРЕЦСТ", "correct": "СТАРЕЦ" }
+    ]
+  },
+  {
+    "id": 212,
+    "words": [
+      { "original": "МУСТИЛ", "correct": "СТИМУЛ" },
+      { "original": "ТОРЖОС", "correct": "СТОРОЖ" },
+      { "original": "РЕЕРТН", "correct": "ТРЕНЕР" },
+      { "original": "ГЮЛФЕР", "correct": "ФЛЮГЕР" },
+      { "original": "ПОРТОШ", "correct": "ШТОПОР" }
+    ]
+  },
+  {
+    "id": 213,
+    "words": [
+      { "original": "КОЛРЕБ", "correct": "БРЕЛОК" },
+      { "original": "РОСКОБ", "correct": "БРОСОК" },
+      { "original": "СУБРОК", "correct": "БРУСОК" },
+      { "original": "НЮБРЕТ", "correct": "БРЮНЕТ" },
+      { "original": "АГЛЛОГ", "correct": "ГЛАГОЛ" }
+    ]
+  },
+  {
+    "id": 214,
+    "words": [
+      { "original": "ЛОТКОГ", "correct": "ГЛОТОК" },
+      { "original": "ТИНАГР", "correct": "ГРАНИТ" },
+      { "original": "РОВДЕЦ", "correct": "ДВОРЕЦ" },
+      { "original": "КАДРОН", "correct": "ДРАКОН" },
+      { "original": "ЧАРНУД", "correct": "ДРАЧУН" }
+    ]
+  },
+  {
+    "id": 215,
+    "words": [
+      { "original": "КОЖДРУ", "correct": "ДРУЖОК" },
+      { "original": "ЁКЗЕРВ", "correct": "ЗВЕРЁК" },
+      { "original": "КОНВОЗ", "correct": "ЗВОНОК" },
+      { "original": "ЗНАКОТ", "correct": "ЗНАТОК" },
+      { "original": "ЧАНЗОК", "correct": "ЗНАЧОК" }
+    ]
+  },
+  {
+    "id": 216,
+    "words": [
+      { "original": "НОЛИКК", "correct": "КЛИНОК" },
+      { "original": "ЧОККОЛ", "correct": "КЛОЧОК" },
+      { "original": "БУЛКОК", "correct": "КЛУБОК" },
+      { "original": "ШЫПКЕР", "correct": "КРЕПЫШ" },
+      { "original": "ЖУРКОК", "correct": "КРУЖОК" }
+    ]
+  },
+  {
+    "id": 217,
+    "words": [
+      { "original": "КЧЮРКО", "correct": "КРЮЧОК" },
+      { "original": "КАПЛАТ", "correct": "ПЛАКАТ" },
+      { "original": "ТОКЛАП", "correct": "ПЛАТОК" },
+      { "original": "ЦВЕЛОП", "correct": "ПЛОВЕЦ" },
+      { "original": "ЛЯСНУП", "correct": "ПЛЯСУН" }
+    ]
+  },
+  {
+    "id": 218,
+    "words": [
+      { "original": "БОЙРИП", "correct": "ПРИБОЙ" },
+      { "original": "РРИБОП", "correct": "ПРИБОР" },
+      { "original": "ЛАВПИР", "correct": "ПРИВАЛ" },
+      { "original": "ТЕВРИП", "correct": "ПРИВЕТ" },
+      { "original": "ЗЁРПИР", "correct": "ПРИЗЁР" }
+    ]
+  },
+  {
+    "id": 219,
+    "words": [
+      { "original": "ВИЗЫПР", "correct": "ПРИЗЫВ" },
+      { "original": "РИПЛИВ", "correct": "ПРИЛИВ" },
+      { "original": "РЕМПИР", "correct": "ПРИМЕР" },
+      { "original": "ВЕРПИП", "correct": "ПРИПЕВ" },
+      { "original": "КОТРИП", "correct": "ПРИТОК" }
+    ]
+  },
+  {
+    "id": 220,
+    "words": [
+      { "original": "ИЦЕПРЛ", "correct": "ПРИЦЕЛ" },
+      { "original": "РИЧАПЛ", "correct": "ПРИЧАЛ" },
+      { "original": "БЕЛОРП", "correct": "ПРОБЕЛ" },
+      { "original": "РОБОПР", "correct": "ПРОБОР" },
+      { "original": "ЛУГРОП", "correct": "ПРОГУЛ" }
+    ]
+  },
+  {
+    "id": 221,
+    "words": [
+      { "original": "РОКЛОП", "correct": "ПРОКОЛ" },
+      { "original": "ЛОМПОР", "correct": "ПРОЛОМ" },
+      { "original": "РОРПЫВ", "correct": "ПРОРЫВ" },
+      { "original": "ХРОПОД", "correct": "ПРОХОД" },
+      { "original": "РЫПГУН", "correct": "ПРЫГУН" }
+    ]
+  },
+  {
+    "id": 222,
+    "words": [
+      { "original": "ЖОКПРЫ", "correct": "ПРЫЖОК" },
+      { "original": "ТЕПНЕЦ", "correct": "ПТЕНЕЦ" },
+      { "original": "КАСНУК", "correct": "СКАКУН" },
+      { "original": "ЧАКСОК", "correct": "СКАЧОК" },
+      { "original": "ЛЕСЕКТ", "correct": "СКЕЛЕТ" }
+    ]
+  },
+  {
+    "id": 223,
+    "words": [
+      { "original": "РЯДСАН", "correct": "СНАРЯД" },
+      { "original": "УРБТАЧ", "correct": "ТРУБАЧ" },
+      { "original": "ЛАЖФОК", "correct": "ФЛАЖОК" },
+      { "original": "НОКЛАФ", "correct": "ФЛАКОН" },
+      { "original": "ПОЛХОК", "correct": "ХЛОПОК" }
+    ]
+  },
+  {
+    "id": 224,
+    "words": [
+      { "original": "ТЕВЦОК", "correct": "ЦВЕТОК" },
+      { "original": "ПОШЛЕК", "correct": "ШЛЕПОК" },
+      { "original": "РОНШУК", "correct": "ШНУРОК" },
+      { "original": "ГАТШПА", "correct": "ШПАГАТ" },
+      { "original": "ТАШТИВ", "correct": "ШТАТИВ" }
+    ]
+  },
+  {
+    "id": 225,
+    "words": [
+      { "original": "ЦДЕБЛЮ", "correct": "БЛЮДЦЕ" },
+      { "original": "ЗГЫБРИ", "correct": "БРЫЗГИ" },
+      { "original": "ЧУНКАВ", "correct": "ВНУЧКА" },
+      { "original": "РАБЛИГ", "correct": "ГРАБЛИ" },
+      { "original": "ЛЕРГАК", "correct": "ГРЕЛКА" }
+    ]
+  },
+  {
+    "id": 226,
+    "words": [
+      { "original": "КИНГЕР", "correct": "ГРЕНКИ" },
+      { "original": "РЕЧКАГ", "correct": "ГРЕЧКА" },
+      { "original": "КАДРЯГ", "correct": "ГРЯДКА" },
+      { "original": "ВЕРДАЦ", "correct": "ДВЕРЦА" },
+      { "original": "ЖУРБАД", "correct": "ДРУЖБА" }
+    ]
+  },
+  {
+    "id": 227,
+    "words": [
+      { "original": "ЕЙМЗАК", "correct": "ЗМЕЙКА" },
+      { "original": "ЛЕТАКК", "correct": "КЛЕТКА" }, 
+      { "original": "ВЮКЛАК", "correct": "КЛЮКВА" },
+      { "original": "ШЮЛКАК", "correct": "КЛЮШКА" },
+      { "original": "ЛЯСКАК", "correct": "КЛЯКСА" }
+    ]
+  },
+  {
+    "id": 228,
+    "words": [
+      { "original": "МУЛБАК", "correct": "КЛУМБА" },
+      { "original": "ТЯКЛАВ", "correct": "КЛЯТВА" },
+      { "original": "ЖИНККА", "correct": "КНИЖКА" },
+      { "original": "ШОРКАК", "correct": "КРОШКА" },
+      { "original": "КЫШКРА", "correct": "КРЫШКА" }
+    ]
+  },
+  {
+    "id": 229,
+    "words": [
+      { "original": "ЛЁКНАП", "correct": "ПЛЁНКА" },
+      { "original": "КИЛТАП", "correct": "ПЛИТКА" },
+      { "original": "ВДАРАП", "correct": "ПРАВДА" },
+      { "original": "ПОРБАК", "correct": "ПРОБКА" },
+      { "original": "РЯЖПАК", "correct": "ПРЯЖКА" }
+    ]
+  },
+  {
+    "id": 230,
+    "words": [
+      { "original": "ЯЛКАПР", "correct": "ПРЯЛКА" },
+      { "original": "ТЯПРИК", "correct": "ПРЯТКИ" },
+      { "original": "ЧЁЛПАК", "correct": "ПЧЁЛКА" },
+      { "original": "КАВЕЧС", "correct": "СВЕЧКА" },
+      { "original": "ЛЁВКАС", "correct": "СВЁКЛА" }
+    ]
+  },
+  {
+    "id": 231,
+    "words": [
+      { "original": "КАСВИН", "correct": "СВИНКА" },
+      { "original": "ЗЯВСКА", "correct": "СВЯЗКА" },
+      { "original": "КАЗАКС", "correct": "СКАЗКА" },
+      { "original": "ВИЛКИС", "correct": "СЛИВКИ" },
+      { "original": "КАСПИЧ", "correct": "СПИЧКА" }
+    ]
+  },
+  {
+    "id": 232,
+    "words": [
+      { "original": "ПАЧКЯС", "correct": "СПЯЧКА" },
+      { "original": "КАТИРС", "correct": "СТИРКА" },
+      { "original": "СОЙКАТ", "correct": "СТОЙКА" },
+      { "original": "КАРОЙТ", "correct": "ТРОЙКА" },
+      { "original": "БУРКАТ", "correct": "ТРУБКА" }
+    ]
+  },
+  {
+    "id": 233,
+    "words": [
+      { "original": "ПЯТКАР", "correct": "ТРЯПКА" },
+      { "original": "ЛЕФТАЙ", "correct": "ФЛЕЙТА" },
+      { "original": "ВАХТАК", "correct": "ХВАТКА" },
+      { "original": "ШРЮКАХ", "correct": "ХРЮШКА" },
+      { "original": "БРАШВА", "correct": "ШВАБРА" }
+    ]
+  },
+  {
+    "id": 234,
+    "words": [
+      { "original": "ТАНГАШ", "correct": "ШТАНГА" },
+      { "original": "ПОТШАК", "correct": "ШТОПКА" },
+      { "original": "ВНОРЕБ", "correct": "БРЕВНО" },
+      { "original": "ЕЗДОГН", "correct": "ГНЕЗДО" },
+      { "original": "ЗЕЗДВА", "correct": "ЗВЕЗДА" }
+    ]
+  },
+  {
+    "id": 235,
+    "words": [
+      { "original": "РЕВЛОС", "correct": "СВЕРЛО" },
+      { "original": "ЖЕНКИС", "correct": "СНЕЖКИ" },
+      { "original": "КЛОСТЕ", "correct": "СТЕКЛО" },
+      { "original": "ПУТНЯС", "correct": "СТУПНЯ" },
+      { "original": "ТКИВЕЦ", "correct": "ЦВЕТКИ" }
+    ]
+  },
+  {
+    "id": 236,
+    "words": [
+      { "original": "РУНШИК", "correct": "ШНУРКИ" },
+      { "original": "ЦЕПИБС", "correct": "БИЦЕПС" },
+      { "original": "РЕВЕКС", "correct": "ВЕРЕСК" },
+      { "original": "ЗУНГОЛ", "correct": "ЛОЗУНГ" },
+      { "original": "СОМИКК", "correct": "КОМИКС" }
+    ]
+  },
+  {
+    "id": 237,
+    "words": [
+      { "original": "МОМАТН", "correct": "МАМОНТ" },
+      { "original": "ТИНГИМ", "correct": "МИТИНГ" },
+      { "original": "СКИТАН", "correct": "НАТИСК" },
+      { "original": "ГИДНУП", "correct": "ПУДИНГ" },
+      { "original": "ЗЫРКСО", "correct": "РОЗЫСК" }
+    ]
+  },
+  {
+    "id": 238,
+    "words": [
+      { "original": "СТЕЛЕШ", "correct": "ШЕЛЕСТ" },
+      { "original": "РАПЕГД", "correct": "ГЕПАРД" },
+      { "original": "ИГАНТГ", "correct": "ГИГАНТ" },
+      { "original": "СЕРТЕД", "correct": "ДЕСЕРТ" },
+      { "original": "РОКУТР", "correct": "КУРОРТ" }
+    ]
+  },
+  {
+    "id": 239,
+    "words": [
+      { "original": "МЕМОТН", "correct": "МОМЕНТ" },
+      { "original": "ДИСТРА", "correct": "РАДИСТ" },
+      { "original": "ВЕЗРЕР", "correct": "РЕЗЕРВ" },
+      { "original": "РОКДЕР", "correct": "РЕКОРД" },
+      { "original": "НОМТЕР", "correct": "РЕМОНТ" }
+    ]
+  },
+  {
+    "id": 240,
+    "words": [
+      { "original": "ЦЕПТЕР", "correct": "РЕЦЕПТ" },
+      { "original": "МАНРОС", "correct": "РОМАНС" },
+      { "original": "ЗИРТУМ", "correct": "ТУРИЗМ" },
+      { "original": "РИСТУТ", "correct": "ТУРИСТ" },
+      { "original": "ГУРХИР", "correct": "ХИРУРГ" }
+    ]
+  },
+  {
+    "id": 241,
+    "words": [
+      { "original": "МЕНТЕЦ", "correct": "ЦЕМЕНТ" },
+      { "original": "ЕВРЕДШ", "correct": "ШЕДЕВР" }
+    ]
+  },
+  {
+    "id": 242,
+    "words": [
+      { "original": "ЁОКОНКТ", "correct": "КОТЁНОК" },
+      { "original": "ХМАНИКЕ", "correct": "МЕХАНИК" },
+      { "original": "ЛЗАВДОО", "correct": "ВОДОЛАЗ" },
+      { "original": "НЫЁДЕТШ", "correct": "ДЕТЁНЫШ" },
+      { "original": "ЛЦЕДЕЕН", "correct": "ЛЕДЕНЕЦ" }
+    ]
+  },
+  {
+    "id": 243,
+    "words": [
+      { "original": "КСУОКЧЕ", "correct": "КУСОЧЕК" },
+      { "original": "БЁРНОКЕ", "correct": "РЕБЁНОК" },
+      { "original": "МЗАКОЧЕ", "correct": "ЗАМОЧЕК" },
+      { "original": "НЁОКЛИС", "correct": "ЛИСЁНОК" },
+      { "original": "ЦКОДЛОЕ", "correct": "КОЛОДЕЦ" }
+    ]
+  },
+  {
+    "id": 244,
+    "words": [
+      { "original": "ЛУЖЕДКО", "correct": "ЖЕЛУДОК" },
+      { "original": "ЧАТОКПО", "correct": "ПОЧАТОК" },
+      { "original": "ТОКДЕСЯ", "correct": "ДЕСЯТОК" },
+      { "original": "НОКГСУЁ", "correct": "ГУСЁНОК" },
+      { "original": "ПСЁКОЛО", "correct": "ПОСЁЛОК" }
+    ]
+  },
+  {
+    "id": 245,
+    "words": [
+      { "original": "ОТИНОБК", "correct": "БОТИНОК" },
+      { "original": "ЦРМУЯНЕ", "correct": "РУМЯНЕЦ" },
+      { "original": "ОСООГКР", "correct": "КОСОГОР" },
+      { "original": "РПОДОКЯ", "correct": "ПОРЯДОК" },
+      { "original": "ВЧРОЕЕК", "correct": "ВЕЧЕРОК" }
+    ]
+  },
+  {
+    "id": 246,
+    "words": [
+      { "original": "НЁОКЛОС", "correct": "ЛОСЁНОК" },
+      { "original": "ПАДВООД", "correct": "ВОДОПАД" },
+      { "original": "ДЗЫШАРО", "correct": "ЗАРОДЫШ" },
+      { "original": "КЗАТЫОЛ", "correct": "ЗАТЫЛОК" },
+      { "original": "БЮЛИМЕЦ", "correct": "ЛЮБИМЕЦ" }
+    ]
+  },
+  {
+    "id": 247,
+    "words": [
+      { "original": "ЧКМЕШОЕ", "correct": "МЕШОЧЕК" },
+      { "original": "ООСАПЖК", "correct": "САПОЖОК" },
+      { "original": "ДООШКЛА", "correct": "ШОКОЛАД" },
+      { "original": "МЙРУАВЕ", "correct": "МУРАВЕЙ" },
+      { "original": "АСРФААН", "correct": "САРАФАН" }
+    ]
+  },
+  {
+    "id": 248,
+    "words": [
+      { "original": "ЁФИИТЛК", "correct": "ФИТИЛЁК" },
+      { "original": "РМУХООМ", "correct": "МУХОМОР" },
+      { "original": "ЧЕЛОЕВК", "correct": "ЧЕЛОВЕК" },
+      { "original": "ФОРСЕМА", "correct": "СЕМАФОР" },
+      { "original": "ЖОПИРОК", "correct": "ПИРОЖОК" }
+    ]
+  },
+  {
+    "id": 249,
+    "words": [
+      { "original": "ОООРПВТ", "correct": "ПОВОРОТ" },
+      { "original": "ДОКПООВ", "correct": "ПОВОДОК" },
+      { "original": "ВИКМХОО", "correct": "МОХОВИК" },
+      { "original": "ЧМКУЖИО", "correct": "МУЖИЧОК" },
+      { "original": "РМНОИТО", "correct": "МОНИТОР" }
+    ]
+  },
+  {
+    "id": 250,
+    "words": [
+      { "original": "МОТЫЛЁК", "correct": "МОТЫЛЁК" },
+      { "original": "КОРВЕТЕ", "correct": "ВЕТЕРОК" },
+      { "original": "ЛИВЕКАН", "correct": "ВЕЛИКАН" },
+      { "original": "ЁВАСИЛК", "correct": "ВАСИЛЁК" },
+      { "original": "ЕМАТРИК", "correct": "МАТЕРИК" }
+    ]
+  },
+  {
+    "id": 251,
+    "words": [
+      { "original": "МЛОООТК", "correct": "МОЛОТОК" },
+      { "original": "УГООРКБ", "correct": "БУГОРОК" },
+      { "original": "КБЕРЕЖО", "correct": "БЕРЕЖОК" },
+      { "original": "ОБОРИВК", "correct": "БОРОВИК" },
+      { "original": "ДАМРИНА", "correct": "МАРИНАД" }
+    ]
+  },
+  {
+    "id": 252,
+    "words": [
+      { "original": "ВАСЛЕНО", "correct": "СЕНОВАЛ" },
+      { "original": "КЕНАНЕМ", "correct": "МАНЕКЕН" },
+      { "original": "НИСАТАР", "correct": "САНИТАР" },
+      { "original": "ЙШАОЛАП", "correct": "ШАЛОПАЙ" },
+      { "original": "ДАПООРК", "correct": "ПОДАРОК" }
+    ]
+  },
+  {
+    "id": 253,
+    "words": [
+      { "original": "ТПИЦОМЕ", "correct": "ПИТОМЕЦ" },
+      { "original": "НТОКАПИ", "correct": "НАПИТОК" },
+      { "original": "ИИМЗИЦН", "correct": "МИЗИНЕЦ" },
+      { "original": "ШМЫОНКО", "correct": "МЫШОНОК" },
+      { "original": "НОРИУСК", "correct": "РИСУНОК" }
+    ]
+  },
+  {
+    "id": 254,
+    "words": [
+      { "original": "МОЦЗРОЕ", "correct": "МОРОЗЕЦ" },
+      { "original": "БЙВОРОЕ", "correct": "ВОРОБЕЙ" },
+      { "original": "РАЛЕЕНГ", "correct": "ГЕНЕРАЛ" },
+      { "original": "ГРОИЛКА", "correct": "РОГАЛИК" },
+      { "original": "ШМАГОЕР", "correct": "ШАГОМЕР" }
+    ]
+  },
+  {
+    "id": 255,
+    "words": [
+      { "original": "НЧЕДАМО", "correct": "ЧЕМОДАН" },
+      { "original": "САМЁОЛТ", "correct": "САМОЛЁТ" },
+      { "original": "МОАВСАР", "correct": "САМОВАР" },
+      { "original": "РААББАН", "correct": "БАРАБАН" },
+      { "original": "КРЫЧАОЖ", "correct": "РЫЧАЖОК" }
+    ]
+  },
+  {
+    "id": 256,
+    "words": [
+      { "original": "ВВЫОДКО", "correct": "ВЫВОДОК" },
+      { "original": "ННИИСОМ", "correct": "СИНОНИМ" },
+      { "original": "СЕВЗААН", "correct": "ЗАНАВЕС" },
+      { "original": "ЧЕКЫНОС", "correct": "СЫНОЧЕК" },
+      { "original": "ИТОКПЯК", "correct": "КИПЯТОК" }
+    ]
+  },
+  {
+    "id": 257,
+    "words": [
+      { "original": "ВТОАЩРИ", "correct": "ТОВАРИЩ" },
+      { "original": "РААКАЙВ", "correct": "КАРАВАЙ" },
+      { "original": "ЛТККООО", "correct": "ЛОКОТОК" },
+      { "original": "ШЁЕККОЛ", "correct": "КОШЕЛЁК" },
+      { "original": "ПУТИИЛЛ", "correct": "ЛИЛИПУТ" }
+    ]
+  },
+  {
+    "id": 258,
+    "words": [
+      { "original": "ЮКАПШОН", "correct": "КАПЮШОН" },
+      { "original": "ДОХЛЕДО", "correct": "ЛЕДОХОД" },
+      { "original": "ЗООККУВ", "correct": "КУЗОВОК" },
+      { "original": "ШААЛКТО", "correct": "КАШАЛОТ" },
+      { "original": "ККУЛАЧО", "correct": "КУЛАЧОК" }
+    ]
+  },
+  {
+    "id": 259,
+    "words": [
+      { "original": "УКАРАЗП", "correct": "КАРАПУЗ" },
+      { "original": "ГЕЕМОТБ", "correct": "БЕГЕМОТ" },
+      { "original": "ЗМААГИН", "correct": "МАГАЗИН" },
+      { "original": "ЕДЛООКЛ", "correct": "ЛЕДОКОЛ" },
+      { "original": "КОССЕНО", "correct": "СЕНОКОС" }
+    ]
+  },
+  {
+    "id": 260,
+    "words": [
+      { "original": "РААКАНВ", "correct": "КАРАВАН" },
+      { "original": "ЩРИЦАЯЕ", "correct": "ЯЩЕРИЦА" },
+      { "original": "КООЦАЛИ", "correct": "ОКОЛИЦА" },
+      { "original": "ЖУЩБЕИЕ", "correct": "УБЕЖИЩЕ" },
+      { "original": "НЕИЗАДА", "correct": "ЗАДАНИЕ" }
+    ]
+  },
+  {
+    "id": 261,
+    "words": [
+      { "original": "УПНАИЕК", "correct": "КУПАНИЕ" },
+      { "original": "ЗЯАПЯТА", "correct": "ЗАПЯТАЯ" },
+      { "original": "ОЯРЛТЕЕ", "correct": "ЛОТЕРЕЯ" },
+      { "original": "ИИФАМЛЯ", "correct": "ФАМИЛИЯ" },
+      { "original": "ЯЕААБТР", "correct": "БАТАРЕЯ" }
+    ]
+  },
+  {
+    "id": 262,
+    "words": [
+      { "original": "ЕЦДИНИА", "correct": "ЕДИНИЦА" },
+      { "original": "ВИКЕАЖЕ", "correct": "ЕЖЕВИКА" },
+      { "original": "ВЕЗНИЕЕ", "correct": "ВЕЗЕНИЕ" },
+      { "original": "ЧТЕЕИЕН", "correct": "ТЕЧЕНИЕ" },
+      { "original": "РООБОНА", "correct": "ОБОРОНА" }
+    ]
+  },
+  {
+    "id": 263,
+    "words": [
+      { "original": "РИГОМИА", "correct": "ОРИГАМИ" },
+      { "original": "БСОИЕЫТ", "correct": "СОБЫТИЕ" },
+      { "original": "ГОБЕНИЯ", "correct": "БЕГОНИЯ" },
+      { "original": "ПИАЕКУН", "correct": "КУПАНИЕ" },
+      { "original": "ВЕЗНИЯА", "correct": "ВЯЗАНИЕ" }
+    ]
+  },
+  {
+    "id": 264,
+    "words": [
+      { "original": "РЁОКЫЗК", "correct": "КОЗЫРЁК" },
+      { "original": "РЕКОШОК", "correct": "КОРЕШОК" },
+      { "original": "КЛОООБК", "correct": "КОЛОБОК" },
+      { "original": "РКИОДОР", "correct": "КОРИДОР" },
+      { "original": "ИАТКАПН", "correct": "КАПИТАН" }
+    ]
+  },
+  {
+    "id": 265,
+    "words": [
+      { "original": "АБОЧККА", "correct": "КАБАЧОК" },
+      { "original": "РТШИВОО", "correct": "ШИВОРОТ" },
+      { "original": "РТЕТЕЕВ", "correct": "ТЕТЕРЕВ" },
+      { "original": "ГОСОКЛО", "correct": "ГОЛОСОК" },
+      { "original": "ЁИРЕЖДР", "correct": "ДИРИЖЁР" }
+    ]
+  },
+  {
+    "id": 266,
+    "words": [
+      { "original": "ЛОККОЕТ", "correct": "КОТЕЛОК" },
+      { "original": "ЖЦЕЕРЕБ", "correct": "ЖЕРЕБЕЦ" },
+      { "original": "ОЕОЛМЦД", "correct": "МОЛОДЕЦ" },
+      { "original": "ОККООЛЛ", "correct": "КОЛОКОЛ" },
+      { "original": "КПАИНЕЛ", "correct": "ПЕЛИКАН" }
+    ]
+  },
+  {
+    "id": 267,
+    "words": [
+      { "original": "ЛМИОРЕС", "correct": "СИЛОМЕР" },
+      { "original": "РПОДЕЕВ", "correct": "ПЕРЕВОД" },
+      { "original": "РЕТБАУТ", "correct": "ТАБУРЕТ" },
+      { "original": "ВИКОЛПО", "correct": "ПОЛОВИК" },
+      { "original": "РПОЗЕЕВ", "correct": "ПЕРЕВОЗ" }
+    ]
+  },
+  {
+    "id": 268,
+    "words": [
+      { "original": "ЛООЙЕСВ", "correct": "СОЛОВЕЙ" },
+      { "original": "ХОООТКБ", "correct": "ХОБОТОК" },
+      { "original": "ФТЕЕЛНО", "correct": "ТЕЛЕФОН" },
+      { "original": "ХОДПЕЕШ", "correct": "ПЕШЕХОД" },
+      { "original": "ФИНАРАД", "correct": "РАФИНАД" }
+    ]
+  },
+  {
+    "id": 269,
+    "words": [
+      { "original": "НКИОВЧО", "correct": "НОВИЧОК" },
+      { "original": "ЛДОООХК", "correct": "ХОЛОДОК" },
+      { "original": "АКРОТБА", "correct": "АКРОБАТ" },
+      { "original": "ЛООБРЫВ", "correct": "РЫБОЛОВ" },
+      { "original": "ВРУСНИЕ", "correct": "СУВЕНИР" }
+    ]
+  },
+  {
+    "id": 270,
+    "words": [
+      { "original": "РЕМТОКЕ", "correct": "ТЕРЕМОК" },
+      { "original": "ТООЗЕЙР", "correct": "РОТОЗЕЙ" },
+      { "original": "ЁЛСНООВ", "correct": "НОВОСЁЛ" },
+      { "original": "МУДТУГО", "correct": "ТУГОДУМ" },
+      { "original": "РЕЧНОКЕ", "correct": "ЧЕРЕНОК" }
+    ]
+  },
+  {
+    "id": 271,
+    "words": [
+      { "original": "ГОНОТОК", "correct": "НОГОТОК" },
+      { "original": "ШОКРЕМЕ", "correct": "РЕМЕШОК" },
+      { "original": "ХЛОООХК", "correct": "ХОХОЛОК" },
+      { "original": "ЛОЗЕРКА", "correct": "ЗЕРКАЛО" },
+      { "original": "АЖЕНЩНИ", "correct": "ЖЕНЩИНА" }
+    ]
+  },
+  {
+    "id": 272,
+    "words": [
+      { "original": "НААТКОМ", "correct": "КОМНАТА" },
+      { "original": "РЫВОТОК", "correct": "ОТРЫВОК" },
+      { "original": "ЖЦЫНИОН", "correct": "НОЖНИЦЫ" },
+      { "original": "ЖЕЕРИНН", "correct": "ИНЖЕНЕР" },
+      { "original": "ЯЁНОКГН", "correct": "ЯГНЁНОК" }
+    ]
+  },
+  {
+    "id": 273,
+    "words": [
+      { "original": "РЕЗОКОТ", "correct": "ОТРЕЗОК" },
+      { "original": "ТТООНКЕ", "correct": "ОТТЕНОК" },
+      { "original": "ЗАМЕНЭК", "correct": "ЭКЗАМЕН" },
+      { "original": "БУСАВТО", "correct": "АВТОБУС" },
+      { "original": "ПИРСАИН", "correct": "АСПИРИН" }
+    ]
+  },
+  {
+    "id": 274,
+    "words": [
+      { "original": "ТОРЭКВА", "correct": "ЭКВАТОР" },
+      { "original": "БИНАГЛУ", "correct": "ГЛУБИНА" },
+      { "original": "ТОКРАСА", "correct": "КРАСОТА" },
+      { "original": "РУХАСТА", "correct": "СТАРУХА" },
+      { "original": "ТОЛИСЦА", "correct": "СТОЛИЦА" }
+    ]
+  },
+  {
+    "id": 275,
+    "words": [
+      { "original": "ЬГРНЕБЕ", "correct": "ГРЕБЕНЬ" },
+      { "original": "БРИДАГА", "correct": "БРИГАДА" },
+      { "original": "ВАЛШТУР", "correct": "ШТУРВАЛ" },
+      { "original": "МВАЙТРА", "correct": "ТРАМВАЙ" },
+      { "original": "ЦБЕСТОЛ", "correct": "СТОЛБЕЦ" }
+    ]
+  },
+  {
+    "id": 276,
+    "words": [
+      { "original": "ЙЦАРШВЕ", "correct": "ШВЕЙЦАР" },
+      { "original": "ХТУНВАС", "correct": "ХВАСТУН" },
+      { "original": "КЛШААБУ", "correct": "БАКЛУША" },
+      { "original": "ЗВТРЕОН", "correct": "ТРЕЗВОН" },
+      { "original": "ИЕЕЛЧНЕ", "correct": "ЛЕЧЕНИЕ" }
+    ]
+  },
+  {
+    "id": 277,
+    "words": [
+      { "original": "ШЕЕЕНИР", "correct": "РЕШЕНИЕ" },
+      { "original": "ЧАЙРОДЕ", "correct": "ЧАРОДЕЙ" },
+      { "original": "ОЛОТЁРП", "correct": "ПОЛОТЁР" },
+      { "original": "ЛЕРУЙВО", "correct": "РУЛЕВОЙ" },
+      { "original": "ЗОВПАРО", "correct": "ПАРОВОЗ" }
+    ]
+  },
+  {
+    "id": 278,
+    "words": [
+      { "original": "ХОДПАРО", "correct": "ПАРОХОД" },
+      { "original": "ТОПЯЧОК", "correct": "ПЯТАЧОК" },
+      { "original": "ИИПАНЕТ", "correct": "ПИТАНИЕ" },
+      { "original": "МЕНОРОК", "correct": "НОМЕРОК" },
+      { "original": "УЗЫРЁКП", "correct": "ПУЗЫРЁК" }
+    ]
+  },
+  {
+    "id": 279,
+    "words": [
+      { "original": "ПЛУЙОЦЕ", "correct": "ПОЦЕЛУЙ" },
+      { "original": "СОСПЫЛЕ", "correct": "ПЫЛЕСОС" },
+      { "original": "СНЛИЕЕЕ", "correct": "СЕЛЕНИЕ" },
+      { "original": "ДНЫХАИЕ", "correct": "ДЫХАНИЕ" },
+      { "original": "СОВЧАОЙ", "correct": "ЧАСОВОЙ" }
+    ]
+  },
+  {
+    "id": 280,
+    "words": [
+      { "original": "РОГСОНО", "correct": "НОСОРОГ" },
+      { "original": "ТУШОКЕП", "correct": "ПЕТУШОК" },
+      { "original": "ББТУОАС", "correct": "СУББОТА" },
+      { "original": "ГРАААДН", "correct": "НАГРАДА" },
+      { "original": "РРТЕААС", "correct": "ТЕРРАСА" }
+    ]
+  },
+  {
+    "id": 281,
+    "words": [
+      { "original": "ЖЧУИБАН", "correct": "ЧУЖБИНА" },
+      { "original": "РАОБЗЕЦ", "correct": "ОБРАЗЕЦ" },
+      { "original": "ТАТОСОК", "correct": "ОСТАТОК" },
+      { "original": "МИОНЛЛИ", "correct": "МИЛЛИОН" },
+      { "original": "ПИОНЧЕМ", "correct": "ЧЕМПИОН" }
+    ]
+  },
+  {
+    "id": 282,
+    "words": [
+      { "original": "ККЩЕОТА", "correct": "ЩЕКОТКА" },
+      { "original": "РЧЕЕШНЯ", "correct": "ЧЕРЕШНЯ" },
+      { "original": "ШРОМААК", "correct": "РОМАШКА" },
+      { "original": "БААУРШК", "correct": "РУБАШКА" },
+      { "original": "ПООВДИЛ", "correct": "ПОВИДЛО" }
+    ]
+  },
+  {
+    "id": 283,
+    "words": [
+      { "original": "ВООЗКАП", "correct": "ПОВОЗКА" },
+      { "original": "ЯДИМЕЛО", "correct": "МЕЛОДИЯ" },
+      { "original": "ЛЕНИДЕЕ", "correct": "ДЕЛЕНИЕ" },
+      { "original": "ПАНИЕДЕ", "correct": "ПАДЕНИЕ" },
+      { "original": "ЮПАРАШТ", "correct": "ПАРАШЮТ" }
+    ]
+  },
+  {
+    "id": 284,
+    "words": [
+      { "original": "РЕНЁПАК", "correct": "ПАРЕНЁК" },
+      { "original": "ДУРААБН", "correct": "БАНДУРА" },
+      { "original": "РЛОГАЕБ", "correct": "БЕРЛОГА" },
+      { "original": "ШИВЕРНА", "correct": "ВЕРШИНА" },
+      { "original": "ИИВТРНА", "correct": "ВИТРИНА" }
+    ]
+  },
+  {
+    "id": 285,
+    "words": [
+      { "original": "ЛПЕРЕЁТ", "correct": "ПЕРЕПЛЁТ" },
+      { "original": "ЛАНЖЕЕИ", "correct": "ЖЕЛАНИЕ" },
+      { "original": "СТЮЛИЧЯ", "correct": "ЧИСТЮЛЯ" },
+      { "original": "РКАЧЕНИ", "correct": "ЧЕРНИКА" },
+      { "original": "ССИМАТЕ", "correct": "СИСТЕМА" }
+    ]
+  },
+  {
+    "id": 286,
+    "words": [
+      { "original": "ПРУГАСУ", "correct": "СУПРУГА" },
+      { "original": "РИДОВЕЕ", "correct": "ДОВЕРИЕ" },
+      { "original": "СНИРЕЦА", "correct": "РЕСНИЦА" },
+      { "original": "МАКЛАРЕ", "correct": "РЕКЛАМА" },
+      { "original": "ХОДПЕЕР", "correct": "ПЕРЕХОД" }
+    ]
+  },
+  {
+    "id": 287,
+    "words": [
+      { "original": "ДОРМИПО", "correct": "ПОМИДОР" },
+      { "original": "ТЯСРАПА", "correct": "РАСТЯПА" },
+      { "original": "РЛАЧЕНИ", "correct": "ЧЕРНИЛА" },
+      { "original": "АЗПРУДА", "correct": "ЗАПРУДА" },
+      { "original": "ДАЧАЗАР", "correct": "РАЗДАЧА" }
+    ]
+  },
+  {
+    "id": 288,
+    "words": [
+      { "original": "ГАЙППУО", "correct": "ПОПУГАЙ" },
+      { "original": "ОООШКПР", "correct": "ПОРОШОК" },
+      { "original": "ПТЛКООО", "correct": "ПОТОЛОК" },
+      { "original": "ЗИНАКОР", "correct": "КОРЗИНА" },
+      { "original": "АЦСТИЧА", "correct": "ЧАСТИЦА" }
+    ]
+  },
+  {
+    "id": 289,
+    "words": [
+      { "original": "АНТЕРАП", "correct": "ПАНТЕРА" },
+      { "original": "ЖМУЧИАН", "correct": "МУЖЧИНА" },
+      { "original": "ЩРМОИНА", "correct": "МОРЩИНА" },
+      { "original": "ЛИБТААЦ", "correct": "ТАБЛИЦА" },
+      { "original": "СОПЕРНА", "correct": "ПЕРСОНА" }
+    ]
+  },
+  {
+    "id": 290,
+    "words": [
+      { "original": "МААСЛИН", "correct": "МАСЛИНА" },
+      { "original": "НФКОЕТА", "correct": "КОНФЕТА" },
+      { "original": "ВАПОДКО", "correct": "ПОДКОВА" },
+      { "original": "АССАКЕТ", "correct": "КАССЕТА" },
+      { "original": "ЛЕАКОТТ", "correct": "КОТЛЕТА" }
+    ]
+  },
+  {
+    "id": 291,
+    "words": [
+      { "original": "ФТТЕЕЛИ", "correct": "ТЕФТЕЛИ" },
+      { "original": "АСЛУГАЗ", "correct": "ЗАСЛУГА" },
+      { "original": "ИИЕЕДЛЗ", "correct": "ИЗДЕЛИЕ" },
+      { "original": "ЛИПТЕАЦ", "correct": "ТЕПЛИЦА" },
+      { "original": "ТНИЦАПЯ", "correct": "ПЯТНИЦА" }
+    ]
+  },
+  {
+    "id": 292,
+    "words": [
+      { "original": "ТИКАРНА", "correct": "КАРТИНА" },
+      { "original": "РИЦАИГТ", "correct": "ТИГРИЦА" },
+      { "original": "ТОИИЯСР", "correct": "ИСТОРИЯ" },
+      { "original": "СТТОАЧИ", "correct": "ЧИСТОТА" },
+      { "original": "АУРГПОД", "correct": "ПОДРУГА" }
+    ]
+  },
+  {
+    "id": 293,
+    "words": [
+      { "original": "ЯПУСТЫН", "correct": "ПУСТЫНЯ" },
+      { "original": "ХНИКАТЕ", "correct": "ТЕХНИКА" },
+      { "original": "НИРЗАЦА", "correct": "ЗАРНИЦА" },
+      { "original": "ЛЕКАРИН", "correct": "АРЛЕКИН" },
+      { "original": "ППТТАЕИ", "correct": "АППЕТИТ" }
+    ]
+  },
+  {
+    "id": 294,
+    "words": [
+      { "original": "ИРААВНН", "correct": "РАВНИНА" },
+      { "original": "СЛОВИУЕ", "correct": "УСЛОВИЕ" },
+      { "original": "ЩХИНИЦА", "correct": "ХИЩНИЦА" },
+      { "original": "БРИКААФ", "correct": "ФАБРИКА" },
+      { "original": "КОСАБРИ", "correct": "АБРИКОС" }
+    ]
+  },
+  {
+    "id": 295,
+    "words": [
+      { "original": "ХИОРДЕЯ", "correct": "ОРХИДЕЯ" },
+      { "original": "НИЕЯВЛЕ", "correct": "ЯВЛЕНИЕ" },
+      { "original": "МААТЫШХ", "correct": "ШАХМАТЫ" },
+      { "original": "ТМИИКАР", "correct": "РИТМИКА" },
+      { "original": "ОМКРТАО", "correct": "МОКРОТА" }
+    ]
+  },
+  {
+    "id": 296,
+    "words": [
+      { "original": "РОФМУЛА", "correct": "ФОРМУЛА" },
+      { "original": "ВТОМААТ", "correct": "АВТОМАТ" },
+      { "original": "НООМГРА", "correct": "АГРОНОМ" },
+      { "original": "ТТЕСНОА", "correct": "ТЕСНОТА" },
+      { "original": "БЫИЗТОК", "correct": "ИЗБЫТОК" }
+    ]
+  },
+  {
+    "id": 297,
+    "words": [
+      { "original": "УУРКЕНГ", "correct": "КЕНГУРУ" },
+      { "original": "ОЧКАЦЕП", "correct": "ЦЕПОЧКА" },
+      { "original": "МИААДРЛ", "correct": "АДМИРАЛ" },
+      { "original": "РОТАДОБ", "correct": "ДОБРОТА" },
+      { "original": "СТИЛААП", "correct": "ПАСТИЛА" }
+    ]
+  },
+  {
+    "id": 298,
+    "words": [
+      { "original": "ТКАЛОПИ", "correct": "ПИЛОТКА" },
+      { "original": "ЗЕТРОКА", "correct": "РОЗЕТКА" },
+      { "original": "АКОЛБСА", "correct": "КОЛБАСА" },
+      { "original": "ЙХОЗЯКА", "correct": "ХОЗЯЙКА" },
+      { "original": "ЛЧИТОКА", "correct": "ТОЧИЛКА" }
+    ]
+  },
+  {
+    "id": 299,
+    "words": [
+      { "original": "РИИКСТО", "correct": "ИСТОРИК" },
+      { "original": "ТООРМКА", "correct": "МОТОРКА" },
+      { "original": "МОКАЧАЛ", "correct": "МОЧАЛКА" },
+      { "original": "СККОООЛ", "correct": "ОСКОЛОК" },
+      { "original": "ШЧУРЕКА", "correct": "РЕЧУШКА" }
+    ]
+  },
+  {
+    "id": 300,
+    "words": [
+      { "original": "НОЧКАУП", "correct": "ПУНОЧКА" },
+      { "original": "ЧООАРЗК", "correct": "РОЗОЧКА" },
+      { "original": "РЕАДАТС", "correct": "АДРЕСАТ" },
+      { "original": "ЧААРДЕХ", "correct": "ЧЕХАРДА" },
+      { "original": "ТТЕМНОА", "correct": "ТЕМНОТА" }
+    ]
+  },
+  {
+    "id": 301,
+    "words": [
+      { "original": "РЕСИНТЕ", "correct": "ИНТЕРЕС" },
+      { "original": "ЕРНААЦВ", "correct": "ЦАРЕВНА" },
+      { "original": "БРРОЕЕС", "correct": "СЕРЕБРО" },
+      { "original": "ХВАЛАОП", "correct": "ПОХВАЛА" },
+      { "original": "РДНОИКА", "correct": "РОДИНКА" }
+    ]
+  },
+  {
+    "id": 302,
+    "words": [
+      { "original": "ЗИНРЕКА", "correct": "РЕЗИНКА" },
+      { "original": "ТТПУСОА", "correct": "ПУСТОТА" },
+      { "original": "ББОААЧК", "correct": "БАБОЧКА" },
+      { "original": "ЕЁШКАРТ", "correct": "РЕШЁТКА" },
+      { "original": "ФААВИТЛ", "correct": "АЛФАВИТ" }
+    ]
+  },
+  {
+    "id": 303,
+    "words": [
+      { "original": "НКЛАААЧ", "correct": "КАЛАНЧА" },
+      { "original": "СТЕЕБРА", "correct": "БЕРЕСТА" },
+      { "original": "НОТАЕРЧ", "correct": "ЧЕРНОТА" },
+      { "original": "ЛЬПАТЮН", "correct": "ТЮЛЬПАН" },
+      { "original": "РООЗНИК", "correct": "ОЗОРНИК" }
+    ]
+  },
+  {
+    "id": 304,
+    "words": [
+      { "original": "РЕШНИКО", "correct": "ОРЕШНИК" },
+      { "original": "ФЬДЕЛИН", "correct": "ДЕЛЬФИН" },
+      { "original": "ЯШКАГЛУ", "correct": "ЛЯГУШКА" },
+      { "original": "ТНИКООХ", "correct": "ОХОТНИК" },
+      { "original": "ЖТЕЕЛКА", "correct": "ТЕЛЕЖКА" }
+    ]
+  },
+  {
+    "id": 305,
+    "words": [
+      { "original": "ШЕЙНИКО", "correct": "ОШЕЙНИК" },
+      { "original": "ДОГБУЛЬ", "correct": "БУЛЬДОГ" },
+      { "original": "ЧМИЬАЛК", "correct": "МАЛЬЧИК" },
+      { "original": "ЖСЕРКАЁ", "correct": "СЕРЁЖКА" },
+      { "original": "ДНИКРЯУ", "correct": "УРЯДНИК" }
+    ]
+  },
+  {
+    "id": 306,
+    "words": [
+      { "original": "ККМААШУ", "correct": "МАКУШКА" },
+      { "original": "ДПООХКА", "correct": "ПОХОДКА" },
+      { "original": "ЬНМЕЛИК", "correct": "МЕЛЬНИК" },
+      { "original": "ШИНКПУА", "correct": "ПУШИНКА" },
+      { "original": "ЧАСТОКУ", "correct": "УЧАСТОК" }
+    ]
+  },
+  {
+    "id": 307,
+    "words": [
+      { "original": "РБУЛЬВА", "correct": "БУЛЬВАР" },
+      { "original": "СЫПОКЛА", "correct": "ПОСЫЛКА" },
+      { "original": "ЖООВНКА", "correct": "НОЖОВКА" },
+      { "original": "ШКККАУУ", "correct": "КУКУШКА" },
+      { "original": "БАЛКАРЫ", "correct": "РЫБАЛКА" }
+    ]
+  },
+  {
+    "id": 308,
+    "words": [
+      { "original": "СКАДИРЕ", "correct": "РЕДИСКА" },
+      { "original": "ПШОУДКА", "correct": "ПОДУШКА" },
+      { "original": "ЛААЗСКИ", "correct": "САЛАЗКИ" },
+      { "original": "АОПТЧКИ", "correct": "ТАПОЧКИ" },
+      { "original": "ААЛРУСК", "correct": "РУСАЛКА" }
+    ]
+  },
+  {
+    "id": 309,
+    "words": [
+      { "original": "ПИЛККОА", "correct": "КОПИЛКА" },
+      { "original": "АААППТР", "correct": "АППАРАТ" },
+      { "original": "КАНИСТУ", "correct": "ИСТУКАН" },
+      { "original": "СЕЕДБКА", "correct": "БЕСЕДКА" },
+      { "original": "ИИТБОКН", "correct": "БОТИНКИ" }
+    ]
+  },
+  {
+    "id": 310,
+    "words": [
+      { "original": "ВВКАЁЕР", "correct": "ВЕРЁВКА" },
+      { "original": "РНЯПЕКА", "correct": "ПЕКАРНЯ" },
+      { "original": "ТАААКПЛ", "correct": "ПАЛАТКА" },
+      { "original": "РЛТАЕКА", "correct": "ТАРЕЛКА" },
+      { "original": "РОБККАО", "correct": "КОРОБКА" }
+    ]
+  },
+  {
+    "id": 311,
+    "words": [
+      { "original": "СЫНКАКО", "correct": "КОСЫНКА" },
+      { "original": "КАЛАДОШ", "correct": "ЛАДОШКА" },
+      { "original": "ЕЕЛГНДА", "correct": "ЛЕГЕНДА" },
+      { "original": "КУПКАПО", "correct": "ПОКУПКА" },
+      { "original": "ВАПОДОШ", "correct": "ПОДОШВА" }
+    ]
+  },
+  {
+    "id": 312,
+    "words": [
+      { "original": "КЕКАРАТ", "correct": "РАКЕТКА" },
+      { "original": "КАРАКУШ", "correct": "РАКУШКА" },
+      { "original": "НДАСУЕК", "correct": "СЕКУНДА" },
+      { "original": "ЛЁДСЕКА", "correct": "СЕЛЁДКА" },
+      { "original": "ШААККБУ", "correct": "БУКАШКА" }
+    ]
+  },
+  {
+    "id": 313,
+    "words": [
+      { "original": "ШШИЕЧКА", "correct": "ШИШЕЧКА" },
+      { "original": "ДЕНЬПОЛ", "correct": "ПОЛДЕНЬ" },
+      { "original": "КОШЬРОС", "correct": "РОСКОШЬ" },
+      { "original": "ЛЬЦИРКУ", "correct": "ЦИРКУЛЬ" },
+      { "original": "РЬБУКВА", "correct": "БУКВАРЬ" }
+    ]
+  },
+  {
+    "id": 314,
+    "words": [
+      { "original": "ДЫРЬВОЛ", "correct": "ВОЛДЫРЬ" },
+      { "original": "ВЕДЬМЕД", "correct": "МЕДВЕДЬ" },
+      { "original": "БУЧЕНИК", "correct": "УЧЕБНИК" },
+      { "original": "ВУААБЛК", "correct": "БУЛАВКА" },
+      { "original": "ТЫЛБКАУ", "correct": "БУТЫЛКА" }
+    ]
+  },
+  {
+    "id": 315,
+    "words": [
+      { "original": "КАНЕДОТ", "correct": "АНЕКДОТ" },
+      { "original": "МРУДИЗУ", "correct": "ИЗУМРУД" },
+      { "original": "ТЕНННАА", "correct": "АНТЕННА" },
+      { "original": "МАРЯРКА", "correct": "ЯРМАРКА" },
+      { "original": "ЛОЧКОЯБ", "correct": "ЯБЛОЧКО" }
+    ]
+  },
+  {
+    "id": 316,
+    "words": [
+      { "original": "ШКАСЫНИ", "correct": "СЫНИШКА" },
+      { "original": "ЛКАСУШИ", "correct": "СУШИЛКА" },
+      { "original": "ЖАЙЛУКА", "correct": "ЛУЖАЙКА" },
+      { "original": "ЙЛИНЕКА", "correct": "ЛИНЕЙКА" },
+      { "original": "ОЛЧЧЁКА", "correct": "ЧЁЛОЧКА" }
+    ]
+  },
+  {
+    "id": 317,
+    "words": [
+      { "original": "ЖДЕНАДА", "correct": "НАДЕЖДА" },
+      { "original": "ГОВКАПУ", "correct": "ПУГОВКА" },
+      { "original": "ПЕЕСНКА", "correct": "ПЕСЕНКА" },
+      { "original": "БЁШРЫКА", "correct": "РЫБЁШКА" },
+      { "original": "СЕДКАСО", "correct": "СОСЕДКА" }
+    ]
+  },
+  {
+    "id": 318,
+    "words": [
+      { "original": "СССОИАК", "correct": "СОСИСКА" },
+      { "original": "РОСЛИАЗ", "correct": "ЗАРОСЛИ" },
+      { "original": "УШКААББ", "correct": "БАБУШКА" },
+      { "original": "ХОДКАНА", "correct": "НАХОДКА" },
+      { "original": "ЧИНКАНА", "correct": "НАЧИНКА" }
+    ]
+  },
+  {
+    "id": 319,
+    "words": [
+      { "original": "АРЛЬВФЕ", "correct": "ФЕВРАЛЬ" },
+      { "original": "МИНЛЬДА", "correct": "МИНДАЛЬ" },
+      { "original": "ШЕЧКААЧ", "correct": "ЧАШЕЧКА" },
+      { "original": "РАДЬТЕТ", "correct": "ТЕТРАДЬ" },
+      { "original": "ШКОПЁРЫ", "correct": "ПЁРЫШКО" }
+    ]
+  },
+  {
+    "id": 320,
+    "words": [
+      { "original": "МЕЕЙСКА", "correct": "СЕМЕЙКА" },
+      { "original": "СЕЁМРКА", "correct": "СЕМЁРКА" },
+      { "original": "НКАНОВИ", "correct": "НОВИНКА" },
+      { "original": "ШИВКАНА", "correct": "НАШИВКА" },
+      { "original": "ЕЛЬТОНН", "correct": "ТОННЕЛЬ" }
+    ]
+  },
+  {
+    "id": 321,
+    "words": [
+      { "original": "ТЕЧКААП", "correct": "АПТЕЧКА" },
+      { "original": "РЕПКАСУ", "correct": "СУРЕПКА" },
+      { "original": "ТКАХАЧИ", "correct": "ТКАЧИХА" },
+      { "original": "ЗНАНКАИ", "correct": "ИЗНАНКА" },
+      { "original": "ВКАПОЛИ", "correct": "ПОЛИВКА" }
+    ]
+  },
+  {
+    "id": 322,
+    "words": [
+      { "original": "СТООРНА", "correct": "СТОРОНА" },
+      { "original": "ПУШАМНЬ", "correct": "ШАМПУНЬ" },
+      { "original": "ФЕЛЬГРИ", "correct": "ГРИФЕЛЬ" },
+      { "original": "БАСВАДЬ", "correct": "СВАДЬБА" },
+      { "original": "БУШИЗКА", "correct": "ИЗБУШКА" }
+    ]
+  },
+  {
+    "id": 323,
+    "words": [
+      { "original": "РЫЛЬЦОК", "correct": "КРЫЛЬЦО" },
+      { "original": "ФНЦУЗРА", "correct": "ФРАНЦУЗ" },
+      { "original": "ЙТОРНИК", "correct": "ТРОЙНИК" },
+      { "original": "РИЗМАФО", "correct": "АФОРИЗМ" },
+      { "original": "ВОСКРЕЦ", "correct": "СКВОРЕЦ" }
+    ]
+  },
+  {
+    "id": 324,
+    "words": [
+      { "original": "МБОНТРО", "correct": "ТРОМБОН" },
+      { "original": "ГУШИРКА", "correct": "ИГРУШКА" },
+      { "original": "ВОТАПРА", "correct": "ПРАВОТА" },
+      { "original": "РЕВОГАТ", "correct": "ТРЕВОГА" },
+      { "original": "КУОЛИСТ", "correct": "ОКУЛИСТ" }
+    ]
+  },
+  {
+    "id": 325,
+    "words": [
+      { "original": "МОЮРИСТ", "correct": "ЮМОРИСТ" },
+      { "original": "ООБЛЖКА", "correct": "ОБЛОЖКА" },
+      { "original": "ДЕЙЦЫИН", "correct": "ИНДЕЙЦЫ" },
+      { "original": "СТААРИН", "correct": "СТАРИНА" },
+      { "original": "БУНАТРИ", "correct": "ТРИБУНА" }
+    ]
+  },
+  {
+    "id": 326,
+    "words": [
+      { "original": "ТААНСМЕ", "correct": "СМЕТАНА" },
+      { "original": "РЕСКБОК", "correct": "СКРЕБОК" },
+      { "original": "ПРРИОДА", "correct": "ПРИРОДА" },
+      { "original": "ТЫХЛООП", "correct": "ХЛОПОТЫ" },
+      { "original": "РОЗСКЛЕ", "correct": "СКЛЕРОЗ" }
+    ]
+  },
+  {
+    "id": 327,
+    "words": [
+      { "original": "ХАПРОРЕ", "correct": "ПРОРЕХА" },
+      { "original": "ВЬМОРКО", "correct": "МОРКОВЬ" },
+      { "original": "КАРЬПЕС", "correct": "ПЕСКАРЬ" },
+      { "original": "РЬСПУТЫ", "correct": "ПУСТЫРЬ" },
+      { "original": "ООЛНАКС", "correct": "СОЛОНКА" }
+    ]
+  },
+  {
+    "id": 328,
+    "words": [
+      { "original": "КАИНДЮШ", "correct": "ИНДЮШКА" },
+      { "original": "ЦПОЧКИЫ", "correct": "ЦЫПОЧКИ" },
+      { "original": "РИНКАСО", "correct": "СОРИНКА" },
+      { "original": "ГАДТОКА", "correct": "ОТГАДКА" },
+      { "original": "ТРОПИИНК", "correct": "ТРОПИНКИ" }
+    ]
+  },
+  {
+    "id": 329,
+    "words": [
+      { "original": "РАПВИЛО", "correct": "ПРАВИЛО" },
+      { "original": "ПЛЫНЬТЕ", "correct": "ТЕПЛЫНЬ" },
+      { "original": "ЛООМКАП", "correct": "ПОЛОМКА" },
+      { "original": "КАЛИВПО", "correct": "ПОЛИВКА" },
+      { "original": "НИХАСЛО", "correct": "СЛОНИХА" }
+    ]
+  },
+  {
+    "id": 330,
+    "words": [
+      { "original": "ОТТМЕКА", "correct": "ОТМЕТКА" },
+      { "original": "ПАНИСКА", "correct": "ИСПАНКА" },
+      { "original": "ПИВАРАК", "correct": "КРАПИВА" },
+      { "original": "ЕЩИНАТР", "correct": "ТРЕЩИНА" },
+      { "original": "ЛАВЯСНЕ", "correct": "СЛАВЯНЕ" }
+    ]
+  },
+  {
+    "id": 331,
+    "words": [
+      { "original": "ГНЯФИРА", "correct": "ГРАФИНЯ" },
+      { "original": "ПИИСПРО", "correct": "ПРОПИСИ" },
+      { "original": "КОРКАИС", "correct": "ИСКОРКА" },
+      { "original": "ХМЫЛКАУ", "correct": "УХМЫЛКА" },
+      { "original": "СЕКАПРО", "correct": "ПРОСЕКА" }
+    ]
+  },
+  {
+    "id": 332,
+    "words": [
+      { "original": "НЕПТАЛА", "correct": "ПЛАНЕТА" },
+      { "original": "РУКЖЕВО", "correct": "КРУЖЕВО" },
+      { "original": "ЧИСКУЩА", "correct": "СКУЧИЩА" },
+      { "original": "БООДАСВ", "correct": "СВОБОДА" },
+      { "original": "МОТААГР", "correct": "ГРАМОТА" }
+    ]
+  },
+  {
+    "id": 333,
+    "words": [
+      { "original": "ДРУНАЖИ", "correct": "ДРУЖИНА" },
+      { "original": "КЛААВИШ", "correct": "КЛАВИША" },
+      { "original": "РУСИТХА", "correct": "ТРУСИХА" },
+      { "original": "МААДГРО", "correct": "ГРОМАДА" },
+      { "original": "РИМУЛАП", "correct": "ПРИМУЛА" }
+    ]
+  },
+  {
+    "id": 334,
+    "words": [
+      { "original": "ВООДЫРП", "correct": "ПРОВОДЫ" },
+      { "original": "ТАНИНША", "correct": "ШТАНИНА" },
+      { "original": "РОЧККАУ", "correct": "КУРОЧКА" },
+      { "original": "ШЕНИЦАП", "correct": "ПШЕНИЦА" },
+      { "original": "ЖЕЧКАЛО", "correct": "ЛОЖЕЧКА" }
+    ]
+  },
+  {
+    "id": 335,
+    "words": [
+      { "original": "ЧЧТОЕКА", "correct": "ТОЧЕЧКА" },
+      { "original": "ЛОЧКАПА", "correct": "ПАЛОЧКА" },
+      { "original": "ТЁРПЯКА", "correct": "ПЯТЁРКА" },
+      { "original": "ТТУЁШКА", "correct": "ТЁТУШКА" },
+      { "original": "МОЧКАСУ", "correct": "СУМОЧКА" }
+    ]
+  },
+  {
+    "id": 336,
+    "words": [
+      { "original": "ЛИНПКАЫ", "correct": "ПЫЛИНКА" },
+      { "original": "КАПОЛЯН", "correct": "ПОЛЯНКА" },
+      { "original": "ТКАОЫПП", "correct": "ПОПЫТКА" },
+      { "original": "ЛОСКАПО", "correct": "ПОЛОСКА" },
+      { "original": "ЧИНКАПО", "correct": "ПОЧИНКА" }
+    ]
+  },
+  {
+    "id": 337,
+    "words": [
+      { "original": "ООНЫШКД", "correct": "ДОНЫШКО" },
+      { "original": "ТИПЛОНА", "correct": "ПЛОТИНА" },
+      { "original": "РУЖИНАП", "correct": "ПРУЖИНА" },
+      { "original": "ДДЕУШКА", "correct": "ДЕДУШКА" },
+      { "original": "ВЕСКАЫВ", "correct": "ВЫВЕСКА" }
+    ]
+  },
+  {
+    "id": 338,
+    "words": [
+      { "original": "ЧКОСИТЕ", "correct": "СИТЕЧКО" },
+      { "original": "ПАЖАПРО", "correct": "ПРОПАЖА" },
+      { "original": "ШААЛКВЕ", "correct": "ВЕШАЛКА" },
+      { "original": "ССОЕНКА", "correct": "СОСЕНКА" },
+      { "original": "ЧУДАПРИ", "correct": "ПРИЧУДА" }
+    ]
+  },
+  {
+    "id": 339,
+    "words": [
+      { "original": "ВОЧКАДЕ", "correct": "ДЕВОЧКА" },
+      { "original": "ТАПРИМЕ", "correct": "ПРИМЕТА" },
+      { "original": "ПРИИНАЧ", "correct": "ПРИЧИНА" },
+      { "original": "РСУЕМИК", "correct": "СУМЕРКИ" },
+      { "original": "БЕЛЬШТА", "correct": "ШТАБЕЛЬ" }
+    ]
+  },
+  {
+    "id": 340,
+    "words": [
+      { "original": "НКИВАЛЕ", "correct": "ВАЛЕНКИ" },
+      { "original": "ОЛЧКАСА", "correct": "САЛОЧКА" },
+      { "original": "БЕНЬКЛУ", "correct": "КЛУБЕНЬ" },
+      { "original": "РЕВАЖКИ", "correct": "ВАРЕЖКИ" },
+      { "original": "ЛЬФЛИГЕ", "correct": "ФЛИГЕЛЬ" }
+    ]
+  },
+  {
+    "id": 341,
+    "words": [
+      { "original": "ТЕЛЬЗРИ", "correct": "ЗРИТЕЛЬ" },
+      { "original": "ЛЬНАСПА", "correct": "СПАЛЬНЯ" },
+      { "original": "КАСТЕЛЬ", "correct": "СТЕЛЬКА" },
+      { "original": "КХЛОПЧИ", "correct": "ХЛОПЧИК" },
+      { "original": "СТИКХЛЯ", "correct": "ХЛЯСТИК" }
+    ]
+  },
+  {
+    "id": 342,
+    "words": [
+      { "original": "ФШКАЧИК", "correct": "ШКАФЧИК" },
+      { "original": "РМАНТШУ", "correct": "ШТУРМАН" },
+      { "original": "ЦЕИБЛЗН", "correct": "БЛИЗНЕЦЫ" },
+      { "original": "ООБЛКНТ", "correct": "БЛОКНОТ" },
+      { "original": "РАЖУВЛЬ", "correct": "ЖУРАВЛЬ" }
+    ]
+  },
+  {
+    "id": 343,
+    "words": [
+      { "original": "АБЛЬРОК", "correct": "КОРАБЛЬ" },
+      { "original": "ЛИФГЕЛЬ", "correct": "ФЛИГЕЛЬ" },
+      { "original": "НЬСТУДЕ", "correct": "СТУДЕНЬ" }
+    ]
+  }
+
+]

@@ -1,0 +1,9 @@
+{
+  "id": "test-59-main",
+  "seqNum": 54,
+  "category": "1.3",
+  "estimatedTime": 480,
+  "difficulty": "medium",
+  "name": "Слоги середина",
+  "description": "Соберите слова целиком, добавив начало и конец к основе в центре."
+}
