@@ -60,12 +60,19 @@ export default async function HomePage({
 
   const currentListHref = currentPage === 1 ? "/" : `/?page=${currentPage}`;
 
+  const firstOnPage = startIndex + 1;
   const discussionHref =
-    startIndex + 1 <= 10
+    firstOnPage <= 10
       ? "https://disk.yandex.ru/i/4of_JjSOUbEVxQ"
-      : startIndex + 1 <= 20
+      : firstOnPage <= 20
         ? "https://disk.yandex.ru/i/5yW5X-8cx9e-1A"
-        : "https://disk.yandex.ru/i/qe4lOP4bAL6zgA";
+        : firstOnPage <= 30
+          ? "https://disk.yandex.ru/i/qe4lOP4bAL6zgA"
+          : firstOnPage <= 40
+            ? "https://disk.yandex.ru/i/EeHZBYVcliJHmg"
+            : firstOnPage <= 50
+              ? "https://disk.yandex.ru/i/vUF02EvfD-xIWw"
+              : "https://disk.yandex.ru/i/65ShuctPH-Y6-Q";
 
   return (
     <main
