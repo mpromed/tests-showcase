@@ -1,0 +1,9 @@
+{
+  "id": "test-67-main",
+  "seqNum": 17,
+  "category": "1.7",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Паронимы в словосочетаниях",
+  "description": "Подберите подходящее по смыслу слово к прилагательному."
+}

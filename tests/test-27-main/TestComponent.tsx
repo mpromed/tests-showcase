@@ -30,6 +30,15 @@ function phraseCountForLevel(level: LevelIndex) {
   return level + 2;
 }
 
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j]!, arr[i]!];
+  }
+  return arr;
+}
+
 function PhrasePicture({ image, alt }: { image: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   const src = `/tests/test-27-main/media/images/${image}`;
@@ -73,6 +82,12 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
   const [slots, setSlots] = useState<SlotState[]>([]);
   const [results, setResults] = useState<ResultState[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /** Порядок слов в банке по колонкам; задаётся при старте уровня/задания. */
+  const [bankOrderByCat, setBankOrderByCat] = useState<[string[], string[], string[]]>([
+    [],
+    [],
+    [],
+  ]);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
@@ -102,6 +117,11 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
     if (!task) return;
     const list = task.slice(0, phraseCountForLevel(levelIdx));
     const tokens = buildTokens(taskNumber, list);
+    setBankOrderByCat([
+      shuffle(tokens.filter((t) => t.cat === 0).map((t) => t.id)),
+      shuffle(tokens.filter((t) => t.cat === 1).map((t) => t.id)),
+      shuffle(tokens.filter((t) => t.cat === 2).map((t) => t.id)),
+    ]);
     const m = new Map<string, WordToken>();
     tokens.forEach((t) => m.set(t.id, t));
     tokenByIdRef.current = m;
@@ -154,12 +174,25 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
     const placed = new Set<string>();
     slots.forEach((row) => row.forEach((id) => id && placed.add(id)));
     const free = allTokens.filter((t) => !placed.has(t.id));
+    const sortByOrder = (items: WordToken[], order: string[]) => {
+      const idx = new Map(order.map((id, i) => [id, i]));
+      return [...items].sort((a, b) => (idx.get(a.id) ?? 0) - (idx.get(b.id) ?? 0));
+    };
     return [
-      free.filter((x) => x.cat === 0),
-      free.filter((x) => x.cat === 1),
-      free.filter((x) => x.cat === 2),
+      sortByOrder(
+        free.filter((x) => x.cat === 0),
+        bankOrderByCat[0],
+      ),
+      sortByOrder(
+        free.filter((x) => x.cat === 1),
+        bankOrderByCat[1],
+      ),
+      sortByOrder(
+        free.filter((x) => x.cat === 2),
+        bankOrderByCat[2],
+      ),
     ] as [WordToken[], WordToken[], WordToken[]];
-  }, [task, allTokens, slots]);
+  }, [task, allTokens, slots, bankOrderByCat]);
 
   function placeToken(phraseIdx: number, slotIdx: 0 | 1 | 2, tokenId: string) {
     if (readyToProceed) return;
@@ -320,14 +353,13 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
         </div>
 
         <div style={{ textAlign: "center", marginBottom: 18 }}>
-          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>Составьте фразу</div>
-          <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
-            Нажмите слово в банке, затем сектор под картинкой. Нажмите на заполненный сектор, чтобы вернуть слово обратно
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
+            Составьте фразу по картинке
           </div>
         </div>
 
-        <div className="mb-8 rounded-2xl border border-gray-200 bg-white p-4 shadow md:p-6">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mb-3 rounded-2xl border border-gray-200 bg-white p-3 shadow md:p-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {(
               [
                 { title: "Кто?", cat: 0 as const, color: "emerald" as const },
@@ -336,10 +368,10 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
               ] as const
             ).map(({ title, cat, color }) => (
               <div key={`${title}-${cat}`}>
-                <h3 className="mb-3 text-center text-sm font-bold tracking-wide text-gray-700">
+                <h3 className="mb-2 text-center text-sm font-bold tracking-wide text-gray-700">
                   {title}
                 </h3>
-                <div className="flex flex-wrap justify-center gap-2">
+                <div className="flex flex-wrap justify-center gap-1.5">
                   {bankByCat[cat].map((tok) => (
                     <button
                       key={tok.id}
@@ -352,7 +384,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
                       }}
                       onClick={() => onBankClick(tok)}
                       className={[
-                        "rounded-full border-2 px-3 py-2 text-base font-semibold shadow-sm transition-colors",
+                        "rounded-full border-2 px-2.5 py-1.5 text-base font-semibold shadow-sm transition-colors",
                         selectedId === tok.id
                           ? color === "emerald"
                             ? "border-emerald-500 bg-emerald-100 text-emerald-900"
@@ -375,7 +407,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
           </div>
         </div>
 
-        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:justify-center">
+        <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:justify-center">
           {phrases.map((p, pi) => {
             const res = results[pi];
             const frame =
@@ -390,7 +422,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
                 className={`flex min-w-0 flex-1 flex-col rounded-2xl border-2 p-4 shadow-sm lg:max-w-[280px] ${frame}`}
               >
                 <PhrasePicture image={p.image} alt={p.phrase} />
-                <div className="grid grid-cols-1 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {([0, 1, 2] as const).map((si) => {
                     const id = slots[pi]?.[si];
                     const tok = id ? tokenByIdRef.current.get(id) : null;
@@ -409,7 +441,7 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
                         }}
                         disabled={readyToProceed}
                         className={[
-                          "min-h-[62px] rounded-xl px-3 py-2 text-left transition-colors",
+                          "min-h-[62px] min-w-0 rounded-xl px-2 py-2 text-center transition-colors",
                           filled ? "border-2 border-solid" : "border-2 border-dashed",
                           res === "ok"
                             ? "border-green-400 bg-green-50"
@@ -420,8 +452,8 @@ export default function Test27Main({ config, onComplete }: TestComponentProps) {
                             : "border-gray-300 bg-gray-50 hover:border-indigo-400",
                         ].join(" ")}
                       >
-                        <div className="text-xs font-semibold text-gray-400">{label}</div>
-                        <div className="text-base font-bold text-gray-900">{tok?.text ?? "—"}</div>
+                        <div className="text-[10px] font-semibold leading-tight text-gray-400">{label}</div>
+                        <div className="text-sm font-bold leading-tight text-gray-900">{tok?.text ?? "—"}</div>
                       </button>
                     );
                   })}

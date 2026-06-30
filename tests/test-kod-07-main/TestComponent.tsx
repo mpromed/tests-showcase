@@ -1,7 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { TestComponentProps, TestResult } from "../shared/TestInterface";
 import { useTestDebugShortcuts } from "../shared/useTestDebugShortcuts";
 import { useTestAutoRun } from "../shared/useTestAutoRun";
@@ -35,6 +43,287 @@ function formatTime(seconds: number) {
 /** Отображение слова строчными (данные и состояние могут быть с заглавной). */
 function displayWordLower(word: string) {
   return String(word ?? "").toLowerCase();
+}
+
+type ConnectorLine = { x1: number; y1: number; x2: number; y2: number };
+
+function UnifiedExerciseCard({
+  exercise,
+  placed,
+  isChecking,
+  readyToProceed,
+  onPlaceSlot,
+  onRemoveSlot,
+}: {
+  exercise: Exercise;
+  placed: Placed[];
+  isChecking: boolean;
+  readyToProceed: boolean;
+  onPlaceSlot: (verbIndex: number, slotIndex: SlotIndex) => void;
+  onRemoveSlot: (verbIndex: number, slotIndex: SlotIndex) => void;
+}) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const verbRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const slotRefs = useRef<(HTMLDivElement | null)[][]>([]);
+  const [lines, setLines] = useState<ConnectorLine[]>([]);
+  const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
+
+  const updateLines = useCallback(() => {
+    const container = innerRef.current;
+    if (!container) {
+      setLines([]);
+      return;
+    }
+    const cr = container.getBoundingClientRect();
+    setSvgSize({ w: container.clientWidth, h: container.clientHeight });
+
+    const next: ConnectorLine[] = [];
+    for (let vi = 0; vi < exercise.verbs.length; vi++) {
+      const verbEl = verbRefs.current[vi];
+      if (!verbEl) continue;
+      const vr = verbEl.getBoundingClientRect();
+      const x1 = vr.right - cr.left;
+      const y1 = vr.top + vr.height / 2 - cr.top;
+
+      for (const si of [0, 1] as SlotIndex[]) {
+        const slotEl = slotRefs.current[vi]?.[si];
+        if (!slotEl) continue;
+        const sr = slotEl.getBoundingClientRect();
+        next.push({
+          x1,
+          y1,
+          x2: sr.left - cr.left,
+          y2: sr.top + sr.height / 2 - cr.top,
+        });
+      }
+    }
+    setLines(next);
+  }, [exercise.verbs.length, exercise.id]);
+
+  useLayoutEffect(() => {
+    updateLines();
+  }, [updateLines, placed]);
+
+  useEffect(() => {
+    updateLines();
+    const container = innerRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(() => updateLines());
+    ro.observe(container);
+    for (const verbEl of verbRefs.current) {
+      if (verbEl) ro.observe(verbEl);
+    }
+    for (const row of slotRefs.current) {
+      for (const slotEl of row ?? []) {
+        if (slotEl) ro.observe(slotEl);
+      }
+    }
+    return () => ro.disconnect();
+  }, [updateLines, placed]);
+
+  const cardShellStyle = (): CSSProperties => {
+    const base: CSSProperties = {
+      borderRadius: 16,
+      padding: 20,
+      boxShadow: "0 2px 8px rgba(0,0,0,0.07)",
+      position: "relative",
+    };
+    const anyIncorrect = placed.some((p) => p.status === "incorrect");
+    const allFilledCorrect =
+      exercise.verbs.length > 0 &&
+      exercise.verbs.every((_, vi) => {
+        const s0 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 0);
+        const s1 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 1);
+        return s0?.status === "correct" && s1?.status === "correct";
+      });
+    if (anyIncorrect) {
+      return { ...base, border: "1px solid #FF0000", background: "#FFEEEE" };
+    }
+    if (allFilledCorrect) {
+      return { ...base, border: "1px solid #10B981", background: "#ECFDF5" };
+    }
+    return { ...base, border: "1px solid #e5e7eb", background: "#ffffff" };
+  };
+
+  const slotStyle = (slot: Placed | null): CSSProperties => {
+    const base: CSSProperties = {
+      minHeight: 48,
+      borderRadius: 10,
+      border: "1px solid #D1D5DB",
+      background: "#F8F9FA",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "8px 12px",
+      cursor: isChecking || readyToProceed ? "default" : "pointer",
+      fontWeight: 500,
+      fontSize: 16,
+      color: "#0f172a",
+      userSelect: "none",
+      transition: "all 0.15s ease",
+      lineHeight: 1.2,
+      textAlign: "center",
+      position: "relative",
+      zIndex: 2,
+      minWidth: 0,
+      boxSizing: "border-box",
+    };
+    if (slot?.status === "correct") {
+      return {
+        ...base,
+        border: "1px solid #DBDBDB",
+        background: "#BDFBDE",
+        fontWeight: 500,
+        cursor: "default",
+        pointerEvents: "none",
+        opacity: 0.95,
+      };
+    }
+    if (slot?.status === "incorrect") {
+      return { ...base, border: "1px solid #DBDBDB", background: "#FFD6D6", fontWeight: 500 };
+    }
+    return base;
+  };
+
+  const verbBoxStyle: CSSProperties = {
+    borderRadius: 12,
+    border: "1px solid #c7d2fe",
+    background: "#e0f2fe",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "8px 10px",
+    fontWeight: 400,
+    fontSize: 14,
+    lineHeight: 1.25,
+    color: "#0f172a",
+    textAlign: "center",
+    textTransform: "uppercase",
+    overflow: "hidden",
+    position: "relative",
+    zIndex: 2,
+    minWidth: 0,
+    boxSizing: "border-box",
+    width: "100%",
+  };
+
+  return (
+    <div style={cardShellStyle()}>
+      <div ref={innerRef} style={{ position: "relative", minWidth: 0 }}>
+        {svgSize.w > 0 && svgSize.h > 0 ? (
+          <svg
+            width={svgSize.w}
+            height={svgSize.h}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              pointerEvents: "none",
+              zIndex: 1,
+              overflow: "visible",
+            }}
+            aria-hidden
+          >
+            {lines.map((line, i) => (
+              <line
+                key={i}
+                x1={line.x1}
+                y1={line.y1}
+                x2={line.x2}
+                y2={line.y2}
+                stroke="#94a3b8"
+                strokeWidth={1.5}
+              />
+            ))}
+          </svg>
+        ) : null}
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            columnGap: 16,
+            rowGap: 10,
+            alignItems: "center",
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          {exercise.verbs.map((v, vi) => {
+            const slot0 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 0) ?? null;
+            const slot1 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 1) ?? null;
+
+            return (
+              <div key={vi} style={{ display: "contents" }}>
+                <div
+                  ref={(el) => {
+                    verbRefs.current[vi] = el;
+                    if (el) requestAnimationFrame(() => updateLines());
+                  }}
+                  style={{
+                    gridColumn: 1,
+                    gridRow: `${vi * 2 + 1} / span 2`,
+                    alignSelf: "center",
+                    ...verbBoxStyle,
+                  }}
+                >
+                  {v.verb}
+                </div>
+                <div
+                  ref={(el) => {
+                    if (!slotRefs.current[vi]) slotRefs.current[vi] = [];
+                    slotRefs.current[vi]![0] = el;
+                    if (el) requestAnimationFrame(() => updateLines());
+                  }}
+                  onClick={() => {
+                    if (slot0?.status === "correct") return;
+                    slot0 ? onRemoveSlot(vi, 0) : onPlaceSlot(vi, 0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (slot0?.status === "correct") return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      slot0 ? onRemoveSlot(vi, 0) : onPlaceSlot(vi, 0);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={slot0?.status === "correct" ? -1 : 0}
+                  aria-disabled={slot0?.status === "correct" ? true : undefined}
+                  style={{ gridColumn: 2, gridRow: vi * 2 + 1, ...slotStyle(slot0) }}
+                >
+                  {displayWordLower(slot0?.word ?? "")}
+                </div>
+                <div
+                  ref={(el) => {
+                    if (!slotRefs.current[vi]) slotRefs.current[vi] = [];
+                    slotRefs.current[vi]![1] = el;
+                    if (el) requestAnimationFrame(() => updateLines());
+                  }}
+                  onClick={() => {
+                    if (slot1?.status === "correct") return;
+                    slot1 ? onRemoveSlot(vi, 1) : onPlaceSlot(vi, 1);
+                  }}
+                  onKeyDown={(e) => {
+                    if (slot1?.status === "correct") return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      slot1 ? onRemoveSlot(vi, 1) : onPlaceSlot(vi, 1);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={slot1?.status === "correct" ? -1 : 0}
+                  aria-disabled={slot1?.status === "correct" ? true : undefined}
+                  style={{ gridColumn: 2, gridRow: vi * 2 + 2, ...slotStyle(slot1) }}
+                >
+                  {displayWordLower(slot1?.word ?? "")}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function TestKod07Main({ config, onComplete }: TestComponentProps) {
@@ -128,6 +417,8 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
 
   const placeIntoSlot = (verbIndex: number, slotIndex: SlotIndex) => {
     if (!selectedWord || isChecking || readyToProceed) return;
+    const current = placed.find((p) => p.verbIndex === verbIndex && p.slotIndex === slotIndex);
+    if (current?.status === "correct") return;
     if (isSlotFilled(verbIndex, slotIndex)) return;
 
     setPlaced((prev) => [...prev, { word: selectedWord, verbIndex, slotIndex, status: "pending" }]);
@@ -136,6 +427,8 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
 
   const removePlaced = (verbIndex: number, slotIndex: SlotIndex) => {
     if (isChecking || readyToProceed) return;
+    const current = placed.find((p) => p.verbIndex === verbIndex && p.slotIndex === slotIndex);
+    if (current?.status === "correct") return;
     setPlaced((prev) => prev.filter((p) => !(p.verbIndex === verbIndex && p.slotIndex === slotIndex)));
   };
 
@@ -309,171 +602,71 @@ export default function TestKod07Main({ config, onComplete }: TestComponentProps
 
       <div
         style={{
-          borderRadius: 16,
-          border: "1px solid #e5e7eb",
-          background: "#ffffff",
-          padding: 16,
-          boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-          marginBottom: 16,
           display: "flex",
-          flexWrap: "wrap",
-          gap: 10,
-          justifyContent: "center",
-        }}
-      >
-        {availableWords.map((w) => {
-          const active = selectedWord === w;
-          return (
-            <button
-              key={w}
-              type="button"
-              onClick={() => setSelectedWord((prev) => (prev === w ? null : w))}
-              disabled={isChecking || readyToProceed}
-              style={{
-                padding: "10px 14px",
-                borderRadius: 10,
-                border: active ? "1px solid #9CA3AF" : "1px solid #D1D5DB",
-                background: "#F8F9FA",
-                fontWeight: 500,
-                fontSize: 16,
-                cursor: isChecking || readyToProceed ? "default" : "pointer",
-                transition: "all 0.15s ease",
-              }}
-            >
-              {displayWordLower(w)}
-            </button>
-          );
-        })}
-      </div>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+          flexDirection: "row",
+          alignItems: "stretch",
           gap: 16,
+          marginBottom: 16,
+          minWidth: 0,
         }}
       >
-        {exercise.verbs.map((v, vi) => {
-          const slot0 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 0) ?? null;
-          const slot1 = placed.find((p) => p.verbIndex === vi && p.slotIndex === 1) ?? null;
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <UnifiedExerciseCard
+            exercise={exercise}
+            placed={placed}
+            isChecking={isChecking}
+            readyToProceed={readyToProceed}
+            onPlaceSlot={placeIntoSlot}
+            onRemoveSlot={removePlaced}
+          />
+        </div>
 
-          const cardShellStyle = (): CSSProperties => {
-            const base: CSSProperties = {
-              borderRadius: 16,
-              padding: 16,
-              boxShadow: "0 2px 8px rgba(0,0,0,0.07)",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "stretch",
-              gap: 16,
-              minHeight: 160,
-            };
-            if (slot0?.status === "incorrect" || slot1?.status === "incorrect") {
-              return { ...base, border: "1px solid #FF0000", background: "#FFEEEE" };
-            }
-            if (slot0?.status === "correct" && slot1?.status === "correct") {
-              return { ...base, border: "1px solid #10B981", background: "#ECFDF5" };
-            }
-            return { ...base, border: "1px solid #e5e7eb", background: "#ffffff" };
-          };
-
-          const slotStyle = (slot: Placed | null): CSSProperties => {
-            const base: CSSProperties = {
-              minHeight: 48,
-              borderRadius: 10,
-              border: "1px solid #D1D5DB",
-              background: "#F8F9FA",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "8px 12px",
-              cursor: isChecking || readyToProceed ? "default" : "pointer",
-              fontWeight: 500,
-              fontSize: 16,
-              color: "#0f172a",
-              userSelect: "none",
-              transition: "all 0.15s ease",
-              lineHeight: 1.2,
-              textAlign: "center",
-            };
-            if (slot?.status === "correct") {
-              return { ...base, border: "1px solid #DBDBDB", background: "#BDFBDE", fontWeight: 500 };
-            }
-            if (slot?.status === "incorrect") {
-              return { ...base, border: "1px solid #DBDBDB", background: "#FFD6D6", fontWeight: 500 };
-            }
-            return base;
-          };
-
-          const verbBoxStyle: CSSProperties = {
-            flex: "0 0 50%",
-            width: "50%",
-            maxWidth: "50%",
-            boxSizing: "border-box",
-            height: "30%",
-            minHeight: 44,
-            alignSelf: "center",
-            borderRadius: 12,
-            border: "1px solid #c7d2fe",
-            background: "#e0f2fe",
+        <div
+          style={{
+            flex: "0 0 auto",
+            width: "clamp(148px, 16vw, 200px)",
+            borderRadius: 16,
+            border: "1px solid #e5e7eb",
+            background: "#ffffff",
+            padding: 12,
+            boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "8px 10px",
-            fontWeight: 400,
-            fontSize: 14,
-            lineHeight: 1.25,
-            color: "#0f172a",
-            textAlign: "center",
-            textTransform: "uppercase",
-            overflow: "hidden",
-          };
-
-          return (
-            <div key={vi} style={cardShellStyle()}>
-              <div style={verbBoxStyle}>{v.verb}</div>
-              <div
+            flexDirection: "column",
+            gap: 8,
+            boxSizing: "border-box",
+          }}
+        >
+          {availableWords.map((w) => {
+            const active = selectedWord === w;
+            return (
+              <button
+                key={w}
+                type="button"
+                onClick={() => setSelectedWord((prev) => (prev === w ? null : w))}
+                disabled={isChecking || readyToProceed}
                 style={{
-                  flex: 1,
-                  minWidth: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 10,
-                  justifyContent: "center",
+                  width: "100%",
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  border: active ? "1px solid #9CA3AF" : "1px solid #D1D5DB",
+                  background: "#F8F9FA",
+                  fontWeight: 500,
+                  fontSize: 16,
+                  lineHeight: 1.2,
+                  textAlign: "center",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  cursor: isChecking || readyToProceed ? "default" : "pointer",
+                  transition: "all 0.15s ease",
+                  boxSizing: "border-box",
                 }}
               >
-                <div
-                  onClick={() => (slot0 ? removePlaced(vi, 0) : placeIntoSlot(vi, 0))}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      slot0 ? removePlaced(vi, 0) : placeIntoSlot(vi, 0);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  style={slotStyle(slot0)}
-                >
-                  {displayWordLower(slot0?.word ?? "")}
-                </div>
-                <div
-                  onClick={() => (slot1 ? removePlaced(vi, 1) : placeIntoSlot(vi, 1))}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      slot1 ? removePlaced(vi, 1) : placeIntoSlot(vi, 1);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  style={slotStyle(slot1)}
-                >
-                  {displayWordLower(slot1?.word ?? "")}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+                {displayWordLower(w)}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
         {readyToProceed && !isLastTask && (

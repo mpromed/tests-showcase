@@ -224,7 +224,7 @@ export default function Test28Main({ config, onComplete }: TestComponentProps) {
       </div>
 
       <h3 className="mb-4 text-center text-lg font-bold text-gray-800">
-        Выберите подходящее слово
+        Подбери правильное слово к картинке
       </h3>
 
       <div className="mb-8 w-full rounded-2xl border border-gray-200 bg-white py-4 shadow md:py-6">
@@ -239,7 +239,7 @@ export default function Test28Main({ config, onComplete }: TestComponentProps) {
                 setSelectedWord((s) => (s === w ? null : w));
               }}
               className={[
-                "rounded-full border-2 px-4 py-2 text-base font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                "rounded-full border-2 px-5 py-2.5 text-xl font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                 selectedWord === w
                   ? "border-indigo-500 bg-indigo-100 text-indigo-900"
                   : "border-gray-200 bg-white text-gray-900 hover:border-indigo-400",
@@ -274,7 +274,7 @@ export default function Test28Main({ config, onComplete }: TestComponentProps) {
               <CardImage image={card.image} alt={card.word} />
               <div
                 className={[
-                  "min-h-[52px] rounded-xl px-2 py-2 text-center text-base font-bold",
+                  "min-h-[56px] rounded-xl px-2 py-2 text-center text-xl font-bold",
                   solved ? "border-2 border-solid border-green-400 bg-white text-gray-900" : "",
                   !solved ? "border-2 border-dashed border-gray-300 bg-gray-50 text-gray-400" : "",
                 ].join(" ")}

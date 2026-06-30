@@ -12,6 +12,12 @@ type DataRoot = { levels: LevelDef[] };
 const DATA = tasksData as DataRoot;
 type LevelIndex = 0 | 1 | 2;
 
+type CardPlayState = {
+  placedWord: string | null;
+  lockedCorrect: boolean;
+  checkResult: "correct" | "incorrect" | null;
+};
+
 function formatTime(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
   const minutes = Math.floor(totalSeconds / 60);
@@ -26,6 +32,37 @@ function shuffle<T>(arr: T[]): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+function buildInitialCardStates(count: number): CardPlayState[] {
+  return Array.from({ length: count }, () => ({
+    placedWord: null,
+    lockedCorrect: false,
+    checkResult: null,
+  }));
+}
+
+function readyForBatchCheck(items: ItemDef[], cardStates: CardPlayState[]) {
+  if (cardStates.length !== items.length) return false;
+  const editableIndices = items
+    .map((_, i) => i)
+    .filter((i) => !cardStates[i]?.lockedCorrect);
+  if (editableIndices.length === 0) return false;
+  return editableIndices.every((i) => {
+    const st = cardStates[i];
+    return Boolean(st?.placedWord) && st.checkResult === null;
+  });
+}
+
+/** Слова из wordBank, которые ещё не стоят в слотах. */
+function computeAvailableBank(wordBank: string[], cardStates: CardPlayState[]) {
+  const pool = [...wordBank];
+  for (const st of cardStates) {
+    if (!st.placedWord) continue;
+    const idx = pool.indexOf(st.placedWord);
+    if (idx !== -1) pool.splice(idx, 1);
+  }
+  return pool;
 }
 
 function CardImage({ image, alt }: { image: string; alt: string }) {
@@ -52,8 +89,6 @@ function CardImage({ image, alt }: { image: string; alt: string }) {
   );
 }
 
-type CardPlayState = { solved: boolean };
-
 export default function Test29Main({ config, onComplete }: TestComponentProps) {
   const [levelIdx, setLevelIdx] = useState<LevelIndex>(0);
   const [taskIdx, setTaskIdx] = useState(0);
@@ -61,8 +96,9 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
   const [cardStates, setCardStates] = useState<CardPlayState[]>([]);
   const [bank, setBank] = useState<string[]>([]);
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
-  const [redFlashIndex, setRedFlashIndex] = useState<number | null>(null);
-  const redFlashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [attemptCount, setAttemptCount] = useState(0);
+  const [isValidating, setIsValidating] = useState(false);
+  const [readyToProceed, setReadyToProceed] = useState(false);
 
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
@@ -71,19 +107,24 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
   const startedAtRef = useRef<string>(new Date().toISOString());
   const elapsedMsRef = useRef(0);
   const completedRef = useRef(false);
+  const clearIncorrectTimerRef = useRef<number | null>(null);
+  const isValidatingRef = useRef(false);
 
   const levelDef = DATA.levels[levelIdx];
   const currentTask = levelDef?.tasks[taskIdx];
 
   const initTask = useCallback(() => {
     if (!currentTask) return;
-    setCardStates(currentTask.items.map(() => ({ solved: false })));
+    setCardStates(buildInitialCardStates(currentTask.items.length));
     setBank(shuffle([...currentTask.wordBank]));
     setSelectedWord(null);
-    setRedFlashIndex(null);
-    if (redFlashTimerRef.current) {
-      clearTimeout(redFlashTimerRef.current);
-      redFlashTimerRef.current = null;
+    setAttemptCount(0);
+    setIsValidating(false);
+    isValidatingRef.current = false;
+    setReadyToProceed(false);
+    if (clearIncorrectTimerRef.current != null) {
+      window.clearTimeout(clearIncorrectTimerRef.current);
+      clearIncorrectTimerRef.current = null;
     }
   }, [currentTask]);
 
@@ -102,14 +143,137 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
 
   useEffect(() => {
     return () => {
-      if (redFlashTimerRef.current) clearTimeout(redFlashTimerRef.current);
+      if (clearIncorrectTimerRef.current != null) {
+        window.clearTimeout(clearIncorrectTimerRef.current);
+      }
     };
   }, []);
 
-  const allSolved = useMemo(
-    () => cardStates.length > 0 && cardStates.every((c) => c.solved),
-    [cardStates],
+  const canPlace = !isValidating && !readyToProceed;
+
+  const validateAll = useCallback(() => {
+    if (isValidatingRef.current || !currentTask || isValidating || readyToProceed) return;
+    if (!readyForBatchCheck(currentTask.items, cardStates)) return;
+
+    isValidatingRef.current = true;
+    setIsValidating(true);
+    setSelectedWord(null);
+
+    let allCorrect = true;
+    const nextStates = [...cardStates];
+    let newlyCorrect = 0;
+
+    currentTask.items.forEach((item, i) => {
+      const current = nextStates[i];
+      if (!current || current.lockedCorrect) return;
+
+      const isCorrect = current.placedWord === item.correct;
+      if (!isCorrect) allCorrect = false;
+      else newlyCorrect += 1;
+
+      nextStates[i] = {
+        placedWord: current.placedWord,
+        lockedCorrect: isCorrect,
+        checkResult: isCorrect ? "correct" : "incorrect",
+      };
+    });
+
+    if (newlyCorrect > 0) setCorrectCount((c) => c + newlyCorrect);
+    setCardStates(nextStates);
+
+    if (allCorrect) {
+      window.setTimeout(() => {
+        isValidatingRef.current = false;
+        setIsValidating(false);
+        setReadyToProceed(true);
+      }, 900);
+      return;
+    }
+
+    if (attemptCount === 0) {
+      setIncorrectCount((c) => c + 1);
+      if (clearIncorrectTimerRef.current != null) {
+        window.clearTimeout(clearIncorrectTimerRef.current);
+      }
+      clearIncorrectTimerRef.current = window.setTimeout(() => {
+        setCardStates((prev) => {
+          const cleared = prev.map((st) =>
+            st.lockedCorrect
+              ? st
+              : { placedWord: null, lockedCorrect: false, checkResult: null },
+          );
+          setBank(shuffle(computeAvailableBank(currentTask.wordBank, cleared)));
+          return cleared;
+        });
+        setAttemptCount(1);
+        isValidatingRef.current = false;
+        setIsValidating(false);
+        clearIncorrectTimerRef.current = null;
+      }, 1000);
+      return;
+    }
+
+    window.setTimeout(() => {
+      isValidatingRef.current = false;
+      setIsValidating(false);
+      setReadyToProceed(true);
+    }, 900);
+  }, [attemptCount, cardStates, currentTask, isValidating, readyToProceed]);
+
+  const readyToValidate = useMemo(
+    () => (currentTask ? readyForBatchCheck(currentTask.items, cardStates) : false),
+    [cardStates, currentTask],
   );
+
+  useEffect(() => {
+    if (!canPlace || !readyToValidate) return;
+    validateAll();
+  }, [canPlace, readyToValidate, validateAll]);
+
+  function syncBankFromStates(states: CardPlayState[]) {
+    if (!currentTask) return;
+    setBank(shuffle(computeAvailableBank(currentTask.wordBank, states)));
+  }
+
+  function onCardClick(cardIndex: number) {
+    if (!currentTask || !canPlace) return;
+    const item = currentTask.items[cardIndex];
+    const st = cardStates[cardIndex];
+    if (!item || st?.lockedCorrect) return;
+
+    if (!selectedWord) {
+      if (st?.placedWord) {
+        setCardStates((prev) => {
+          const next = [...prev];
+          next[cardIndex] = { placedWord: null, lockedCorrect: false, checkResult: null };
+          syncBankFromStates(next);
+          return next;
+        });
+      }
+      return;
+    }
+
+    if (st?.placedWord === selectedWord) return;
+
+    setCardStates((prev) => {
+      const next = [...prev];
+      next[cardIndex] = {
+        placedWord: selectedWord,
+        lockedCorrect: false,
+        checkResult: null,
+      };
+      syncBankFromStates(next);
+      return next;
+    });
+    setSelectedWord(null);
+  }
+
+  const gridColsClass = levelIdx === 2 ? "grid-cols-3" : "grid-cols-2";
+
+  if (!levelDef || !currentTask) return null;
+
+  const tasks = levelDef.tasks;
+  const isLastTask = taskIdx >= tasks.length - 1;
 
   function finishTest() {
     if (completedRef.current) return;
@@ -125,53 +289,6 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
     });
   }
 
-  function triggerRedFlash(cardIndex: number) {
-    setRedFlashIndex(cardIndex);
-    if (redFlashTimerRef.current) clearTimeout(redFlashTimerRef.current);
-    redFlashTimerRef.current = setTimeout(() => {
-      setRedFlashIndex(null);
-      redFlashTimerRef.current = null;
-    }, 550);
-  }
-
-  function removeOneFromBank(word: string) {
-    setBank((b) => {
-      const i = b.indexOf(word);
-      if (i === -1) return b;
-      return b.filter((_, j) => j !== i);
-    });
-  }
-
-  function onCardClick(cardIndex: number) {
-    if (allSolved || !currentTask || !selectedWord) return;
-    const item = currentTask.items[cardIndex];
-    const st = cardStates[cardIndex];
-    if (!item || st?.solved) return;
-
-    if (selectedWord === item.correct) {
-      setCorrectCount((c) => c + 1);
-      removeOneFromBank(selectedWord);
-      setSelectedWord(null);
-      setCardStates((prev) => {
-        const next = [...prev];
-        next[cardIndex] = { solved: true };
-        return next;
-      });
-      return;
-    }
-
-    setIncorrectCount((c) => c + 1);
-    triggerRedFlash(cardIndex);
-    setSelectedWord(null);
-  }
-
-  const gridColsClass = levelIdx === 2 ? "grid-cols-3" : "grid-cols-2";
-
-  if (!levelDef || !currentTask) return null;
-
-  const tasks = levelDef.tasks;
-  const isLastTask = taskIdx >= tasks.length - 1;
-
   const handleNextTask = () => {
     if (isLastTask) return;
     setTaskIdx((i) => i + 1);
@@ -179,7 +296,6 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
 
   return (
     <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-      {/* Header (same card as test-13-main) */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
         <div className="w-full text-xl font-bold text-slate-900">
           {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
@@ -232,7 +348,7 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
       </div>
 
       <h3 className="mb-4 text-center text-lg font-bold text-gray-800">
-        Выберите подходящий глагол
+        Вставьте пропущенное слово
       </h3>
 
       <div className="mb-8 w-full rounded-2xl border border-gray-200 bg-white py-4 shadow md:py-6">
@@ -241,13 +357,13 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
             <button
               key={`${wi}-${w}`}
               type="button"
-              disabled={allSolved}
+              disabled={!canPlace}
               onClick={() => {
-                if (allSolved) return;
+                if (!canPlace) return;
                 setSelectedWord((s) => (s === w ? null : w));
               }}
               className={[
-                "rounded-full border-2 px-4 py-2 text-base font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                "rounded-full border-2 px-5 py-2.5 text-xl font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                 selectedWord === w
                   ? "border-indigo-500 bg-indigo-100 text-indigo-900"
                   : "border-gray-200 bg-white text-gray-900 hover:border-indigo-400",
@@ -261,40 +377,53 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
 
       <div className={`mb-8 grid w-full gap-4 ${gridColsClass}`}>
         {currentTask.items.map((item, i) => {
-          const solved = cardStates[i]?.solved ?? false;
-          const isRed = redFlashIndex === i;
-          const frame = solved
+          const st = cardStates[i] ?? {
+            placedWord: null,
+            lockedCorrect: false,
+            checkResult: null,
+          };
+          const isCorrect = st.lockedCorrect || st.checkResult === "correct";
+          const isIncorrect = st.checkResult === "incorrect";
+          const frame = isCorrect
             ? "border-green-500 bg-green-50 ring-2 ring-green-400"
-            : isRed
+            : isIncorrect
               ? "border-red-500 bg-red-50 ring-2 ring-red-400"
               : "border-gray-200 bg-white";
 
           const w1 = item.sentence[0] ?? "";
           const w3 = item.sentence[2] ?? "";
           const alt = `${w1} … ${w3}`;
+          const slotWord = st.placedWord;
+          const slotLocked = st.lockedCorrect || readyToProceed;
 
           return (
             <button
               key={`${item.image}-${i}`}
               type="button"
-              disabled={solved}
+              disabled={slotLocked || !canPlace}
               onClick={() => onCardClick(i)}
               className={`flex flex-col rounded-2xl border-2 p-3 text-left shadow-sm transition-colors ${frame} ${
-                solved ? "cursor-default" : "cursor-pointer hover:border-indigo-300"
+                slotLocked || !canPlace
+                  ? "cursor-default"
+                  : "cursor-pointer hover:border-indigo-300"
               }`}
             >
               <CardImage image={item.image} alt={alt} />
-              <div className="flex flex-wrap items-center justify-center gap-1.5 text-center text-sm font-medium leading-snug text-gray-900 md:text-base">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 text-center text-lg font-medium leading-snug text-gray-900 md:text-xl">
                 <span className="shrink-0">{w1}</span>
                 <span
                   className={[
                     "min-w-[4.5rem] rounded-lg px-2 py-1.5 font-semibold",
-                    solved
+                    isCorrect
                       ? "border-2 border-solid border-green-400 bg-white text-gray-900"
-                      : "border-2 border-dashed border-gray-300 bg-gray-50 text-gray-400",
+                      : isIncorrect
+                        ? "border-2 border-solid border-red-400 bg-white text-gray-900"
+                        : slotWord
+                          ? "border-2 border-solid border-indigo-300 bg-white text-gray-900"
+                          : "border-2 border-dashed border-gray-300 bg-gray-50 text-gray-400",
                   ].join(" ")}
                 >
-                  {solved ? item.correct : "…"}
+                  {slotWord ?? "…"}
                 </span>
                 <span className="shrink-0">{w3}</span>
               </div>
@@ -303,7 +432,7 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
         })}
       </div>
 
-      {allSolved && !isLastTask && (
+      {readyToProceed && !isLastTask && (
         <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
           <button
             type="button"
@@ -328,7 +457,7 @@ export default function Test29Main({ config, onComplete }: TestComponentProps) {
         </div>
       )}
 
-      {allSolved && isLastTask && (
+      {readyToProceed && isLastTask && (
         <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
           <button
             type="button"

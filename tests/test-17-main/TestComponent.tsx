@@ -170,10 +170,7 @@ export default function Test17Main({ config, onComplete }: TestComponentProps) {
 
         <div style={{ textAlign: "center", marginBottom: 18 }}>
           <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
-            Вставьте слоги
-          </div>
-          <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
-            Выберите слог и вставьте его в пропуск в слове
+            Вставьте слог
           </div>
         </div>
 
@@ -191,7 +188,7 @@ export default function Test17Main({ config, onComplete }: TestComponentProps) {
                   disabled={readyToProceed}
                   onClick={() => handleSyllableClick(syl)}
                   className={[
-                    "min-w-[100px] rounded-xl px-6 py-4 text-xl font-bold",
+                    "min-w-[100px] rounded-xl px-6 py-4 text-2xl font-bold",
                     readyToProceed && "cursor-not-allowed opacity-50",
                     hasError && "!border-2 !border-solid !border-red-500 bg-red-50",
                     !readyToProceed && !hasError && isSelected && "!border-2 !border-solid !border-green-500 bg-green-50",
@@ -219,24 +216,39 @@ export default function Test17Main({ config, onComplete }: TestComponentProps) {
                   key={idx}
                   className={`rounded-xl border-2 p-4 ${isCorrect ? "border-green-500 bg-green-50" : ""} ${hasError ? "border-red-500 bg-red-50" : ""} ${!isCorrect && !hasError ? "border-gray-200" : ""}`}
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-lg">
-                    <span>{word.text.split("__")[0]}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleBlankClick(idx)}
-                      disabled={filledBlanks[idx] !== null || readyToProceed}
-                      className={[
-                        "min-w-[80px] rounded-xl px-4 py-2 font-bold",
-                        filledBlanks[idx] !== null && "!border-2 !border-solid !border-green-500 bg-green-100",
-                        hasError && "!border-2 !border-solid !border-red-500 bg-red-50",
-                        showBlueBorder && "!border-2 !border-solid !border-sky-500 bg-white",
-                        filledBlanks[idx] === null && !hasError && !showBlueBorder && "!border-2 !border-solid !border-gray-300 hover:!border-indigo-400",
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                    >
-                      {filledBlanks[idx] ?? "__"}
-                    </button>
+                  <div className="flex flex-wrap items-center gap-2 text-xl">
+                    {isCorrect && filledBlanks[idx] ? (
+                      <span className="px-1 py-2 text-2xl font-bold text-slate-900">
+                        {word.text.split("__")[0]}
+                        {filledBlanks[idx]}
+                      </span>
+                    ) : (
+                      <>
+                        <span
+                          className={[
+                            "inline-flex min-w-[80px] items-center justify-center rounded-xl border-2 border-solid px-4 py-2 font-bold",
+                            "border-gray-300 bg-white",
+                          ].join(" ")}
+                        >
+                          {word.text.split("__")[0]}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleBlankClick(idx)}
+                          disabled={filledBlanks[idx] !== null || readyToProceed}
+                          className={[
+                            "min-w-[80px] rounded-xl px-4 py-2 font-bold",
+                            hasError && "!border-2 !border-solid !border-red-500 bg-red-50",
+                            showBlueBorder && "!border-2 !border-solid !border-sky-500 bg-white",
+                            filledBlanks[idx] === null && !hasError && !showBlueBorder && "!border-2 !border-solid !border-gray-300 hover:!border-indigo-400",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")}
+                        >
+                          {filledBlanks[idx] ?? "__"}
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               );

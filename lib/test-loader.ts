@@ -13,7 +13,6 @@ import { testKod06Predmet } from "../tests/test-kod-06-predmet";
 import { testKod06Priznak } from "../tests/test-kod-06-priznak";
 import { testKod07Main } from "../tests/test-kod-07-main";
 import { testKod09Main } from "../tests/test-kod-09-main";
-import { testPonimanieRechi } from "../tests/test-ponimanie-rechi";
 import { test21Main } from "../tests/test-21-main";
 import { test22Main } from "../tests/test-22-main";
 import { test23Main } from "../tests/test-23-main";
@@ -59,6 +58,7 @@ import { test62Main } from "../tests/test-62-main";
 import { test63Main } from "../tests/test-63-main";
 import { test64Main } from "../tests/test-64-main";
 import { test65Main } from "../tests/test-65-main";
+import { test67Main } from "../tests/test-67-main";
 
 const allTests: RegisteredTest[] = [
   test01Mame,
@@ -75,7 +75,6 @@ const allTests: RegisteredTest[] = [
   testKod06Priznak,
   testKod07Main,
   testKod09Main,
-  testPonimanieRechi,
   test21Main,
   test22Main,
   test23Main,
@@ -121,6 +120,7 @@ const allTests: RegisteredTest[] = [
   test63Main,
   test64Main,
   test65Main,
+  test67Main,
 ];
 
 export function getAllTests(): RegisteredTest[] {

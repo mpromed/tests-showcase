@@ -186,11 +186,14 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   /** Ответ по заданию дан; ждём «Дальше» или «Завершить» */
   const [readyToProceed, setReadyToProceed] = useState(false);
+  /** 0 — первая попытка, 1 — вторая (после первой ошибки) */
+  const [answerAttempt, setAnswerAttempt] = useState(0);
 
   const [hasListenedLevel1, setHasListenedLevel1] = useState(false);
   /** Level 2, этап «да/нет»: кнопки только после прослушивания пары «слово + действие» */
   const [hasListenedLevel2YesNo, setHasListenedLevel2YesNo] = useState(false);
   const [level2Stage, setLevel2Stage] = useState<Level2Stage>("yesno");
+  const [level2PickSolved, setLevel2PickSolved] = useState(false);
   const [pickedActionAudio, setPickedActionAudio] = useState<string | null>(null);
 
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -243,7 +246,9 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     setHasListenedLevel1(false);
     setHasListenedLevel2YesNo(false);
     setLevel2Stage("yesno");
+    setLevel2PickSolved(false);
     setPickedActionAudio(null);
+    setAnswerAttempt(0);
     completedRef.current = false;
   }
 
@@ -253,7 +258,9 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     setHasListenedLevel1(false);
     setHasListenedLevel2YesNo(false);
     setLevel2Stage("yesno");
+    setLevel2PickSolved(false);
     setIsPlaying(false);
+    setAnswerAttempt(0);
     if (!task) {
       setPickedActionAudio(null);
       return;
@@ -385,35 +392,31 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     const isYes = answer === "yes";
     const isCorrect = actionIsCorrect ? isYes : !isYes;
 
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setIncorrectCount((c) => c + 1);
-
     const toPickAction =
       view === "level2" && !actionIsCorrect && answer === "no" && isCorrect;
-    if (!toPickAction) {
-      showVerdict(isCorrect);
+
+    if (toPickAction) {
+      setCorrectCount((c) => c + 1);
+      setLevel2Stage("pickAction");
+      setLevel2PickSolved(false);
+      setAnswerAttempt(0);
+      return;
     }
 
-    if (view === "level1") {
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+      showVerdict(true);
       setReadyToProceed(true);
       return;
     }
 
-    // level2:
-    if (answer === "yes") {
-      setReadyToProceed(true);
+    setIncorrectCount((c) => c + 1);
+    showVerdict(false);
+    if (answerAttempt === 0) {
+      setAnswerAttempt(1);
       return;
     }
-
-    // answer === "no"
-    if (actionIsCorrect) {
-      // said "no" to correct action => incorrect, and next task
-      setReadyToProceed(true);
-      return;
-    }
-
-    // said "no" to incorrect action => correct; go to stage 2
-    setLevel2Stage("pickAction");
+    setReadyToProceed(true);
   }
 
   function onPickAction(actionAudio: string) {
@@ -426,10 +429,20 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
     if (!picked) return;
 
     const isCorrect = picked.is_correct;
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setIncorrectCount((c) => c + 1);
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+      setLevel2PickSolved(true);
+      showVerdict(true);
+      setReadyToProceed(true);
+      return;
+    }
 
-    showVerdict(isCorrect);
+    setIncorrectCount((c) => c + 1);
+    showVerdict(false);
+    if (answerAttempt === 0) {
+      setAnswerAttempt(1);
+      return;
+    }
     setReadyToProceed(true);
   }
 
@@ -571,7 +584,7 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
           <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-1.5 overflow-y-auto overflow-x-hidden sm:gap-2">
             <div className="shrink-0 text-center text-base font-semibold text-slate-900 sm:text-xl md:text-2xl">
               <p className="mb-2 sm:mb-3">
-                Послушайте и ответьте «да», если действие подходит к картинке
+                Ответьте на вопрос
               </p>
               <div className="mx-auto flex w-full max-w-sm justify-center sm:max-w-none">
                 <button
@@ -610,8 +623,19 @@ export default function Test31Main({ config, onComplete }: TestComponentProps) {
               </div>
             </div>
 
-            <div className="shrink-0 overflow-hidden rounded-2xl border border-gray-200 bg-white px-0 py-[10px] shadow">
-            {view === "level2" && level2Stage === "pickAction" ? (
+            <div
+              className={[
+                "shrink-0 overflow-hidden rounded-2xl px-0 py-[10px] shadow",
+                view === "level2" && level2Stage === "pickAction" && level2PickSolved
+                  ? "border-2 border-green-500 bg-[#ecfdf5]"
+                  : "border border-gray-200 bg-white",
+              ].join(" ")}
+            >
+            {view === "level2" && level2Stage === "pickAction" && level2PickSolved ? (
+              <div className="px-4 py-3 text-center text-base font-semibold text-slate-900 sm:px-6 sm:py-4 sm:text-lg md:text-xl">
+                {task.word.text} {correctAction.text}
+              </div>
+            ) : view === "level2" && level2Stage === "pickAction" ? (
               <div className="px-2 py-0 sm:px-4 md:px-6">
                 <div className="mb-2 text-center text-base font-extrabold text-slate-900 sm:mb-3 sm:text-lg md:text-xl">
                   {task.word.text}...

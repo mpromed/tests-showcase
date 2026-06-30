@@ -286,6 +286,12 @@ export default function Test01Mame({ config, onComplete }: TestComponentProps) {
 
       setDropped(newDropped);
       setAvailableWords((prev) => [...prev, ...returned]);
+      setValidation({
+        subject: isSubjectCorrect ? true : null,
+        verb: isVerbCorrect ? true : null,
+        object: isObjectCorrect ? true : null,
+      });
+      setAttemptCount((c) => c + 1);
       setIsChecking(false);
     }, 1000);
   };

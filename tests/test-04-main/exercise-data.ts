@@ -53,7 +53,7 @@ export const exerciseBlocks: ExerciseBlock[] = [
   {
     correctEndings: ["ЕСТЬ", "ОСТЬ", "ОЧКА"],
     incorrectEndings: ["ЕШКА", "ОЧКА", "ИЛКА"],
-    allEndings: ["ЕСТЬ", "ОСТЬ", "ОЧКА", "ЕШКА", "ИЛКА"],
+    allEndings: ["ЕСТЬ", "ОСТЬ", "ОЧКА", "ЕШКА", "ОЧКА", "ИЛКА"],
     fans: [
       { beginnings: ["Ч", "М", "Л", "ПРЕЛ"], correctEnding: "ЕСТЬ" },
       { beginnings: ["К", "ТР", "ЖАЛ", "ЖИМОЛ"], correctEnding: "ОСТЬ" },

@@ -1,7 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { TestComponentProps, TestResult } from "./TestInterface";
 import { useTestDebugShortcuts } from "./useTestDebugShortcuts";
 import { useTestAutoRun } from "./useTestAutoRun";
@@ -38,7 +46,278 @@ function formatTime(seconds: number) {
   return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
+/** Уменьшает font-size, пока слово в одну строку не влезет в ширину контейнера. */
+function ShrinkToFitText({
+  text,
+  maxFontSize = 20,
+  minFontSize = 11,
+}: {
+  text: string;
+  maxFontSize?: number;
+  minFontSize?: number;
+}) {
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+
+  const fit = useCallback(() => {
+    const wrap = wrapRef.current;
+    const el = textRef.current;
+    if (!wrap || !el) return;
+    const available = wrap.clientWidth;
+    if (available <= 0) return;
+    let size = maxFontSize;
+    el.style.fontSize = `${size}px`;
+    while (size > minFontSize && el.scrollWidth > available) {
+      size -= 1;
+      el.style.fontSize = `${size}px`;
+    }
+  }, [text, maxFontSize, minFontSize]);
+
+  useLayoutEffect(() => {
+    fit();
+  }, [fit]);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [fit]);
+
+  return (
+    <span
+      ref={wrapRef}
+      style={{
+        display: "block",
+        width: "100%",
+        overflow: "hidden",
+        textAlign: "center",
+      }}
+    >
+      <span
+        ref={textRef}
+        style={{
+          display: "inline-block",
+          whiteSpace: "nowrap",
+          lineHeight: 1.2,
+          fontSize: maxFontSize,
+        }}
+      >
+        {text}
+      </span>
+    </span>
+  );
+}
+
 type Outcome = "correct" | "incorrect";
+
+type ConnectorLine = { x1: number; y1: number; x2: number; y2: number };
+
+function StackedColumnCard({
+  col,
+  stackedColumnOrder,
+  stackedFluid,
+  showConnectorLines,
+  panelStyle,
+  placed,
+  onColumnClick,
+}: {
+  col: { words: string[] };
+  stackedColumnOrder: "words-first" | "answer-first";
+  stackedFluid: boolean;
+  showConnectorLines: boolean;
+  panelStyle: CSSProperties;
+  placed: string | null;
+  onColumnClick: () => void;
+}) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const answerRef = useRef<HTMLDivElement>(null);
+  const wordRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [lines, setLines] = useState<ConnectorLine[]>([]);
+  const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
+
+  const updateLines = useCallback(() => {
+    if (!showConnectorLines) {
+      setLines([]);
+      return;
+    }
+    const container = innerRef.current;
+    const answer = answerRef.current;
+    if (!container || !answer) {
+      setLines([]);
+      return;
+    }
+
+    const cr = container.getBoundingClientRect();
+    setSvgSize({ w: container.clientWidth, h: container.clientHeight });
+
+    const ar = answer.getBoundingClientRect();
+    const x1 = ar.right - cr.left;
+    const y1 = ar.top + ar.height / 2 - cr.top;
+
+    const next: ConnectorLine[] = [];
+    for (const el of wordRefs.current) {
+      if (!el) continue;
+      const wr = el.getBoundingClientRect();
+      next.push({
+        x1,
+        y1,
+        x2: wr.left - cr.left,
+        y2: wr.top + wr.height / 2 - cr.top,
+      });
+    }
+    setLines(next);
+  }, [showConnectorLines, col.words]);
+
+  useLayoutEffect(() => {
+    updateLines();
+  }, [updateLines, placed]);
+
+  useEffect(() => {
+    updateLines();
+    const container = innerRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(() => updateLines());
+    ro.observe(container);
+    if (answerRef.current) ro.observe(answerRef.current);
+    for (const el of wordRefs.current) {
+      if (el) ro.observe(el);
+    }
+    return () => ro.disconnect();
+  }, [updateLines, placed]);
+
+  const wordsColumn = (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        gap: stackedFluid ? "clamp(6px, 1vw, 10px)" : 10,
+        flex: stackedFluid ? "1 1 0" : "0 0 auto",
+        minWidth: stackedFluid ? 0 : undefined,
+        position: "relative",
+        zIndex: 2,
+      }}
+    >
+      {col.words.map((word, wordIdx) => (
+        <div
+          key={word}
+          ref={(el) => {
+            wordRefs.current[wordIdx] = el;
+            if (el && showConnectorLines) requestAnimationFrame(() => updateLines());
+          }}
+          style={{
+            padding: stackedFluid
+              ? "clamp(6px, 1vw, 10px) clamp(6px, 1.2vw, 16px)"
+              : "10px 16px",
+            borderRadius: 10,
+            border: "1px solid #e5e7eb",
+            background: "#f3f4f6",
+            fontWeight: 400,
+            fontSize: stackedFluid ? undefined : 18,
+            color: "#0f172a",
+            textAlign: "center",
+            maxWidth: stackedFluid ? "100%" : 160,
+            minWidth: stackedFluid ? 0 : undefined,
+            width: stackedFluid ? "100%" : undefined,
+            lineHeight: 1.2,
+            boxSizing: "border-box",
+          }}
+        >
+          {stackedFluid ? (
+            <ShrinkToFitText text={word} maxFontSize={18} minFontSize={10} />
+          ) : (
+            word
+          )}
+        </div>
+      ))}
+    </div>
+  );
+
+  const answerColumn = (
+    <div
+      style={{
+        flex: stackedFluid ? "1 1 0" : 1,
+        minWidth: 0,
+        minHeight: 0,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        justifyContent: "center",
+        position: "relative",
+        zIndex: 2,
+      }}
+    >
+      <div
+        ref={answerRef}
+        onClick={() => onColumnClick()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onColumnClick();
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        style={panelStyle}
+      >
+        {placed ? (
+          stackedFluid ? (
+            <ShrinkToFitText text={placed} maxFontSize={20} minFontSize={10} />
+          ) : (
+            placed
+          )
+        ) : null}
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      ref={innerRef}
+      style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: stackedColumnOrder === "answer-first" ? "row-reverse" : "row",
+        alignItems: "stretch",
+        gap: stackedFluid ? "clamp(6px, 1.2vw, 16px)" : 16,
+        minWidth: stackedFluid ? 0 : undefined,
+        minHeight: stackedFluid ? "clamp(100px, 18vw, 180px)" : undefined,
+      }}
+    >
+      {showConnectorLines && svgSize.w > 0 && svgSize.h > 0 ? (
+        <svg
+          width={svgSize.w}
+          height={svgSize.h}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            pointerEvents: "none",
+            zIndex: 1,
+            overflow: "visible",
+          }}
+          aria-hidden
+        >
+          {lines.map((line, i) => (
+            <line
+              key={i}
+              x1={line.x1}
+              y1={line.y1}
+              x2={line.x2}
+              y2={line.y2}
+              stroke="#94a3b8"
+              strokeWidth={1.5}
+            />
+          ))}
+        </svg>
+      ) : null}
+      {wordsColumn}
+      {answerColumn}
+    </div>
+  );
+}
 
 export function createKod06CommonWordTestComponent(opts: {
   title: string;
@@ -49,8 +328,14 @@ export function createKod06CommonWordTestComponent(opts: {
    * "inline" — одна строка «a • b • c» (по умолчанию).
    */
   wordLabelsLayout?: "inline" | "stacked";
+  /** Порядок в stacked-карточке: слова слева или зона ответа слева. */
+  stackedColumnOrder?: "words-first" | "answer-first";
+  /** Равные колонки при сужении окна и уменьшение шрифта, если слово не влезает. */
+  stackedResponsive?: boolean;
+  /** Линии от правого края зоны ответа к левому краю подписей (answer-first). */
+  stackedConnectorLines?: boolean;
   /**
-   * "test02" — `min-h-screen` + `bg-gray-50` и шапка как в test-02.
+   * "test02" — `min-h-screen` + `bg-gray-50` и шапка как в test-02 (без дублирующей подписи в ряду).
    * "default" — только `padding` / `maxWidth` (по умолчанию).
    */
   shellStyle?: "default" | "test02";
@@ -62,9 +347,18 @@ export function createKod06CommonWordTestComponent(opts: {
     subtitle,
     exercises,
     wordLabelsLayout = "inline",
+    stackedColumnOrder = "words-first",
+    stackedResponsive = false,
+    stackedConnectorLines = false,
     shellStyle = "default",
     stackedCardTheme = "default",
   } = opts;
+
+  const stackedFluid = wordLabelsLayout === "stacked" && stackedResponsive;
+  const showStackedConnectors =
+    wordLabelsLayout === "stacked" &&
+    stackedConnectorLines &&
+    stackedColumnOrder === "answer-first";
 
   return function Kod06CommonWordTest({ config, onComplete }: TestComponentProps) {
     const manualProgress = shellStyle === "test02";
@@ -374,6 +668,7 @@ export function createKod06CommonWordTestComponent(opts: {
       onComplete(result);
     };
 
+    /** Правая панель — зона ответа (палитра как в макете: светло-голубой фон) */
     const cellStyle = (idx: number): CSSProperties => {
       const st = statuses[idx];
       const base: CSSProperties = {
@@ -410,6 +705,7 @@ export function createKod06CommonWordTestComponent(opts: {
 
     const targetPanelStyle = (idx: number): CSSProperties => {
       const st = statuses[idx];
+      const isStacked = wordLabelsLayout === "stacked";
       const base: CSSProperties = {
         width: "100%",
         height: "50%",
@@ -421,16 +717,17 @@ export function createKod06CommonWordTestComponent(opts: {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "8px 12px",
+        padding: isStacked ? "8px 4px" : "8px 12px",
         cursor: isChecking || (manualProgress && readyToProceed) ? "default" : "pointer",
-        fontSize: 20,
+        fontSize: isStacked && stackedFluid ? undefined : 20,
         fontWeight: 400,
         color: "#0f172a",
         userSelect: "none",
         transition: "all 0.15s ease",
         lineHeight: 1.2,
         textAlign: "center",
-        wordBreak: "break-word",
+        whiteSpace: isStacked ? "nowrap" : undefined,
+        wordBreak: isStacked ? "normal" : "break-word",
         overflow: "auto",
       };
       if (st === "correct") {
@@ -451,6 +748,7 @@ export function createKod06CommonWordTestComponent(opts: {
 
     const inner = (
       <>
+        {/* Шапка: при shellStyle test02 — как test-02-main */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
           <div className="w-full text-xl font-bold text-slate-900">
             {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
@@ -463,11 +761,7 @@ export function createKod06CommonWordTestComponent(opts: {
             ) : null}
             <select
               value={currentExerciseIndex}
-              onChange={(e) =>
-                setCurrentExerciseIndex(
-                  Math.max(0, Math.min(exercises.length - 1, Number(e.target.value))),
-                )
-              }
+              onChange={(e) => setCurrentExerciseIndex(Math.max(0, Math.min(exercises.length - 1, Number(e.target.value))))}
               className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
               aria-label="Выбор задания"
               disabled={isChecking || (manualProgress && readyToProceed)}
@@ -509,6 +803,7 @@ export function createKod06CommonWordTestComponent(opts: {
           ) : null}
         </div>
 
+        {/* Word bank */}
         <div
           style={{
             borderRadius: 16,
@@ -538,8 +833,7 @@ export function createKod06CommonWordTestComponent(opts: {
                   background: active ? "#e6fffe" : "#f8fafc",
                   fontWeight: 400,
                   fontSize: 18,
-                  cursor:
-                    isChecking || (manualProgress && readyToProceed) ? "default" : "pointer",
+                  cursor: isChecking || (manualProgress && readyToProceed) ? "default" : "pointer",
                   transform: active ? "translateY(-1px)" : "none",
                   transition: "all 0.15s ease",
                 }}
@@ -548,22 +842,25 @@ export function createKod06CommonWordTestComponent(opts: {
               </button>
             );
           })}
-          {availableWords.length === 0 && (
-            <div style={{ color: "#64748b", fontWeight: 400 }}>Слова закончились</div>
-          )}
         </div>
 
+        {/* Columns */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: wordLabelsLayout === "stacked" ? 20 : 18,
+            gridTemplateColumns: stackedFluid ? "repeat(3, minmax(0, 1fr))" : "repeat(3, 1fr)",
+            gap: stackedFluid ? "clamp(8px, 1.5vw, 20px)" : wordLabelsLayout === "stacked" ? 20 : 18,
+            width: "100%",
+            minWidth: 0,
           }}
         >
           {exercise.columns.map((col, idx) => (
             <div
               key={idx}
               style={{
+                minWidth: stackedFluid ? 0 : undefined,
+                width: stackedFluid ? "100%" : undefined,
+                overflow: stackedFluid ? "hidden" : undefined,
                 borderRadius: wordLabelsLayout === "stacked" ? 18 : 16,
                 border:
                   wordLabelsLayout === "stacked" &&
@@ -585,88 +882,28 @@ export function createKod06CommonWordTestComponent(opts: {
                         statuses[idx] === "incorrect"
                       ? "#FFEEEE"
                       : "#ffffff",
-                padding: wordLabelsLayout === "stacked" ? 20 : 16,
+                padding: stackedFluid
+                  ? "clamp(8px, 1.8vw, 20px)"
+                  : wordLabelsLayout === "stacked"
+                    ? 20
+                    : 16,
                 boxShadow:
-                  wordLabelsLayout === "stacked"
-                    ? "0 2px 8px rgba(0,0,0,0.07)"
-                    : "0 1px 3px rgba(0,0,0,0.08)",
+                  wordLabelsLayout === "stacked" ? "0 2px 8px rgba(0,0,0,0.07)" : "0 1px 3px rgba(0,0,0,0.08)",
               }}
             >
               {wordLabelsLayout === "stacked" ? (
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "stretch",
-                    gap: 16,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      gap: 10,
-                      flex: "0 0 auto",
-                    }}
-                  >
-                    {col.words.map((word) => (
-                      <div
-                        key={word}
-                        style={{
-                          padding: "10px 16px",
-                          borderRadius: 10,
-                          border: "1px solid #e5e7eb",
-                          background: "#f3f4f6",
-                          fontWeight: 400,
-                          fontSize: 18,
-                          color: "#0f172a",
-                          textAlign: "center",
-                          maxWidth: 160,
-                          lineHeight: 1.2,
-                        }}
-                      >
-                        {word}
-                      </div>
-                    ))}
-                  </div>
-                  <div
-                    style={{
-                      flex: 1,
-                      minWidth: 0,
-                      minHeight: 0,
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <div
-                      onClick={() => onColumnClick(idx)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          onColumnClick(idx);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
-                      style={targetPanelStyle(idx)}
-                    >
-                      {placed[idx] ? placed[idx] : null}
-                    </div>
-                  </div>
-                </div>
+                <StackedColumnCard
+                  col={col}
+                  stackedColumnOrder={stackedColumnOrder}
+                  stackedFluid={stackedFluid}
+                  showConnectorLines={showStackedConnectors}
+                  panelStyle={targetPanelStyle(idx)}
+                  placed={placed[idx]}
+                  onColumnClick={() => onColumnClick(idx)}
+                />
               ) : (
                 <>
-                  <div
-                    style={{
-                      textAlign: "center",
-                      fontWeight: 400,
-                      color: "#0f172a",
-                      marginBottom: 8,
-                    }}
-                  >
+                  <div style={{ textAlign: "center", fontWeight: 400, color: "#0f172a", marginBottom: 8 }}>
                     {col.words.join(" • ")}
                   </div>
                   <div onClick={() => onColumnClick(idx)} style={cellStyle(idx)}>

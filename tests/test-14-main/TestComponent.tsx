@@ -1,8 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import type { TestComponentProps, TestResult } from "../shared/TestInterface";
-import { TASKS } from "./tasks-data";
+import {
+  DIFFICULTY_PRESETS,
+  cleanPhrase,
+  getImageSrc,
+  getTasksForLevel,
+  type PhraseItem,
+} from "./tasks-data";
 
 function formatTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -10,7 +16,23 @@ function formatTime(sec: number) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j]!, result[i]!];
+  }
+  return result;
+}
+
+type ActivePhrase = { text: string; image: string };
+
+function toActivePhrases(items: PhraseItem[]): ActivePhrase[] {
+  return items.map((p) => ({ text: cleanPhrase(p.phrase), image: p.image }));
+}
+
 export default function Test14Main({ config, onComplete }: TestComponentProps) {
+  const [difficultyId, setDifficultyId] = useState(DIFFICULTY_PRESETS[0]!.id);
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
@@ -19,49 +41,58 @@ export default function Test14Main({ config, onComplete }: TestComponentProps) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [matches, setMatches] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
+  const [phraseItems, setPhraseItems] = useState<ActivePhrase[]>([]);
   const [phrases, setPhrases] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
   const [readyToProceed, setReadyToProceed] = useState(false);
   const startedAtRef = useRef(new Date().toISOString());
   const completedRef = useRef(false);
 
-  const task = TASKS[currentTaskIndex];
-  const count = 2;
-  const imageCardSrcByLabel: Record<string, string> = {
-    "Рабочий несёт ящик":
-      "/tests/test-14-main/images/1%20worker%20carries%20box.jpeg",
-    "Девочка поливает цветы":
-      "/tests/test-14-main/images/2%20girl%20waters%20flowers.jpeg",
-    "Повар режет салат":
-      "/tests/test-14-main/images/3%20cook%20cuts%20salad.jpeg",
-    "Бабушка пишет письмо":
-      "/tests/test-14-main/images/4%20grandma%20writing%20letter.jpeg",
-    "Садовник стрижёт кусты":
-      "/tests/test-14-main/images/6%20gardener%20cuts%20the%20bushes.jpeg",
-    "Шахтёр добывает уголь":
-      "/tests/test-14-main/images/5%20miner%20extracts%20coal.jpeg",
-    "Папа покупает билеты":
-      "/tests/test-14-main/images/7%20dad%20buys%20tickets.jpeg",
-    "Мальчик вытирает руки":
-      "/tests/test-14-main/images/8%20boy%20wipes%20hands.jpeg",
-    "Девушка красит ногти":
-      "/tests/test-14-main/images/9%20girl%20paints%20nails.jpeg",
-    "Папа моет руки":
-      "/tests/test-14-main/images/10%20dad%20washes%20hands.jpeg",
-  };
-  const shouldRenderImageCard = (img: string) => !!imageCardSrcByLabel[img];
+  const preset = useMemo(
+    () => DIFFICULTY_PRESETS.find((p) => p.id === difficultyId) ?? DIFFICULTY_PRESETS[0]!,
+    [difficultyId],
+  );
+
+  const tasks = useMemo(() => getTasksForLevel(preset.level), [preset.level]);
+  const task = tasks[currentTaskIndex];
+  const pictureCount = preset.pictureCount;
+
+  const imageGridClass =
+    pictureCount === 4
+      ? "grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1.5 sm:gap-2"
+      : pictureCount === 3
+        ? "grid min-h-0 flex-1 grid-cols-3 gap-1.5 sm:gap-2"
+        : "grid min-h-0 flex-1 grid-cols-2 gap-1.5 sm:gap-2";
+
+  const unmatchedPhrases = phrases.filter((p) => !matches[p]);
+  const phraseBankClass =
+    unmatchedPhrases.length === 1
+      ? "flex shrink-0 justify-center gap-1.5 sm:gap-2"
+      : unmatchedPhrases.length === 2
+        ? "mx-auto grid w-full max-w-3xl shrink-0 grid-cols-2 gap-1.5 sm:gap-2"
+        : unmatchedPhrases.length === 3
+          ? "grid shrink-0 grid-cols-3 gap-1.5 sm:gap-2"
+          : "grid shrink-0 grid-cols-2 gap-1.5 sm:gap-2";
 
   useEffect(() => {
-    if (!task) return;
-    const cleaned = task.phrases.map((p) => p.replace(/\s*\(.*?\)\s*/g, "").trim());
-    const selected = cleaned.slice(0, count);
-    setPhrases([...selected].sort(() => Math.random() - 0.5));
-    setImages(selected);
+    setCurrentTaskIndex(0);
     setMatches({});
     setSelectedPhrase(null);
     setSelectedImage(null);
     setReadyToProceed(false);
-  }, [currentTaskIndex, task]);
+  }, [difficultyId]);
+
+  useEffect(() => {
+    if (!task) return;
+    const selected = toActivePhrases(task.phrases.slice(0, pictureCount));
+    setPhraseItems(selected);
+    setPhrases(shuffle(selected.map((p) => p.text)));
+    setImages(selected.map((p) => p.image));
+    setMatches({});
+    setSelectedPhrase(null);
+    setSelectedImage(null);
+    setReadyToProceed(false);
+  }, [currentTaskIndex, task, pictureCount]);
 
   useEffect(() => {
     const t = setInterval(() => setSeconds((s) => s + 1), 1000);
@@ -69,7 +100,8 @@ export default function Test14Main({ config, onComplete }: TestComponentProps) {
   }, []);
 
   const checkMatch = (phrase: string, image: string) => {
-    const isCorrect = phrase === image;
+    const item = phraseItems.find((p) => p.text === phrase);
+    const isCorrect = item?.image === image;
     setFeedback(isCorrect ? "correct" : "incorrect");
     if (isCorrect) {
       setMatches((m) => ({ ...m, [phrase]: image }));
@@ -121,152 +153,161 @@ export default function Test14Main({ config, onComplete }: TestComponentProps) {
   };
 
   const handleNextTask = () => {
-    if (currentTaskIndex >= TASKS.length - 1) return;
+    if (currentTaskIndex >= tasks.length - 1) return;
     setCurrentTaskIndex((i) => i + 1);
   };
 
   if (!task || phrases.length === 0) return null;
-  const isLastTask = currentTaskIndex === TASKS.length - 1;
+  const isLastTask = currentTaskIndex === tasks.length - 1;
 
   return (
-    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">
+    <div className="box-border flex h-[min(100dvh,950px)] min-h-0 flex-col overflow-hidden bg-gray-50 px-[2%] pt-[1%]">
+      <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col">
+        <div className="mb-1.5 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2 shadow sm:mb-2 sm:gap-3 sm:p-3">
+          <div className="w-full text-base font-bold text-slate-900 sm:text-lg md:text-xl">
             {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
             {config.name}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <select
-              value={currentTaskIndex}
-              onChange={(e) => setCurrentTaskIndex(Number(e.target.value))}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
-              aria-label="Выбор задания"
+              value={difficultyId}
+              onChange={(e) => setDifficultyId(e.target.value)}
+              className="max-w-[11rem] rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900 sm:max-w-none sm:px-3 sm:py-2 sm:text-sm"
+              aria-label="Выбор сложности"
             >
-              {TASKS.map((_, idx) => (
-                <option key={idx} value={idx}>
-                  Задание {idx + 1}
+              {DIFFICULTY_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
                 </option>
               ))}
             </select>
-            <div className="text-lg font-semibold">
-              Задание {currentTaskIndex + 1} из {TASKS.length}
+            <select
+              value={currentTaskIndex}
+              onChange={(e) => setCurrentTaskIndex(Number(e.target.value))}
+              className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900 sm:px-3 sm:py-2 sm:text-sm"
+              aria-label="Выбор задания"
+            >
+              {tasks.map((t, idx) => (
+                <option key={t.id} value={idx}>
+                  Задание {t.id}
+                </option>
+              ))}
+            </select>
+            <div className="text-sm font-semibold sm:text-base">
+              Задание {task.id} из {tasks.length}
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-green-600">✓ {correctCount}</span>
-            <span className="font-semibold text-red-600">✗ {incorrectCount}</span>
-            <span className="font-mono">{formatTime(seconds)}</span>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+            <span className="text-sm font-semibold text-green-600 sm:text-base">✓ {correctCount}</span>
+            <span className="text-sm font-semibold text-red-600 sm:text-base">✗ {incorrectCount}</span>
+            <span className="font-mono text-sm sm:text-base">{formatTime(seconds)}</span>
             <button
               type="button"
               onClick={handleFinish}
-              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+              className="rounded-full border-0 bg-[#5540F0] px-4 py-1.5 text-sm font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90 sm:px-6 sm:py-2 sm:text-base"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
-        <p className="mb-6 text-center text-2xl font-semibold text-slate-900">Подберите подпись к картинке</p>
+        <p className="mb-1 shrink-0 text-center text-[clamp(0.95rem,2.2vw,1.5rem)] font-semibold leading-tight text-slate-900 sm:mb-2">
+          Подберите подпись к картинке
+        </p>
 
-        {/* Phrase bank (hide matched phrases) */}
-        <div className="mb-10 flex flex-wrap justify-center gap-6">
-          {phrases
-            .filter((p) => !matches[p])
-            .map((p) => {
-              const phraseSelected = selectedPhrase === p;
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 sm:gap-2">
+          {unmatchedPhrases.length > 0 ? (
+            <div className={phraseBankClass}>
+              {unmatchedPhrases.map((p) => {
+                const phraseSelected = selectedPhrase === p;
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => onPhraseClick(p)}
+                    className={[
+                      "min-w-0 rounded-lg px-2 py-1.5 text-center text-[clamp(0.8rem,1.8vw,1.35rem)] font-medium leading-tight sm:px-3 sm:py-2",
+                      unmatchedPhrases.length > 1 ? "w-full" : "max-w-md",
+                      phraseSelected ? "bg-[#e0f2fe] ring-2 ring-blue-400" : "bg-slate-100 hover:bg-slate-200",
+                    ].join(" ")}
+                  >
+                    {p}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="shrink-0" />
+          )}
+
+          <div className={imageGridClass}>
+            {images.map((img) => {
+              const imageSelected = selectedImage === img;
+              const matchedPhrase = Object.entries(matches).find(([, v]) => v === img)?.[0] ?? null;
+              const imageMatched = Boolean(matchedPhrase);
+              const alt = phraseItems.find((p) => p.image === img)?.text ?? img;
+
               return (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => onPhraseClick(p)}
-                  className={[
-                    "w-full max-w-md rounded-lg px-6 py-3 text-center text-xl font-medium",
-                    phraseSelected ? "bg-slate-200 ring-2 ring-blue-400" : "bg-slate-100 hover:bg-slate-200",
-                  ].join(" ")}
-                >
-                  {p}
-                </button>
+                <div key={img} className="flex min-h-0 min-w-0 flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onImageClick(img)}
+                    disabled={imageMatched}
+                    className={[
+                      "flex min-h-0 flex-1 items-center justify-center rounded-md border bg-white p-1.5 sm:p-2",
+                      imageMatched ? "border-green-500" : "border-slate-900/40",
+                      imageSelected ? "ring-2 ring-blue-400" : "",
+                      imageMatched ? "cursor-default" : "hover:ring-2 hover:ring-blue-200",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <img
+                      alt={alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full max-w-full object-contain"
+                      src={getImageSrc(img)}
+                    />
+                  </button>
+
+                  {matchedPhrase ? (
+                    <div className="shrink-0 rounded-lg border-2 border-green-500 bg-[#ecfdf5] px-2 py-1.5 text-center text-[clamp(0.75rem,1.6vw,1.2rem)] font-medium leading-tight text-slate-900 sm:px-3 sm:py-2">
+                      {matchedPhrase}
+                    </div>
+                  ) : null}
+                </div>
               );
             })}
-        </div>
+          </div>
 
-        {/* Images grid (matched phrase shown below) */}
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 md:grid-cols-2">
-          {images.map((img) => {
-            const imageSelected = selectedImage === img;
-            const matchedPhrase = Object.entries(matches).find(([, v]) => v === img)?.[0] ?? null;
-            const imageMatched = Boolean(matchedPhrase);
-
-            return (
-              <div key={img} className="flex flex-col items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => onImageClick(img)}
-                  disabled={imageMatched}
-                  className={[
-                    "w-full max-w-md rounded-md border bg-white p-6",
-                    imageMatched ? "border-green-500" : "border-slate-900/40",
-                    imageSelected ? "ring-2 ring-blue-400" : "",
-                    imageMatched ? "cursor-default" : "hover:ring-2 hover:ring-blue-200",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                >
-                  {shouldRenderImageCard(img) ? (
-                    <img
-                      alt={img}
-                      loading="lazy"
-                      width={360}
-                      height={360}
-                      decoding="async"
-                      className="mx-auto aspect-square w-full max-w-[360px] object-contain"
-                      src={imageCardSrcByLabel[img]}
-                    />
-                  ) : (
-                    <div className="text-center text-gray-800">{img}</div>
-                  )}
-                </button>
-
-                {matchedPhrase ? <div className="text-center text-2xl font-medium text-slate-900">{matchedPhrase}</div> : null}
-              </div>
-            );
-          })}
-        </div>
-
-        {feedback && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black/30 z-50">
-            <div className={`rounded-full p-8 text-6xl ${feedback === "correct" ? "bg-green-500 text-white" : "bg-red-500 text-white"}`}>
-              {feedback === "correct" ? "✓" : "✗"}
+          {readyToProceed ? (
+            <div className="mt-1 flex shrink-0 justify-center sm:mt-2">
+              <button
+                type="button"
+                onClick={isLastTask ? handleFinish : handleNextTask}
+                className="h-9 min-w-[10rem] rounded-full border-0 bg-[#10b981] px-6 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90 sm:h-11 sm:min-w-[15rem] sm:text-xl"
+              >
+                {isLastTask ? "Завершить" : "Дальше >"}
+              </button>
             </div>
-          </div>
-        )}
+          ) : null}
+        </div>
 
-        {readyToProceed && (
-          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
-            <button
-              type="button"
-              onClick={isLastTask ? handleFinish : handleNextTask}
-              className="transition-[filter] hover:brightness-95 active:brightness-90"
-              style={{
-                height: 50,
-                minWidth: 240,
-                padding: "0 28px",
-                borderRadius: 999,
-                background: "#10b981",
-                color: "#ffffff",
-                fontWeight: 400,
-                fontSize: 24,
-                lineHeight: 1,
-                border: "0",
-                cursor: "pointer",
-              }}
-            >
-              {isLastTask ? "Завершить" : "Дальше >"}
-            </button>
+        <div className="h-[2%] shrink-0" aria-hidden />
+      </div>
+
+      {feedback && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+          <div
+            className={`rounded-full p-6 text-5xl sm:p-8 sm:text-6xl ${feedback === "correct" ? "bg-green-500 text-white" : "bg-red-500 text-white"}`}
+          >
+            {feedback === "correct" ? "✓" : "✗"}
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 }

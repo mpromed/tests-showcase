@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TestComponentProps } from "../shared/TestInterface";
 import { levels } from "./tasks-data";
 
 type PhraseUiState = {
-  filledPreposition: string | null;
-  locked: boolean;
-  status: "idle" | "correct" | "error";
+  filledOptionId: string | null;
+  lockedCorrect: boolean;
+  checkResult: "correct" | "incorrect" | null;
 };
 
 type PrepositionOption = {
@@ -35,7 +35,7 @@ function shuffle<T>(items: T[]) {
 function buildInitialPhraseState(phraseIds: string[]) {
   const state: Record<string, PhraseUiState> = {};
   for (const id of phraseIds) {
-    state[id] = { filledPreposition: null, locked: false, status: "idle" };
+    state[id] = { filledOptionId: null, lockedCorrect: false, checkResult: null };
   }
   return state;
 }
@@ -47,6 +47,18 @@ function buildPrepositionOptionsForTask(task: { phrases: { id: string; correctPr
     phraseId: p.id,
   }));
   return shuffle(options);
+}
+
+function needsValidation(
+  phrases: { id: string }[],
+  phraseState: Record<string, PhraseUiState>,
+) {
+  if (!phrases.every((p) => phraseState[p.id]?.lockedCorrect || phraseState[p.id]?.filledOptionId)) {
+    return false;
+  }
+  const editable = phrases.filter((p) => !phraseState[p.id]?.lockedCorrect);
+  if (editable.length === 0) return false;
+  return editable.every((p) => phraseState[p.id]?.filledOptionId && phraseState[p.id]?.checkResult === null);
 }
 
 function TaskBody({
@@ -72,9 +84,12 @@ function TaskBody({
   );
   const [selectedPrepositionOptionId, setSelectedPrepositionOptionId] = useState<string | null>(null);
   const [selectedBlankPhraseId, setSelectedBlankPhraseId] = useState<string | null>(null);
+  const [isValidating, setIsValidating] = useState(false);
   const [taskHadError, setTaskHadError] = useState(false);
   const taskHadErrorRef = useRef(false);
   taskHadErrorRef.current = taskHadError;
+  const solvedRef = useRef(false);
+  const clearIncorrectTimerRef = useRef<number | null>(null);
 
   const onCorrectTaskRef = useRef(onCorrectTask);
   const onIncorrectTaskRef = useRef(onIncorrectTask);
@@ -83,110 +98,150 @@ function TaskBody({
   onIncorrectTaskRef.current = onIncorrectTask;
   onTaskCompletedRef.current = onTaskCompleted;
 
+  const optionById = useMemo(() => {
+    const map = new Map<string, PrepositionOption>();
+    for (const opt of prepositionOptions) map.set(opt.id, opt);
+    return map;
+  }, [prepositionOptions]);
+
   const selectedPrepositionOption = useMemo(() => {
     if (!selectedPrepositionOptionId) return null;
-    return prepositionOptions.find((o) => o.id === selectedPrepositionOptionId) || null;
-  }, [prepositionOptions, selectedPrepositionOptionId]);
+    return optionById.get(selectedPrepositionOptionId) ?? null;
+  }, [optionById, selectedPrepositionOptionId]);
 
   const isAwaitingBlankClick = selectedPrepositionOption !== null;
   const isAwaitingPrepositionClick = selectedBlankPhraseId !== null;
+  const readyToValidate = useMemo(
+    () => needsValidation(task.phrases, phraseState),
+    [task.phrases, phraseState],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (clearIncorrectTimerRef.current !== null) {
+        window.clearTimeout(clearIncorrectTimerRef.current);
+      }
+    };
+  }, []);
 
   function resetSelections() {
     setSelectedPrepositionOptionId(null);
     setSelectedBlankPhraseId(null);
   }
 
-  function flashError(phraseId: string) {
-    setPhraseState((prev) => ({
-      ...prev,
-      [phraseId]: { ...prev[phraseId], status: "error" },
-    }));
-
-    window.setTimeout(() => {
-      setPhraseState((prev) => ({
-        ...prev,
-        [phraseId]: { ...prev[phraseId], status: "idle" },
-      }));
-      resetSelections();
-    }, 500);
+  function isOptionInUse(optionId: string, exceptPhraseId?: string) {
+    return task.phrases.some((p) => {
+      if (exceptPhraseId && p.id === exceptPhraseId) return false;
+      return phraseState[p.id]?.filledOptionId === optionId;
+    });
   }
 
-  function commitCorrectMatch(phraseId: string, option: PrepositionOption) {
-    setSelectedPrepositionOptionId(null);
-    setSelectedBlankPhraseId(null);
+  function placeOption(phraseId: string, option: PrepositionOption) {
+    if (disabled || isValidating) return;
+    if (phraseState[phraseId]?.lockedCorrect) return;
+    if (isOptionInUse(option.id, phraseId)) return;
+
     setPhraseState((prev) => ({
       ...prev,
       [phraseId]: {
-        filledPreposition: option.label,
-        locked: true,
-        status: "correct",
+        ...prev[phraseId],
+        filledOptionId: option.id,
+        checkResult: null,
       },
     }));
+    resetSelections();
   }
 
-  /** Завершение задания — только по актуальному phraseState (без побочных эффектов внутри setState-updater). */
-  const taskStableKey = `${categoryId}-${task.id}`;
-  // task в замыкании; taskStableKey меняется при смене задания. Колбэки через ref — иначе deps с onTaskCompleted сбрасывали бы таймер каждый рендер родителя (тик секунд).
-  useEffect(() => {
-    if (disabled) return;
-    const allFilled = task.phrases.every((p) => phraseState[p.id]?.locked);
-    if (!allFilled) return;
+  const validateAll = useCallback(() => {
+    if (isValidating || disabled) return;
+    if (!needsValidation(task.phrases, phraseState)) return;
 
-    const timer = window.setTimeout(() => {
-      if (taskHadErrorRef.current) onIncorrectTaskRef.current();
-      else onCorrectTaskRef.current();
-      onTaskCompletedRef.current();
-    }, 400);
+    setIsValidating(true);
 
-    return () => clearTimeout(timer);
-  }, [phraseState, taskStableKey]);
+    let allCorrect = true;
+    const nextState: Record<string, PhraseUiState> = { ...phraseState };
 
-  function handlePrepositionClick(optionId: string) {
-    if (disabled) return;
-    const option = prepositionOptions.find((o) => o.id === optionId);
-    if (!option || phraseState[option.phraseId]?.locked) return;
+    for (const phrase of task.phrases) {
+      const current = nextState[phrase.id];
+      if (!current || current.lockedCorrect) continue;
 
-    if (selectedBlankPhraseId) {
-      const phraseId = selectedBlankPhraseId;
-      const phrase = task.phrases.find((p) => p.id === phraseId);
-      if (!phrase) return;
+      const option = current.filledOptionId ? optionById.get(current.filledOptionId) : null;
+      const isCorrect = option?.phraseId === phrase.id;
+      if (!isCorrect) allCorrect = false;
 
-      const isCorrect = phrase.id === option.phraseId;
-      if (!isCorrect) {
-        setTaskHadError(true);
-        flashError(phraseId);
-        return;
+      nextState[phrase.id] = {
+        filledOptionId: isCorrect ? current.filledOptionId : current.filledOptionId,
+        lockedCorrect: isCorrect,
+        checkResult: isCorrect ? "correct" : "incorrect",
+      };
+    }
+
+    if (!allCorrect) setTaskHadError(true);
+    setPhraseState(nextState);
+
+    if (allCorrect) {
+      if (!solvedRef.current) {
+        solvedRef.current = true;
+        window.setTimeout(() => {
+          setIsValidating(false);
+          if (taskHadErrorRef.current) onIncorrectTaskRef.current();
+          else onCorrectTaskRef.current();
+          onTaskCompletedRef.current();
+        }, 900);
       }
-
-      commitCorrectMatch(phraseId, option);
       return;
     }
 
-    setSelectedPrepositionOptionId(option.id);
+    clearIncorrectTimerRef.current = window.setTimeout(() => {
+      setPhraseState((prev) => {
+        const cleared: Record<string, PhraseUiState> = { ...prev };
+        for (const phrase of task.phrases) {
+          const state = cleared[phrase.id];
+          if (!state || state.lockedCorrect) continue;
+          cleared[phrase.id] = {
+            filledOptionId: null,
+            lockedCorrect: false,
+            checkResult: null,
+          };
+        }
+        return cleared;
+      });
+      setIsValidating(false);
+      clearIncorrectTimerRef.current = null;
+    }, 1000);
+  }, [disabled, isValidating, optionById, phraseState, task.phrases]);
+
+  useEffect(() => {
+    if (isValidating || disabled) return;
+    if (!readyToValidate) return;
+    validateAll();
+  }, [readyToValidate, isValidating, disabled, validateAll]);
+
+  function handlePrepositionClick(optionId: string) {
+    if (disabled || isValidating) return;
+    const option = optionById.get(optionId);
+    if (!option) return;
+    if (isOptionInUse(optionId) && !selectedBlankPhraseId) return;
+
+    if (selectedBlankPhraseId) {
+      placeOption(selectedBlankPhraseId, option);
+      return;
+    }
+
+    setSelectedPrepositionOptionId((prev) => (prev === optionId ? null : optionId));
     setSelectedBlankPhraseId(null);
   }
 
   function handleBlankClick(phraseId: string) {
-    if (disabled) return;
-    if (phraseState[phraseId]?.locked) return;
+    if (disabled || isValidating) return;
+    if (phraseState[phraseId]?.lockedCorrect) return;
 
     if (selectedPrepositionOption) {
-      const option = selectedPrepositionOption;
-      const phrase = task.phrases.find((p) => p.id === phraseId);
-      if (!phrase) return;
-
-      const isCorrect = phrase.id === option.phraseId;
-      if (!isCorrect) {
-        setTaskHadError(true);
-        flashError(phraseId);
-        return;
-      }
-
-      commitCorrectMatch(phraseId, option);
+      placeOption(phraseId, selectedPrepositionOption);
       return;
     }
 
-    setSelectedBlankPhraseId(phraseId);
+    setSelectedBlankPhraseId((prev) => (prev === phraseId ? null : phraseId));
     setSelectedPrepositionOptionId(null);
   }
 
@@ -194,20 +249,20 @@ function TaskBody({
   const highlightedPrepositions = isAwaitingPrepositionClick;
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow md:p-8">
-      <div className="mb-8 flex flex-wrap justify-center gap-3">
+    <div className="rounded-xl bg-white px-6 py-4 shadow md:px-8 md:py-5">
+      <div className="mb-4 flex flex-wrap justify-center gap-3">
         {prepositionOptions.map((opt) => {
           const isSelected = selectedPrepositionOptionId === opt.id;
-          const isUsed = Boolean(phraseState[opt.phraseId]?.locked);
+          const isUsed = isOptionInUse(opt.id);
           return (
             <button
               key={opt.id}
               type="button"
               onClick={() => handlePrepositionClick(opt.id)}
-              disabled={isUsed || disabled}
+              disabled={isUsed || disabled || isValidating}
               className={[
                 "min-w-[64px] rounded-xl border-2 px-4 py-3 text-xl font-bold transition-colors duration-200",
-                isUsed || disabled ? "cursor-not-allowed opacity-30" : "",
+                isUsed || disabled || isValidating ? "cursor-not-allowed opacity-30" : "",
                 isSelected ? "border-green-500 bg-green-50" : "",
                 highlightedPrepositions && !isUsed && !isSelected
                   ? "border-green-500 bg-green-50"
@@ -223,31 +278,36 @@ function TaskBody({
         })}
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-2">
         {task.phrases.map((phrase) => {
           const state = phraseState[phrase.id];
-          const isLocked = Boolean(state?.locked);
-          const isError = state?.status === "error";
-          const isCorrect = state?.status === "correct" && isLocked;
+          const isLockedCorrect = Boolean(state?.lockedCorrect);
+          const checkResult = state?.checkResult;
+          const filledOption = state?.filledOptionId ? optionById.get(state.filledOptionId) : null;
           const isBlankSelected = selectedBlankPhraseId === phrase.id;
+          const isIncorrectLocked = checkResult === "incorrect" && isValidating;
 
           const phraseClassName = [
-            "rounded-xl border-2 p-4 transition-colors duration-200",
-            isCorrect ? "border-green-500 bg-green-50" : "",
-            isError ? "border-red-500 bg-red-50" : "",
-            !isCorrect && !isError ? "border-gray-200 bg-white" : "",
+            "rounded-xl border-2 px-4 py-2.5 transition-colors duration-200",
+            checkResult === "correct" || isLockedCorrect ? "border-green-500 bg-green-50" : "",
+            checkResult === "incorrect" ? "border-red-500 bg-red-50" : "",
+            !checkResult ? "border-gray-200 bg-white" : "",
           ]
             .filter(Boolean)
             .join(" ");
 
           const blankClassName = [
             "inline-flex items-center justify-center rounded-lg border-2 p-0 font-bold transition-colors duration-200",
-            isLocked ? "cursor-default" : "cursor-pointer",
+            isLockedCorrect || isIncorrectLocked ? "cursor-default" : "cursor-pointer",
             isBlankSelected ? "border-green-500 bg-green-50" : "",
-            highlightedBlanks && !isLocked && !isBlankSelected ? "border-green-500 bg-green-50" : "",
-            !highlightedBlanks && !isBlankSelected && !isLocked
+            highlightedBlanks && !isLockedCorrect && !isBlankSelected && !isIncorrectLocked
+              ? "border-green-500 bg-green-50"
+              : "",
+            !highlightedBlanks && !isBlankSelected && !isLockedCorrect && !isIncorrectLocked
               ? "border-gray-300 bg-white hover:border-indigo-400"
               : "",
+            checkResult === "correct" || isLockedCorrect ? "!border-green-500 bg-green-100" : "",
+            checkResult === "incorrect" ? "!border-red-500 bg-red-50" : "",
             "min-w-[30px]",
           ]
             .filter(Boolean)
@@ -260,11 +320,11 @@ function TaskBody({
                 <button
                   type="button"
                   onClick={() => handleBlankClick(phrase.id)}
-                  disabled={isLocked || disabled}
+                  disabled={isLockedCorrect || isIncorrectLocked || disabled || isValidating}
                   className={blankClassName}
                   aria-label="Пропуск предлога"
                 >
-                  {state?.filledPreposition ?? "___"}
+                  {filledOption?.label ?? "___"}
                 </button>
                 <span>{phrase.after}</span>
               </div>
@@ -272,8 +332,6 @@ function TaskBody({
           );
         })}
       </div>
-
-      {/* intentionally empty footer */}
     </div>
   );
 }
@@ -345,7 +403,7 @@ export default function Test22Main({ config, onComplete }: TestComponentProps) {
   if (!currentLevelModel || !currentTask) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8">
+    <div className="bg-gray-50 p-4 md:p-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
           <div className="w-full text-xl font-bold text-slate-900">
@@ -472,4 +530,3 @@ export default function Test22Main({ config, onComplete }: TestComponentProps) {
     </div>
   );
 }
-

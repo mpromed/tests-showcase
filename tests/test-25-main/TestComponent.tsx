@@ -111,11 +111,23 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
   const [p1Wrong, setP1Wrong] = useState(0);
 
   const [p2Ri, setP2Ri] = useState(0);
+  const [p2Attempt, setP2Attempt] = useState(1);
+  const [p2Selected, setP2Selected] = useState<Set<string>>(() => new Set());
+  const [p2BatchBusy, setP2BatchBusy] = useState(false);
+  const [p2BatchFlash, setP2BatchFlash] = useState<{ keys: Set<string>; kind: "ok" | "bad" } | null>(
+    null,
+  );
   const [p2Step, setP2Step] = useState(0);
   const [p2Wrong, setP2Wrong] = useState(0);
   const [p2Locked, setP2Locked] = useState<Set<string>>(() => new Set());
 
   const [p3Ri, setP3Ri] = useState(0);
+  const [p3Attempt, setP3Attempt] = useState(1);
+  const [p3Selected, setP3Selected] = useState<Set<string>>(() => new Set());
+  const [p3BatchBusy, setP3BatchBusy] = useState(false);
+  const [p3BatchFlash, setP3BatchFlash] = useState<{ keys: Set<string>; kind: "ok" | "bad" } | null>(
+    null,
+  );
   const [p3Step, setP3Step] = useState(0);
   const [p3Wrong, setP3Wrong] = useState(0);
   const [p3Locked, setP3Locked] = useState<Set<string>>(() => new Set());
@@ -204,10 +216,18 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
     setP1RetryBuffer([]);
     setP1Wrong(0);
     setP2Ri(0);
+    setP2Attempt(1);
+    setP2Selected(new Set());
+    setP2BatchBusy(false);
+    setP2BatchFlash(null);
     setP2Step(0);
     setP2Wrong(0);
     setP2Locked(new Set());
     setP3Ri(0);
+    setP3Attempt(1);
+    setP3Selected(new Set());
+    setP3BatchBusy(false);
+    setP3BatchFlash(null);
     setP3Step(0);
     setP3Wrong(0);
     setP3Locked(new Set());
@@ -354,6 +374,10 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
       } else {
         setPhase(2);
         setP2Ri(0);
+        setP2Attempt(1);
+        setP2Selected(new Set());
+        setP2BatchBusy(false);
+        setP2BatchFlash(null);
         setP2Step(0);
         setP2Wrong(0);
         setP2Locked(new Set());
@@ -361,6 +385,10 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
     } else {
       setPhase(2);
       setP2Ri(0);
+      setP2Attempt(1);
+      setP2Selected(new Set());
+      setP2BatchBusy(false);
+      setP2BatchFlash(null);
       setP2Step(0);
       setP2Wrong(0);
       setP2Locked(new Set());
@@ -372,6 +400,10 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
     if (p2Ri >= phase2Rounds.length && phase2Rounds.length > 0) {
       setPhase(3);
       setP3Ri(0);
+      setP3Attempt(1);
+      setP3Selected(new Set());
+      setP3BatchBusy(false);
+      setP3BatchFlash(null);
       setP3Step(0);
       setP3Wrong(0);
       setP3Locked(new Set());
@@ -483,16 +515,75 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
 
   const goNextP2Round = useCallback(() => {
     setP2Ri((r) => r + 1);
+    setP2Attempt(1);
+    setP2Selected(new Set());
+    setP2BatchBusy(false);
+    setP2BatchFlash(null);
     setP2Step(0);
     setP2Wrong(0);
     setP2Locked(new Set());
     setFeedback(null);
   }, []);
 
+  const validateP2Batch = useCallback(
+    (round: WordItem[], selected: Set<string>) => {
+      setP2BatchBusy(true);
+      const roundKeys = new Set(round.map((w) => w.key));
+      const allCorrect = [...selected].every((key) => roundKeys.has(key));
+
+      if (allCorrect) {
+        setCompletedCount((c) => c + round.length);
+        setP2BatchFlash({ keys: new Set(selected), kind: "ok" });
+        window.setTimeout(() => {
+          setP2BatchFlash(null);
+          setP2BatchBusy(false);
+          goNextP2Round();
+        }, 450);
+        return;
+      }
+
+      setIncorrectCount((c) => c + 1);
+      setP2BatchFlash({ keys: new Set(selected), kind: "bad" });
+      window.setTimeout(() => {
+        setP2BatchFlash(null);
+        setP2Selected(new Set());
+        setP2BatchBusy(false);
+        setP2Attempt((attempt) => {
+          const next = Math.min(3, attempt + 1);
+          if (next === 3) {
+            setP2Step(0);
+            setP2Wrong(0);
+          }
+          return next;
+        });
+      }, 550);
+    },
+    [goNextP2Round],
+  );
+
   const handlePhase2Click = useCallback(
     (clicked: WordItem) => {
       const round = phase2Rounds[p2Ri];
-      if (!round || audioLocked || feedback || p2Locked.has(clicked.key)) return;
+      if (!round || audioLocked) return;
+
+      if (p2Attempt < 3) {
+        if (p2BatchBusy) return;
+        const nextSelected = new Set(p2Selected);
+        if (nextSelected.has(clicked.key)) {
+          nextSelected.delete(clicked.key);
+        } else if (nextSelected.size < round.length) {
+          nextSelected.add(clicked.key);
+        } else {
+          return;
+        }
+        setP2Selected(nextSelected);
+        if (nextSelected.size === round.length) {
+          validateP2Batch(round, nextSelected);
+        }
+        return;
+      }
+
+      if (feedback || p2Locked.has(clicked.key)) return;
       const target = round[p2Step];
       if (!target) return;
       if (clicked.key !== target.key) {
@@ -521,21 +612,93 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
         }
       }, 450);
     },
-    [phase2Rounds, p2Ri, p2Step, p2Wrong, p2Locked, audioLocked, feedback, goNextP2Round],
+    [
+      phase2Rounds,
+      p2Ri,
+      p2Attempt,
+      p2Selected,
+      p2BatchBusy,
+      p2Step,
+      p2Wrong,
+      p2Locked,
+      audioLocked,
+      feedback,
+      goNextP2Round,
+      validateP2Batch,
+    ],
   );
 
   const goNextP3Round = useCallback(() => {
     setP3Ri((r) => r + 1);
+    setP3Attempt(1);
+    setP3Selected(new Set());
+    setP3BatchBusy(false);
+    setP3BatchFlash(null);
     setP3Step(0);
     setP3Wrong(0);
     setP3Locked(new Set());
     setFeedback(null);
   }, []);
 
+  const validateP3Batch = useCallback(
+    (round: WordItem[], selected: Set<string>) => {
+      setP3BatchBusy(true);
+      const roundKeys = new Set(round.map((w) => w.key));
+      const allCorrect = [...selected].every((key) => roundKeys.has(key));
+
+      if (allCorrect) {
+        setCompletedCount((c) => c + round.length);
+        setP3BatchFlash({ keys: new Set(selected), kind: "ok" });
+        window.setTimeout(() => {
+          setP3BatchFlash(null);
+          setP3BatchBusy(false);
+          goNextP3Round();
+        }, 450);
+        return;
+      }
+
+      setIncorrectCount((c) => c + 1);
+      setP3BatchFlash({ keys: new Set(selected), kind: "bad" });
+      window.setTimeout(() => {
+        setP3BatchFlash(null);
+        setP3Selected(new Set());
+        setP3BatchBusy(false);
+        setP3Attempt((attempt) => {
+          const next = Math.min(3, attempt + 1);
+          if (next === 3) {
+            setP3Step(0);
+            setP3Wrong(0);
+          }
+          return next;
+        });
+      }, 550);
+    },
+    [goNextP3Round],
+  );
+
   const handlePhase3Click = useCallback(
     (clicked: WordItem) => {
       const round = phase3Rounds[p3Ri];
-      if (!round || audioLocked || feedback || p3Locked.has(clicked.key)) return;
+      if (!round || audioLocked) return;
+
+      if (p3Attempt < 3) {
+        if (p3BatchBusy) return;
+        const nextSelected = new Set(p3Selected);
+        if (nextSelected.has(clicked.key)) {
+          nextSelected.delete(clicked.key);
+        } else if (nextSelected.size < round.length) {
+          nextSelected.add(clicked.key);
+        } else {
+          return;
+        }
+        setP3Selected(nextSelected);
+        if (nextSelected.size === round.length) {
+          validateP3Batch(round, nextSelected);
+        }
+        return;
+      }
+
+      if (feedback || p3Locked.has(clicked.key)) return;
       const target = round[p3Step];
       if (!target) return;
       if (clicked.key !== target.key) {
@@ -564,7 +727,20 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
         }
       }, 450);
     },
-    [phase3Rounds, p3Ri, p3Step, p3Wrong, p3Locked, audioLocked, feedback, goNextP3Round],
+    [
+      phase3Rounds,
+      p3Ri,
+      p3Attempt,
+      p3Selected,
+      p3BatchBusy,
+      p3Step,
+      p3Wrong,
+      p3Locked,
+      audioLocked,
+      feedback,
+      goNextP3Round,
+      validateP3Batch,
+    ],
   );
 
   const handleImageClick = useCallback(
@@ -583,10 +759,7 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
 
   const progressLabel = useMemo(() => {
     if (!pool.length) return "";
-    if (phase === 1) {
-      const passLabel = p1Pass === "main" ? "основной проход" : "повтор";
-      return `Этап 1 (${passLabel}): в очереди ${p1Queue.length} слов(а) · до ${MAX_WRONG_PHASE1} неверных подряд на слово`;
-    }
+    if (phase === 1) return "";
     if (phase === 2) {
       const total = phase2Rounds.length;
       return `Этап 2: пара ${Math.min(p2Ri + 1, total)} из ${total} · шаг ${p2Step + 1}/2`;
@@ -596,8 +769,6 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
   }, [
     pool.length,
     phase,
-    p1Queue.length,
-    p1Pass,
     phase2Rounds.length,
     p2Ri,
     p2Step,
@@ -627,10 +798,18 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
     setP1RetryBuffer([]);
     setP1Wrong(0);
     setP2Ri(0);
+    setP2Attempt(1);
+    setP2Selected(new Set());
+    setP2BatchBusy(false);
+    setP2BatchFlash(null);
     setP2Step(0);
     setP2Wrong(0);
     setP2Locked(new Set());
     setP3Ri(0);
+    setP3Attempt(1);
+    setP3Selected(new Set());
+    setP3BatchBusy(false);
+    setP3BatchFlash(null);
     setP3Step(0);
     setP3Wrong(0);
     setP3Locked(new Set());
@@ -724,7 +903,9 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
         </div>
       </div>
 
-      <p className="mb-1 text-center text-[11px] leading-tight text-slate-500">{progressLabel}</p>
+      {progressLabel ? (
+        <p className="mb-1 text-center text-[11px] leading-tight text-slate-500">{progressLabel}</p>
+      ) : null}
 
       <div style={{ textAlign: "center", marginBottom: 8, marginTop: 6 }}>
         <div
@@ -743,7 +924,7 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
           <div className="mb-4 flex justify-center">
             <button
               type="button"
-              disabled={Boolean(feedback || readyToFinish)}
+              disabled={Boolean(feedback || readyToFinish || p2BatchBusy || p3BatchBusy)}
               onClick={handleReplay}
               className={[
                 "inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-base font-semibold text-white transition-colors",
@@ -772,30 +953,69 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
           <div className={[gridClass, "min-h-0 flex-1 auto-rows-fr overflow-hidden"].join(" ")}>
             {gridOrder.map((item) => {
               const src = mediaUrl(item.image);
-              const fb = feedback?.key === item.key ? feedback.kind : null;
-              const ring =
-                fb === "ok"
-                  ? "ring-4 ring-inset ring-emerald-500"
-                  : fb === "bad"
-                    ? "ring-4 ring-inset ring-red-500"
-                    : "";
+              const stepFeedback =
+                (phase === 1 ||
+                  (phase === 2 && p2Attempt >= 3) ||
+                  (phase === 3 && p3Attempt >= 3)) &&
+                feedback?.key === item.key
+                  ? feedback.kind
+                  : null;
+
+              let ring = "";
+              if (phase === 2) {
+                if (p2BatchFlash?.keys.has(item.key)) {
+                  ring =
+                    p2BatchFlash.kind === "ok"
+                      ? "ring-4 ring-inset ring-emerald-500"
+                      : "ring-4 ring-inset ring-red-500";
+                } else if (p2Attempt < 3 && p2Selected.has(item.key)) {
+                  ring = "ring-4 ring-inset ring-blue-500";
+                } else if (p2Attempt >= 3 && p2Locked.has(item.key)) {
+                  ring = "ring-4 ring-inset ring-emerald-500";
+                } else if (stepFeedback === "ok") {
+                  ring = "ring-4 ring-inset ring-emerald-500";
+                } else if (stepFeedback === "bad") {
+                  ring = "ring-4 ring-inset ring-red-500";
+                }
+              } else if (phase === 3) {
+                if (p3BatchFlash?.keys.has(item.key)) {
+                  ring =
+                    p3BatchFlash.kind === "ok"
+                      ? "ring-4 ring-inset ring-emerald-500"
+                      : "ring-4 ring-inset ring-red-500";
+                } else if (p3Attempt < 3 && p3Selected.has(item.key)) {
+                  ring = "ring-4 ring-inset ring-blue-500";
+                } else if (p3Attempt >= 3 && p3Locked.has(item.key)) {
+                  ring = "ring-4 ring-inset ring-emerald-500";
+                } else if (stepFeedback === "ok") {
+                  ring = "ring-4 ring-inset ring-emerald-500";
+                } else if (stepFeedback === "bad") {
+                  ring = "ring-4 ring-inset ring-red-500";
+                }
+              } else if (stepFeedback === "ok") {
+                ring = "ring-4 ring-inset ring-emerald-500";
+              } else if (stepFeedback === "bad") {
+                ring = "ring-4 ring-inset ring-red-500";
+              }
+
               const locked =
-                (phase === 2 && p2Locked.has(item.key)) || (phase === 3 && p3Locked.has(item.key));
+                (phase === 2 && p2Attempt >= 3 && p2Locked.has(item.key)) ||
+                (phase === 3 && p3Attempt >= 3 && p3Locked.has(item.key));
+              const batchBusy = (phase === 2 && p2BatchBusy) || (phase === 3 && p3BatchBusy);
               return (
                 <button
                   key={`${phase}-${p1Target?.key ?? ""}-${p2Ri}-${p3Ri}-${item.key}`}
                   type="button"
-                  disabled={Boolean(audioLocked || feedback || readyToFinish || locked)}
+                  disabled={Boolean(audioLocked || readyToFinish || locked || batchBusy || feedback)}
                   onMouseUp={(e) => e.currentTarget.blur()}
                   onTouchEnd={(e) => e.currentTarget.blur()}
                   onClick={() => handleImageClick(item)}
                   className={[
-                    "relative h-full w-full rounded-2xl border-2 border-slate-200 bg-slate-50 shadow-md transition-transform hover:scale-[1.02] focus:outline-none disabled:pointer-events-none disabled:opacity-60",
+                    "group relative h-full w-full rounded-2xl border-2 border-slate-200 bg-slate-50 shadow-md focus:outline-none disabled:pointer-events-none disabled:opacity-60",
                     ring,
-                    locked ? "ring-2 ring-inset ring-slate-300" : "",
                   ].join(" ")}
                 >
-                  <div className="h-full w-full overflow-hidden rounded-2xl">
+                  <div className="h-full w-full overflow-hidden rounded-2xl transition-transform group-hover:scale-[1.02]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {textFallbackKeys.has(item.key) ? (
                       <div className="flex h-full w-full items-center justify-center p-4 text-center text-xl font-semibold text-slate-800">
@@ -827,14 +1047,9 @@ export default function Test25Main({ config, onComplete }: TestComponentProps) {
                       />
                     )}
                   </div>
-                  {audioLocked && !feedback ? (
+                  {audioLocked && !feedback && !batchBusy ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-white/40 text-sm font-medium text-slate-600">
                       Слушайте…
-                    </span>
-                  ) : null}
-                  {locked ? (
-                    <span className="absolute bottom-2 right-2 rounded bg-emerald-600/90 px-2 py-0.5 text-xs text-white">
-                      ✓
                     </span>
                   ) : null}
                 </button>

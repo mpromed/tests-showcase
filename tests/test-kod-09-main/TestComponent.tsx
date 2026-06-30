@@ -24,6 +24,55 @@ function formatTime(seconds: number) {
   return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
 }
 
+function getCorrectAnswers(w: WordPair): string[] {
+  return Array.isArray(w.correct) ? w.correct : [w.correct];
+}
+
+function getAnswerRowCount(w: WordPair): number {
+  return w.multiAnagram ? getCorrectAnswers(w).length : 1;
+}
+
+function emptyCellRows(w: WordPair): Array<Array<string | null>> {
+  const len = w.original.length;
+  return Array.from({ length: getAnswerRowCount(w) }, () => new Array<string | null>(len).fill(null));
+}
+
+function verifyMultiAnagramAnswers(corrects: string[], rows: string[][]): boolean {
+  const norm = (s: string) => String(s ?? "").trim().toLowerCase();
+  const users = rows.map((r) => norm(r.join("")));
+  if (users.some((u) => !u)) return false;
+  if (new Set(users).size !== users.length) return false;
+  const normCorrects = corrects.map(norm);
+  if (users.length !== normCorrects.length) return false;
+  const remaining = [...normCorrects];
+  for (const u of users) {
+    const idx = remaining.indexOf(u);
+    if (idx === -1) return false;
+    remaining.splice(idx, 1);
+  }
+  return remaining.length === 0;
+}
+
+/** Какие строки совпали с одним из правильных ответов (без повторного использования варианта). */
+function getCorrectRowMask(w: WordPair, rows: string[][]): boolean[] {
+  const norm = (s: string) => String(s ?? "").trim().toLowerCase();
+  const corrects = getCorrectAnswers(w).map(norm);
+  const users = rows.map((r) => norm(r.join("")));
+  const mask = rows.map(() => false);
+  const usedCorrect = new Set<number>();
+
+  for (let ri = 0; ri < rows.length; ri++) {
+    const u = users[ri];
+    if (!u) continue;
+    const ci = corrects.findIndex((c, idx) => c === u && !usedCorrect.has(idx));
+    if (ci !== -1) {
+      usedCorrect.add(ci);
+      mask[ri] = true;
+    }
+  }
+  return mask;
+}
+
 export default function TestKod09Main({ config, onComplete }: TestComponentProps) {
   const taskNumbers = useMemo(() => Object.keys(TASKS).map(Number).sort((a, b) => a - b), []);
   const totalWordCount = useMemo(
@@ -37,8 +86,11 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   const selectedWord = selectedWordIndex !== null ? words[selectedWordIndex] : null;
 
   const [selectedLetterIndex, setSelectedLetterIndex] = useState<number | null>(null);
-  const [cells1, setCells1] = useState<Array<string | null>>([]);
-  const [cells2, setCells2] = useState<Array<string | null>>([]);
+  const [cellRows, setCellRows] = useState<Array<Array<string | null>>>([]);
+  /** Строки с верным словом после проверки — показываются в зелёной рамке и не редактируются. */
+  const [lockedRows, setLockedRows] = useState<Set<number>>(() => new Set());
+  /** Неверные строки: кратко красная рамка, затем очистка. */
+  const [incorrectFlashRows, setIncorrectFlashRows] = useState<Set<number>>(() => new Set());
   const [completedWords, setCompletedWords] = useState<Set<number>>(() => new Set());
   const completedWordsRef = useRef<Set<number>>(new Set());
   const [verification, setVerification] = useState<Outcome | null>(null);
@@ -99,8 +151,9 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     completedWordsRef.current = new Set();
     setVerification(null);
     setIsVerifying(false);
-    setCells1([]);
-    setCells2([]);
+    setCellRows([]);
+    setLockedRows(new Set());
+    setIncorrectFlashRows(new Set());
     setCorrectCount(0);
     setIncorrectCount(0);
     correctCountRef.current = 0;
@@ -143,8 +196,9 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     skipAutoVerifyRef.current = true;
     setReadyForNextWord(false);
     setNextWordIndex(null);
-    setCells1(new Array(selectedWord.original.length).fill(null));
-    setCells2(new Array(selectedWord.original.length).fill(null));
+    setLockedRows(new Set());
+    setIncorrectFlashRows(new Set());
+    setCellRows(emptyCellRows(selectedWord));
     setSelectedLetterIndex(null);
     setVerification(null);
   }, [selectedWordIndex, taskNo]);
@@ -152,14 +206,16 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
   useEffect(() => {
     if (!skipAutoVerifyRef.current) return;
     if (selectedWordIndex === null || !selectedWord) return;
-    // once the reset is applied (all empty), allow auto-verify again
-    const cleared1 = cells1.length === selectedWord.original.length && cells1.every((c) => c === null);
-    const cleared2 =
-      selectedWord.multiAnagram === true
-        ? cells2.length === selectedWord.original.length && cells2.every((c) => c === null)
-        : true;
-    if (cleared1 && cleared2) skipAutoVerifyRef.current = false;
-  }, [cells1, cells2, selectedWord, selectedWordIndex]);
+    const expectedRows = getAnswerRowCount(selectedWord);
+    const cleared =
+      cellRows.length === expectedRows &&
+      cellRows.every(
+        (row, i) =>
+          lockedRows.has(i) ||
+          (row.length === selectedWord.original.length && row.every((c) => c === null)),
+      );
+    if (cleared) skipAutoVerifyRef.current = false;
+  }, [cellRows, lockedRows, selectedWord, selectedWordIndex]);
 
   const wordKey = (task: number, idx: number) => `${task}:${idx}`;
 
@@ -175,43 +231,37 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     }
   };
 
-  const canVerifySingle = useMemo(() => cells1.length > 0 && cells1.every((c) => c !== null), [cells1]);
-  const canVerifyMulti = useMemo(() => {
-    return (
-      selectedWord?.multiAnagram === true &&
-      cells1.length > 0 &&
-      cells2.length > 0 &&
-      cells1.every((c) => c !== null) &&
-      cells2.every((c) => c !== null)
-    );
-  }, [cells1, cells2, selectedWord?.multiAnagram]);
+  const canVerify = useMemo(() => {
+    if (incorrectFlashRows.size > 0) return false;
+    if (!selectedWord || cellRows.length === 0) return false;
+    if (cellRows.length !== getAnswerRowCount(selectedWord)) return false;
+    return cellRows.every((row) => row.length > 0 && row.every((c) => c !== null));
+  }, [cellRows, selectedWord, incorrectFlashRows]);
 
   const norm = (s: string) => String(s ?? "").trim().toLowerCase();
-  const verifyNow = (wordIdx: number, w: WordPair, c1: string[], c2?: string[]) => {
+  const verifyNow = (wordIdx: number, w: WordPair, rows: string[][]) => {
     setReadyForNextWord(false);
     setNextWordIndex(null);
 
-    const user1 = c1.join("").trim();
-    const user2 = c2?.join("").trim();
-    const corrects = Array.isArray(w.correct) ? w.correct : [w.correct];
+    const corrects = getCorrectAnswers(w);
     const match = (a: string, b: string) => norm(a) === norm(b);
-    const matchesCorrect = (u: string) => corrects.some((c) => match(u, c));
 
     let ok = false;
-    if (w.multiAnagram && user2) {
-      ok = matchesCorrect(user1) && matchesCorrect(user2) && !match(user1, user2);
+    if (w.multiAnagram) {
+      ok = verifyMultiAnagramAnswers(corrects, rows);
     } else {
-      ok = matchesCorrect(user1);
+      const user1 = rows[0]?.join("").trim() ?? "";
+      ok = corrects.some((c) => match(user1, c));
     }
 
     const key = wordKey(taskNo, wordIdx);
     registerFirst(key, ok);
 
-    setVerification(ok ? "correct" : "incorrect");
     setIsVerifying(true);
 
-    window.setTimeout(() => {
-      if (ok) {
+    if (ok) {
+      setVerification("correct");
+      window.setTimeout(() => {
         const nextCompleted = new Set(completedWordsRef.current);
         nextCompleted.add(wordIdx);
         completedWordsRef.current = nextCompleted;
@@ -228,23 +278,34 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
           return;
         }
 
-        // Wait for manual confirmation before moving to the next incomplete word.
         const nextIdx = words.findIndex((_, idx) => idx !== wordIdx && !nextCompleted.has(idx));
         setVerification(null);
         setIsVerifying(false);
         setReadyForNextWord(nextIdx !== -1);
         setNextWordIndex(nextIdx === -1 ? null : nextIdx);
         setSelectedLetterIndex(null);
-        return;
-      } else {
-        // reset fields but keep selection
-        setCells1(new Array(w.original.length).fill(null));
-        setCells2(new Array(w.original.length).fill(null));
-      }
-      setSelectedLetterIndex(null);
-      setIsVerifying(false);
-      setVerification(null);
-    }, 1000);
+      }, 1000);
+      return;
+    }
+
+    const correctMask = getCorrectRowMask(w, rows);
+    const incorrectIndices = rows
+      .map((row, i) =>
+        row.some((c) => c !== null && String(c).length > 0) && !correctMask[i] ? i : -1,
+      )
+      .filter((i) => i >= 0);
+
+    setLockedRows((prevLocked) => {
+      const nextLocked = new Set(prevLocked);
+      correctMask.forEach((isRowCorrect, i) => {
+        if (isRowCorrect) nextLocked.add(i);
+      });
+      return nextLocked;
+    });
+    setIncorrectFlashRows(new Set(incorrectIndices));
+    setSelectedLetterIndex(null);
+    setIsVerifying(false);
+    setVerification(null);
   };
 
   useEffect(() => {
@@ -253,24 +314,15 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     if (!selectedWord || selectedWordIndex === null) return;
     if (skipAutoVerifyRef.current) return;
 
-    if (selectedWord.multiAnagram) {
-      if (!canVerifyMulti) return;
-      verifyNow(
-        selectedWordIndex,
-        selectedWord,
-        cells1 as string[],
-        cells2 as string[],
-      );
-      return;
-    }
-
-    if (!canVerifySingle) return;
-    verifyNow(selectedWordIndex, selectedWord, cells1 as string[]);
+    if (!canVerify) return;
+    verifyNow(
+      selectedWordIndex,
+      selectedWord,
+      cellRows.map((row) => row.map((c) => c ?? "")),
+    );
   }, [
-    canVerifySingle,
-    canVerifyMulti,
-    cells1,
-    cells2,
+    canVerify,
+    cellRows,
     isVerifying,
     readyForNextWord,
     readyToProceed,
@@ -279,42 +331,58 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     taskNo,
   ]);
 
-  const onCellClick = (field: 1 | 2, cellIndex: number) => {
+  const clearIncorrectRow = (rowIndex: number) => {
+    if (!selectedWord || !incorrectFlashRows.has(rowIndex)) return;
+    const empty = new Array<string | null>(selectedWord.original.length).fill(null);
+    setIncorrectFlashRows((prev) => {
+      const next = new Set(prev);
+      next.delete(rowIndex);
+      return next;
+    });
+    setCellRows((prev) => prev.map((row, i) => (i === rowIndex ? [...empty] : row)));
+    setSelectedLetterIndex(null);
+  };
+
+  const onCellClick = (rowIndex: number, cellIndex: number) => {
     if (!selectedWord || isVerifying || readyToProceed || readyForNextWord) return;
+    if (lockedRows.has(rowIndex) || incorrectFlashRows.has(rowIndex)) return;
 
-    const cells = field === 1 ? cells1 : cells2;
-    const setCells = field === 1 ? setCells1 : setCells2;
-
-    if (cells[cellIndex] !== null) {
-      const next = [...cells];
-      next[cellIndex] = null;
-      setCells(next);
+    if (selectedLetterIndex !== null) {
+      const letter = selectedWord.original[selectedLetterIndex] ?? null;
+      setCellRows((prev) => {
+        const row = prev[rowIndex];
+        if (!row) return prev;
+        const next = prev.map((r) => [...r]);
+        next[rowIndex]![cellIndex] = letter;
+        return next;
+      });
       setSelectedLetterIndex(null);
       return;
     }
 
-    if (selectedLetterIndex === null) return;
-    const next = [...cells];
-    next[cellIndex] = selectedWord.original[selectedLetterIndex] ?? null;
-    setCells(next);
-    setSelectedLetterIndex(null);
+    setCellRows((prev) => {
+      const row = prev[rowIndex];
+      if (!row || row[cellIndex] === null) return prev;
+      const next = prev.map((r) => [...r]);
+      next[rowIndex]![cellIndex] = null;
+      return next;
+    });
   };
 
   const fillCorrect = () => {
     if (!selectedWord || selectedWordIndex === null || isVerifying || readyToProceed || readyForNextWord) return;
-    const corrects = Array.isArray(selectedWord.correct) ? selectedWord.correct : [selectedWord.correct];
-    const a = corrects[0] ?? "";
-    const b = corrects.find((x) => x !== a) ?? corrects[1] ?? a;
-    setCells1(a.split("").map((ch) => ch));
-    setCells2(selectedWord.multiAnagram ? b.split("").map((ch) => ch) : []);
+    const corrects = getCorrectAnswers(selectedWord);
+    setCellRows(corrects.map((word) => word.split("").map((ch) => ch)));
     setSelectedLetterIndex(null);
   };
 
   const fillRandom = () => {
     if (!selectedWord || isVerifying || readyToProceed || readyForNextWord) return;
-    const letters = shuffle(selectedWord.original.split(""));
-    setCells1(letters.map((ch) => ch));
-    setCells2(selectedWord.multiAnagram ? shuffle(selectedWord.original.split("")).map((ch) => ch) : []);
+    setCellRows(
+      Array.from({ length: getAnswerRowCount(selectedWord) }, () =>
+        shuffle(selectedWord.original.split("")).map((ch) => ch),
+      ),
+    );
     setSelectedLetterIndex(null);
   };
 
@@ -359,11 +427,38 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
     transition: "all 0.15s ease",
   };
 
-  const tileActive: CSSProperties = {
+  const sourceLetterStyle = (active: boolean): CSSProperties => ({
     ...tile,
-    border: "2px solid #00CED1",
-    background: "#e6fffe",
+    border: "none",
+    background: active ? "#e6fffe" : "#f8fafc",
+    cursor: isVerifying || readyToProceed || readyForNextWord ? "default" : "pointer",
+  });
+
+  const assembledWordStyle: CSSProperties = {
+    borderRadius: 12,
+    border: "1px solid #10B981",
+    background: "#BDFBDE",
+    padding: "14px 28px",
+    fontWeight: 900,
+    fontSize: 22,
+    lineHeight: 1.2,
+    color: "#0f172a",
+    textAlign: "center",
+    userSelect: "none",
+    boxSizing: "border-box",
   };
+
+  const assembledIncorrectStyle: CSSProperties = {
+    ...assembledWordStyle,
+    border: "1px solid #FF0000",
+    background: "#FFD6D6",
+  };
+
+  const showCompletedAssembly =
+    selectedWordIndex !== null &&
+    selectedWord !== null &&
+    (completedWords.has(selectedWordIndex) ||
+      (isVerifying && verification === "correct"));
 
   if (isTestCompleted) {
     return (
@@ -443,7 +538,7 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
       <div style={{ padding: "0 24px 24px", maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 18 }}>
           <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
-            Составьте анаграмму
+            Переставьте буквы в слове, чтобы получилось другое слово
           </div>
         </div>
 
@@ -499,73 +594,87 @@ export default function TestKod09Main({ config, onComplete }: TestComponentProps
           >
             {selectedWord ? (
               <>
-                <div style={{ textAlign: "center", color: "#64748b", fontWeight: 800, marginBottom: 12 }}>
-                  Переставьте буквы так, чтобы получилось слово (или два слова)
-                </div>
-
-              <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
-                {selectedWord.original.split("").map((ch, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedLetterIndex(idx)}
-                    disabled={isVerifying || readyToProceed || readyForNextWord}
-                    style={selectedLetterIndex === idx ? tileActive : tile}
-                  >
-                    {ch}
-                  </button>
-                ))}
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "center" }}>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-                  {cells1.map((ch, idx) => (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    marginBottom: 16,
+                  }}
+                >
+                  {selectedWord.original.split("").map((ch, idx) => (
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => onCellClick(1, idx)}
-                      disabled={isVerifying || readyToProceed || readyForNextWord}
-                      style={{
-                        ...tile,
-                        background: ch ? "#e6fffe" : "#f1f5f9",
-                        border: ch ? "2px solid #00CED1" : "2px dashed #cbd5e1",
-                      }}
+                      onClick={() => setSelectedLetterIndex(idx)}
+                      disabled={
+                        showCompletedAssembly || isVerifying || readyToProceed || readyForNextWord
+                      }
+                      style={sourceLetterStyle(selectedLetterIndex === idx)}
                     >
-                      {ch ?? ""}
+                      {ch}
                     </button>
                   ))}
                 </div>
 
-                {selectedWord.multiAnagram && (
-                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-                    {cells2.map((ch, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => onCellClick(2, idx)}
-                        disabled={isVerifying || readyToProceed || readyForNextWord}
-                        style={{
-                          ...tile,
-                          background: ch ? "#e6fffe" : "#f1f5f9",
-                          border: ch ? "2px solid #00CED1" : "2px dashed #cbd5e1",
-                        }}
+                <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "center" }}>
+                  {cellRows.map((row, rowIdx) => {
+                    const rowLocked = showCompletedAssembly || lockedRows.has(rowIdx);
+                    if (rowLocked) {
+                      return (
+                        <div key={rowIdx} style={assembledWordStyle}>
+                          {row.join("")}
+                        </div>
+                      );
+                    }
+                    if (incorrectFlashRows.has(rowIdx)) {
+                      return (
+                        <div
+                          key={rowIdx}
+                          role="button"
+                          tabIndex={readyToProceed || readyForNextWord ? -1 : 0}
+                          onClick={() => clearIncorrectRow(rowIdx)}
+                          onKeyDown={(e) => {
+                            if (readyToProceed || readyForNextWord) return;
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              clearIncorrectRow(rowIdx);
+                            }
+                          }}
+                          style={{
+                            ...assembledIncorrectStyle,
+                            cursor: readyToProceed || readyForNextWord ? "default" : "pointer",
+                          }}
+                        >
+                          {row.join("")}
+                        </div>
+                      );
+                    }
+                    return (
+                      <div
+                        key={rowIdx}
+                        style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}
                       >
-                        {ch ?? ""}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {verification && (
-                <div style={{ marginTop: 16, textAlign: "center", fontWeight: 900, fontSize: 18 }}>
-                  {verification === "correct" ? (
-                    <span style={{ color: "#10b981" }}>Правильно!</span>
-                  ) : (
-                    <span style={{ color: "#ef4444" }}>Неправильно</span>
-                  )}
+                        {row.map((ch, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => onCellClick(rowIdx, idx)}
+                            disabled={isVerifying || readyToProceed || readyForNextWord}
+                            style={{
+                              ...tile,
+                              background: ch ? "#e6fffe" : "#f1f5f9",
+                              border: ch ? "2px solid #00CED1" : "2px dashed #cbd5e1",
+                            }}
+                          >
+                            {ch ?? ""}
+                          </button>
+                        ))}
+                      </div>
+                    );
+                  })}
                 </div>
-              )}
 
               {readyForNextWord && (
                 <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>

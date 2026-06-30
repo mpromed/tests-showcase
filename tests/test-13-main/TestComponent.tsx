@@ -21,9 +21,9 @@ function wordTypography(word: string) {
     len <= 8 ? 0.08 : 0.06;
 
   const fontSizeClass =
-    len <= 4 ? "text-[2.75rem]" :
-    len <= 6 ? "text-[2.25rem]" :
-    len <= 8 ? "text-[2rem]" : "text-[1.75rem]";
+    len <= 4 ? "text-[clamp(1.1rem,3.2vw,2.75rem)]" :
+    len <= 6 ? "text-[clamp(1rem,2.8vw,2.25rem)]" :
+    len <= 8 ? "text-[clamp(0.95rem,2.4vw,2rem)]" : "text-[clamp(0.85rem,2vw,1.75rem)]";
 
   return { letterSpacingEm, fontSizeClass };
 }
@@ -182,20 +182,27 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
   const isVowelPanelVisible = selectedLetter !== null || selectedVowel !== null;
   const isLastTask = currentTaskIndex === tasks.length - 1;
 
+  const cardsGridClass =
+    wordsToShow === 4
+      ? "grid-cols-2 grid-rows-2"
+      : wordsToShow === 3
+        ? "grid-cols-3"
+        : "grid-cols-2";
+
   return (
-    <div style={{ padding: 24, maxWidth: 1100, margin: "0 auto" }}>
-      {/* Header (UI and behavior aligned with test-02-main) */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
-          <div className="w-full text-xl font-bold text-slate-900">
+    <div className="box-border flex h-dvh min-h-0 flex-col overflow-hidden bg-gray-50 px-[2%] pt-[1%]">
+      <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
+        <div className="mb-1.5 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2 shadow sm:mb-2 sm:gap-3 sm:p-3">
+          <div className="w-full text-base font-bold text-slate-900 sm:text-lg md:text-xl">
             {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
             {config.name}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <select
               value={level}
               onChange={(e) => setLevel(Number(e.target.value) as 1 | 2 | 3)}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900 sm:px-3 sm:py-2 sm:text-sm"
               aria-label="Выбор уровня"
             >
               <option value={1}>Уровень 1</option>
@@ -205,7 +212,7 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
             <select
               value={currentTaskIndex}
               onChange={(e) => setCurrentTaskIndex(Number(e.target.value))}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900"
+              className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900 sm:px-3 sm:py-2 sm:text-sm"
               aria-label="Выбор задания"
             >
               {tasks.map((_, idx) => (
@@ -214,67 +221,47 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                 </option>
               ))}
             </select>
-            <div className="text-lg font-semibold">
+            <div className="text-sm font-semibold sm:text-base">
               Задание {currentTaskIndex + 1} из {tasks.length}
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-green-600">✓ {correctAnswers}</span>
-            <span className="font-semibold text-red-600">✗ {incorrectAnswers}</span>
-            <span className="font-mono">{formatTime(elapsedMs)}</span>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+            <span className="text-sm font-semibold text-green-600 sm:text-base">✓ {correctAnswers}</span>
+            <span className="text-sm font-semibold text-red-600 sm:text-base">✗ {incorrectAnswers}</span>
+            <span className="font-mono text-sm sm:text-base">{formatTime(elapsedMs)}</span>
             <button
               type="button"
               onClick={finishTest}
-              className="rounded-full border-0 bg-[#5540F0] px-8 py-2.5 text-base font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90"
+              className="rounded-full border-0 bg-[#5540F0] px-4 py-1.5 text-sm font-normal text-white transition-[filter] hover:brightness-95 active:brightness-90 sm:px-6 sm:py-2 sm:text-base"
             >
               Завершить тест
             </button>
           </div>
         </div>
 
-      <div style={{ textAlign: "center", marginBottom: 18 }}>
-        <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>ИСПРАВИТЬ ОШИБКУ</div>
-        <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>Исправьте ошибку в слове</div>
-      </div>
-      
+        <div className="mb-1 shrink-0 text-center sm:mb-2">
+          <div className="text-base font-medium leading-tight text-slate-900 sm:text-xl md:text-2xl">
+            ИСПРАВИТЬ ОШИБКУ
+          </div>
+          <div className="text-xs font-semibold text-slate-600 sm:text-sm">Исправьте ошибку в слове</div>
+        </div>
 
-      <div>
-        <div className="flex gap-8 flex-wrap">
-          <div className="flex-1 min-w-[280px]">
-            <div
-              className={[
-                wordsToShow === 4 ? "grid grid-cols-2 gap-8 mb-8" : "flex w-full gap-8 mb-8",
-              ].join(" ")}
-            >
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 lg:flex-row lg:gap-3">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <div className={`grid min-h-0 flex-1 gap-1.5 sm:gap-2 md:gap-3 ${cardsGridClass}`}>
               {currentTask.words.slice(0, wordsToShow).map((word, wordIndex) => (
-                <div
-                  key={wordIndex}
-                  className={[
-                    "flex flex-col",
-                    wordsToShow === 4 ? "min-w-0" : "flex-1 min-w-[220px]",
-                  ].join(" ")}
-                >
-                  <div
-                    className={[
-                      "rounded-lg shadow-md bg-gray-100 overflow-hidden",
-                      // In level 3 (4 cards) use fixed media height to avoid overflow.
-                      wordsToShow === 4 ? "h-[220px]" : "flex-1",
-                    ].join(" ")}
-                  >
+                <div key={wordIndex} className="flex min-h-0 min-w-0 flex-col gap-1 sm:gap-1.5">
+                  <div className="min-h-0 flex-1 overflow-hidden rounded-lg bg-gray-100 shadow-md">
                     <img
                       src={currentTask.images[wordIndex] || "/placeholder.svg"}
                       alt=""
-                      className={[
-                        "w-full h-full",
-                        // In level 3 (4 cards) avoid cropping.
-                        wordsToShow === 4 ? "object-contain bg-white" : "object-cover",
-                      ].join(" ")}
+                      className="h-full w-full object-contain bg-white"
                     />
                   </div>
-                  <div className="mt-4 flex justify-center">
+                  <div className="flex shrink-0 justify-center">
                     {wordStates[wordIndex] === "correct" ? (
-                      <div className="inline-flex h-16 w-full max-w-[420px] items-center justify-center rounded-2xl border-2 border-green-500 bg-green-50 px-6">
+                      <div className="inline-flex h-10 w-full max-w-full items-center justify-center rounded-xl border-2 border-green-500 bg-green-50 px-2 sm:h-12 sm:rounded-2xl sm:px-4 md:h-14">
                         <span
                           className={[
                             "w-full text-center font-medium text-slate-900",
@@ -291,8 +278,8 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                     ) : (
                       <div
                         className={[
-                          "inline-flex h-16 w-full max-w-[420px] items-center justify-center overflow-hidden rounded-2xl border-2 px-6",
-                          "gap-1 bg-transparent",
+                          "inline-flex h-10 w-full max-w-full items-center justify-center overflow-hidden rounded-xl border-2 px-1 sm:h-12 sm:rounded-2xl sm:px-2 md:h-14",
+                          "gap-0.5 bg-transparent",
                           wordStates[wordIndex] === "incorrect" ? "border-red-500" : "",
                           wordStates[wordIndex] === "normal" ? "border-sky-400" : "",
                         ]
@@ -309,8 +296,8 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                               type="button"
                               onClick={() => handleLetterClick(wordIndex, letterIndex)}
                               className={[
-                                "h-full w-12 select-none text-4xl font-medium text-slate-900",
-                                "flex items-center justify-center",
+                                "flex h-full min-w-[1.75rem] flex-1 select-none items-center justify-center font-medium text-slate-900",
+                                "text-[clamp(1rem,3vw,2.25rem)]",
                                 isSelected ? "bg-sky-100" : "bg-rose-50",
                                 isIncorrect ? "cursor-pointer" : "cursor-default",
                               ]
@@ -328,21 +315,21 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
               ))}
             </div>
 
-            {readyToProceed && (
-              <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            {readyToProceed ? (
+              <div className="mt-1 flex shrink-0 justify-center sm:mt-2">
                 <button
                   type="button"
                   onClick={isLastTask ? finishTest : handleNextTask}
                   className="transition-[filter] hover:brightness-95 active:brightness-90"
                   style={{
-                    height: 50,
-                    minWidth: 240,
-                    padding: "0 28px",
+                    height: 42,
+                    minWidth: 200,
+                    padding: "0 24px",
                     borderRadius: 999,
                     background: "#10b981",
                     color: "#ffffff",
                     fontWeight: 400,
-                    fontSize: 24,
+                    fontSize: 18,
                     lineHeight: 1,
                     border: "0",
                     cursor: "pointer",
@@ -351,14 +338,32 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
                   {isLastTask ? "Завершить" : "Дальше >"}
                 </button>
               </div>
-            )}
+            ) : null}
           </div>
-          <div className="w-48">
-            <div className={`p-4 rounded-xl border-2 ${isVowelPanelVisible ? "ring-2 ring-blue-500 bg-blue-50 border-blue-200" : "border-gray-200 bg-white"}`}>
-              <h3 className="font-medium mb-4 text-center">Гласные</h3>
-              <div className="grid grid-cols-2 gap-2">
+
+          <div className="shrink-0 lg:w-36 xl:w-40">
+            <div
+              className={[
+                "rounded-xl border-2 p-2 sm:p-3",
+                isVowelPanelVisible
+                  ? "border-blue-200 bg-blue-50 ring-2 ring-blue-500"
+                  : "border-gray-200 bg-white",
+              ].join(" ")}
+            >
+              <h3 className="mb-2 text-center text-sm font-medium sm:mb-3 sm:text-base">Гласные</h3>
+              <div className="grid grid-cols-6 gap-1 sm:grid-cols-2 sm:gap-1.5">
                 {VOWELS.map((v) => (
-                  <button key={v} type="button" onClick={() => handleVowelClick(v)} className={`h-10 rounded border font-bold ${selectedVowel === v ? "ring-2 ring-purple-500 bg-purple-100" : "border-gray-300 hover:bg-gray-50"}`}>
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => handleVowelClick(v)}
+                    className={[
+                      "h-8 rounded border font-bold sm:h-9",
+                      selectedVowel === v
+                        ? "bg-purple-100 ring-2 ring-purple-500"
+                        : "border-gray-300 hover:bg-gray-50",
+                    ].join(" ")}
+                  >
                     {v}
                   </button>
                 ))}
@@ -366,12 +371,14 @@ export default function Test13Main({ config, onComplete }: TestComponentProps) {
             </div>
           </div>
         </div>
-        {showSuccess && (
+
+        {showSuccess ? (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
             <div className="rounded-full bg-green-500 p-8 text-6xl text-white">✓</div>
           </div>
-        )}
+        ) : null}
       </div>
+      <div className="h-[2%] shrink-0" aria-hidden />
     </div>
   );
 }

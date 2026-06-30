@@ -172,7 +172,7 @@ function TaskBody({
         Найдите слова на букву М среди букв
       </h2>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {rows.map((row, rowIndex) => {
           const ui = rowStateByIndex[rowIndex];
           const isActive = rowIndex === activeRowIndex;
@@ -181,7 +181,7 @@ function TaskBody({
           const isBlocked = !isActive || isDone;
 
           const rowClassName = [
-            "flex items-center justify-between gap-2 rounded-xl border-2 px-3 py-1.5 transition-colors duration-200",
+            "flex items-center justify-between gap-2 rounded-xl border-2 px-3 py-1 transition-colors duration-200",
             isDone ? "border-green-500 bg-green-50" : "",
             isError ? "border-red-500 bg-red-50" : "",
             !isDone && !isError ? "border-gray-200 bg-white" : "",

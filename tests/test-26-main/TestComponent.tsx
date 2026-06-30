@@ -99,6 +99,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
   /** Фраза, озвученная при нажатии микрофона (случайная из двух при первом нажатии). */
   const [activePhrase, setActivePhrase] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ side: Side; ok: boolean } | null>(null);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [readyToProceed, setReadyToProceed] = useState(false);
 
@@ -120,6 +121,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     setIndex(clamped);
     setActivePhrase(null);
     setFeedback(null);
+    setWrongAttempts(0);
     setReadyToProceed(false);
   }
 
@@ -144,6 +146,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
       setPair(buildPair(row, lev));
       setActivePhrase(null);
       setFeedback(null);
+      setWrongAttempts(0);
     },
     [],
   );
@@ -257,6 +260,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     setElapsedMs(0);
     setActivePhrase(null);
     setFeedback(null);
+    setWrongAttempts(0);
     setReadyToProceed(false);
   }
 
@@ -280,15 +284,31 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
   function handleCardClick(side: Side, text: string) {
     if (!pair || feedback || !activePhrase || readyToProceed) return;
     const isCorrect = text === activePhrase;
-    setFeedback({ side, ok: isCorrect });
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setIncorrectCount((c) => c + 1);
 
     if (advanceTimerRef.current != null) window.clearTimeout(advanceTimerRef.current);
-    advanceTimerRef.current = window.setTimeout(() => {
-      advanceTimerRef.current = null;
-      setReadyToProceed(true);
-    }, 1100);
+
+    if (isCorrect) {
+      setFeedback({ side, ok: true });
+      setCorrectCount((c) => c + 1);
+      advanceTimerRef.current = window.setTimeout(() => {
+        advanceTimerRef.current = null;
+        setReadyToProceed(true);
+      }, 1100);
+      return;
+    }
+
+    setFeedback({ side, ok: false });
+    if (wrongAttempts === 0) {
+      advanceTimerRef.current = window.setTimeout(() => {
+        advanceTimerRef.current = null;
+        setFeedback(null);
+        setWrongAttempts(1);
+      }, 1100);
+      return;
+    }
+
+    setIncorrectCount((c) => c + 1);
+    setReadyToProceed(true);
   }
 
   function handleFinishClick() {
@@ -305,6 +325,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
     setReadyToProceed(false);
     setActivePhrase(null);
     setFeedback(null);
+    setWrongAttempts(0);
     setIndex((i) => i + 1);
   }
 
@@ -445,11 +466,6 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
                 🔊
               </span>
             </button>
-            {!activePhrase ? (
-              <p className="max-w-md text-center text-base text-gray-500">
-                Сначала нажмите микрофон — прозвучит одна из двух сцен
-              </p>
-            ) : null}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:gap-8">
@@ -472,6 +488,7 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
                   key={key}
                   type="button"
                   disabled={!canClick}
+                  aria-label={card.text}
                   onClick={() => handleCardClick(card.side, card.text)}
                   className={[
                     "relative flex min-h-[140px] flex-col items-center justify-center gap-4 rounded-2xl border-4 p-5 text-left shadow-md transition-all sm:min-h-[180px] md:min-h-[220px] md:p-8",
@@ -494,23 +511,9 @@ export default function Test26Main({ config, onComplete }: TestComponentProps) {
                       🖼️
                     </span>
                   )}
-                  <span className="text-center text-xl font-semibold leading-snug text-gray-900 sm:text-2xl md:text-3xl">
-                    {card.text}
-                  </span>
                   {fb === true ? (
-                    <span
-                      className="absolute right-4 top-4 text-4xl text-green-600 md:text-5xl"
-                      aria-hidden
-                    >
-                      ✅
-                    </span>
-                  ) : null}
-                  {fb === false ? (
-                    <span
-                      className="absolute right-4 top-4 text-4xl text-red-600 md:text-5xl"
-                      aria-hidden
-                    >
-                      ❌
+                    <span className="text-center text-xl font-semibold leading-snug text-gray-900 sm:text-2xl md:text-3xl">
+                      {card.text}
                     </span>
                   ) : null}
                 </button>

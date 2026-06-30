@@ -9,6 +9,7 @@ type TaskDef = { id: number; words: WordDef[] };
 
 const TASKS = tasksRaw as unknown as TaskDef[];
 
+const MAX_WRONG_BEFORE_SKIP = 3;
 type Level = 1 | 2;
 type Stage = "yesno" | "pickWord";
 
@@ -109,6 +110,9 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
   const [readyToProceed, setReadyToProceed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
+  const [taskWrongAttempts, setTaskWrongAttempts] = useState(0);
+  const [imageLabel, setImageLabel] = useState<string | null>(null);
+  const [pickWordLabel, setPickWordLabel] = useState<string | null>(null);
 
   const [imageWordId, setImageWordId] = useState<number>(1);
   const [audioWordId, setAudioWordId] = useState<number>(1);
@@ -156,6 +160,9 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
     setReadyToProceed(false);
     setIsPlaying(false);
     setFeedback(null);
+    setTaskWrongAttempts(0);
+    setImageLabel(null);
+    setPickWordLabel(null);
     setShuffledWordIds(shuffle(w.map((x) => x.id)));
   }, [task, allowedWords]);
 
@@ -187,6 +194,25 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
   function showVerdict(isCorrect: boolean) {
     setFeedback(isCorrect ? "correct" : "incorrect");
     window.setTimeout(() => setFeedback(null), 900);
+  }
+
+  function completeTaskAfterCorrect(options?: { imageLabel?: string; pickWordLabel?: string }) {
+    showVerdict(true);
+    if (options?.imageLabel) setImageLabel(options.imageLabel);
+    if (options?.pickWordLabel) setPickWordLabel(options.pickWordLabel);
+    setReadyToProceed(true);
+  }
+
+  function registerWrongAnswer() {
+    setIncorrectCount((c) => c + 1);
+    showVerdict(false);
+    setTaskWrongAttempts((n) => {
+      const next = n + 1;
+      if (next >= MAX_WRONG_BEFORE_SKIP) {
+        setReadyToProceed(true);
+      }
+      return next;
+    });
   }
 
   async function onListenClick() {
@@ -223,13 +249,16 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
     const saidYes = answer === "yes";
     const isCorrect = match ? saidYes : !saidYes;
 
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setIncorrectCount((c) => c + 1);
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+    } else {
+      registerWrongAnswer();
+      return;
+    }
 
     // Level 1: always finish task after yes/no.
     if (level === 1) {
-      showVerdict(isCorrect);
-      setReadyToProceed(true);
+      completeTaskAfterCorrect({ imageLabel: imageWord.text });
       return;
     }
 
@@ -241,18 +270,20 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
       return;
     }
 
-    showVerdict(isCorrect);
-    setReadyToProceed(true);
+    completeTaskAfterCorrect({ imageLabel: imageWord.text });
   }
 
   function onPickWord(wordId: number) {
     if (!task || level !== 2 || stage !== "pickWord" || readyToProceed) return;
     if (!imageWord) return;
+    const picked = allowedWords.find((w) => w.id === wordId);
     const isCorrect = wordId === imageWord.id;
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setIncorrectCount((c) => c + 1);
-    showVerdict(isCorrect);
-    setReadyToProceed(true);
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+      completeTaskAfterCorrect({ pickWordLabel: picked?.text ?? imageWord.text });
+      return;
+    }
+    registerWrongAnswer();
   }
 
   function handleNextTask() {
@@ -422,34 +453,47 @@ export default function Test32Main({ config, onComplete }: TestComponentProps) {
                   alt={imageWord?.text ?? "—"}
                 />
               </div>
+              {imageLabel ? (
+                <div className="shrink-0 pb-1 pt-2 text-center text-lg font-bold text-gray-900 sm:text-xl">
+                  {imageLabel}
+                </div>
+              ) : null}
             </div>
 
             {stage === "pickWord" && level === 2 ? (
               <div className="shrink-0 overflow-hidden rounded-2xl border border-gray-200 bg-white px-0 py-[10px] shadow">
                 <div className="px-2 py-0 sm:px-4 md:px-6">
-                  <div className="mb-2 text-center text-base font-extrabold text-slate-900 sm:mb-3 sm:text-lg md:text-xl">
-                    Это...
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-3">
-                    {shuffledWordIds.map((id) => {
-                      const w = allowedWords.find((x) => x.id === id);
-                      if (!w) return null;
-                      return (
-                        <button
-                          key={w.id}
-                          type="button"
-                          disabled={readyToProceed}
-                          onClick={() => onPickWord(w.id)}
-                          className={[
-                            "rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-900 shadow-sm transition-colors sm:px-6 sm:py-3 sm:text-base",
-                            readyToProceed ? "cursor-not-allowed opacity-60" : "hover:border-indigo-400",
-                          ].join(" ")}
-                        >
-                          {w.text}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {pickWordLabel ? (
+                    <div className="text-center text-base font-extrabold text-slate-900 sm:text-lg md:text-xl">
+                      Это {pickWordLabel}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="mb-2 text-center text-base font-extrabold text-slate-900 sm:mb-3 sm:text-lg md:text-xl">
+                        Это...
+                      </div>
+                      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-3">
+                        {shuffledWordIds.map((id) => {
+                          const w = allowedWords.find((x) => x.id === id);
+                          if (!w) return null;
+                          return (
+                            <button
+                              key={w.id}
+                              type="button"
+                              disabled={readyToProceed}
+                              onClick={() => onPickWord(w.id)}
+                              className={[
+                                "rounded-full border-2 border-gray-200 bg-white px-4 py-2 text-lg font-bold text-gray-900 shadow-sm transition-colors sm:px-6 sm:py-3 sm:text-xl",
+                                readyToProceed ? "cursor-not-allowed opacity-60" : "hover:border-indigo-400",
+                              ].join(" ")}
+                            >
+                              {w.text}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             ) : (

@@ -18,6 +18,12 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+function formatMergedSentence(parts: string[], prefix: string) {
+  const stem = parts[1] ?? "";
+  const prefixWithoutHyphen = prefix.replace(/-+$/, "");
+  return `${parts[0]}${prefixWithoutHyphen}${stem}`;
+}
+
 function formatTime(seconds: number) {
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
@@ -329,9 +335,6 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
         <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
           Добавьте приставку к глаголу
         </div>
-        <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
-          Заполните пропуски в каждом предложении
-        </div>
       </div>
 
       <div
@@ -364,8 +367,8 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
                 borderRadius: 14,
                 border: active || highlight ? "2px solid #00CED1" : "2px solid #e5e7eb",
                 background: active ? "#e6fffe" : "#f8fafc",
-                fontWeight: 900,
-                fontSize: 18,
+                fontWeight: 400,
+                fontSize: 24,
                 cursor: isValidating || readyToProceed ? "not-allowed" : "pointer",
                 opacity: 1,
                 transition: "all 0.15s ease",
@@ -407,26 +410,34 @@ export default function TestCode08Main({ config, onComplete }: TestComponentProp
                 flexWrap: "wrap",
               }}
             >
-              <span style={{ fontWeight: 800, color: "#0f172a" }}>{parts[0]}</span>
-              <button
-                type="button"
-                onClick={() => (val ? clearBlank(idx) : onBlankClick(idx))}
-                disabled={isValidating || isLocked || readyToProceed}
-                style={{
-                  minWidth: 88,
-                  padding: "10px 12px",
-                  borderRadius: 12,
-                  border: isCorrect ? "2px solid #10b981" : isIncorrect ? "2px solid #ef4444" : "2px solid #cbd5e1",
-                  background: val ? "#e6fffe" : "#f1f5f9",
-                  fontWeight: 900,
-                  fontSize: 18,
-                  cursor: isValidating || isLocked || readyToProceed ? "not-allowed" : "pointer",
-                  opacity: isLocked ? 0.75 : 1,
-                }}
-              >
-                {val ?? "___"}
-              </button>
-              <span style={{ fontWeight: 800, color: "#0f172a" }}>{parts[1] ?? ""}</span>
+              {isCorrect && val ? (
+                <span style={{ fontSize: 20, color: "#0f172a" }}>
+                  {formatMergedSentence(parts, val)}
+                </span>
+              ) : (
+                <>
+                  <span style={{ fontSize: 20, color: "#0f172a" }}>{parts[0]}</span>
+                  <button
+                    type="button"
+                    onClick={() => (val ? clearBlank(idx) : onBlankClick(idx))}
+                    disabled={isValidating || isLocked || readyToProceed}
+                    style={{
+                      minWidth: 88,
+                      padding: "10px 12px",
+                      borderRadius: 12,
+                      border: isIncorrect ? "2px solid #ef4444" : "2px solid #cbd5e1",
+                      background: val ? "#e6fffe" : "#f1f5f9",
+                      fontWeight: 400,
+                      fontSize: 20,
+                      cursor: isValidating || isLocked || readyToProceed ? "not-allowed" : "pointer",
+                      opacity: isLocked ? 0.75 : 1,
+                    }}
+                  >
+                    {val ?? "___"}
+                  </button>
+                  <span style={{ fontSize: 20, color: "#0f172a" }}>{parts[1] ?? ""}</span>
+                </>
+              )}
             </div>
           );
         })}

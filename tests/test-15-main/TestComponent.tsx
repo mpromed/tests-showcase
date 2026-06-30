@@ -11,10 +11,6 @@ function formatTime(ms: number) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-function getChoiceImageSrc(testId: string, taskIndex: number, choiceIndex: number) {
-  const globalChoiceIndex = taskIndex * 2 + choiceIndex + 1;
-  return `/tests/${testId}/media/images/${globalChoiceIndex}.png`;
-}
 
 export default function Test15Main({ config, onComplete }: TestComponentProps) {
   const [level, setLevel] = useState<1 | 2 | 3>(1);
@@ -27,6 +23,7 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
   const [correctAnswer, setCorrectAnswer] = useState(0);
   const [showResult, setShowResult] = useState<"correct" | "incorrect" | "">("");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [incorrectSlot, setIncorrectSlot] = useState<number | null>(null);
   const [readyToProceed, setReadyToProceed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasPlayedSound, setHasPlayedSound] = useState(false);
@@ -65,6 +62,7 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
     setCurrentAudioFile(chosen.audio ?? "");
     setShowResult("");
     setSelectedImage(null);
+    setIncorrectSlot(null);
     setHasPlayedSound(false);
     setReadyToProceed(false);
   }, [currentTaskIndex, level, currentTask, levelChoices]);
@@ -74,6 +72,7 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
     setCurrentTaskIndex(0);
     setShowResult("");
     setSelectedImage(null);
+    setIncorrectSlot(null);
     setHasPlayedSound(false);
     setReadyToProceed(false);
   }, [level]);
@@ -131,10 +130,12 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
       }, 900);
     } else {
       setIncorrectCount((c) => c + 1);
+      setIncorrectSlot(imageIndex);
       setShowResult("incorrect");
       setTimeout(() => {
         setShowResult("");
         setSelectedImage(null);
+        setIncorrectSlot(null);
       }, 1000);
     }
   };
@@ -250,10 +251,7 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
 
         <div style={{ textAlign: "center", marginBottom: 18 }}>
           <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
-            Прослушайте словосочетание
-          </div>
-          <div style={{ marginTop: 6, fontSize: 16, fontWeight: 600, color: "#334155" }}>
-            и выберите подходящую картинку
+            Покажите, где…
           </div>
         </div>
 
@@ -283,53 +281,57 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
-          {levelChoices.map((p, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => handleImageClick(idx)}
-              disabled={choicesDisabled}
-              className={`rounded-2xl border-2 p-6 text-center text-lg font-medium transition ${selectedImage === idx && showResult === "correct" ? "border-green-500 bg-green-50" : ""} ${selectedImage === idx && showResult === "incorrect" ? "border-red-500 bg-red-50" : ""} ${selectedImage === null ? "border-gray-200 hover:border-indigo-300 bg-white" : "opacity-80"}`}
-            >
-              {p?.phrase ?? ""}
-            </button>
-          ))}
-        </div>
-
         <div className="mt-6 grid grid-cols-1 gap-3">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {levelChoices.map((p, idx) => (
-              <button
-                key={`card-${idx}`}
-                type="button"
-                onClick={() => handleImageClick(idx)}
-                disabled={choicesDisabled}
-                className={[
-                  "overflow-hidden rounded-2xl border-2 bg-white text-left shadow-sm transition",
-                  selectedImage === idx && showResult === "correct" ? "border-green-500 bg-green-50" : "",
-                  selectedImage === idx && showResult === "incorrect" ? "border-red-500 bg-red-50" : "",
-                  selectedImage === null ? "border-gray-200 hover:border-indigo-300" : "opacity-80",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                <div className="aspect-square w-full bg-white">
-                  <img
-                    src={`/tests/${config.id}/media/images/${p?.image || "placeholder.png"}`}
-                    alt={p?.phrase ?? ""}
-                    className="h-full w-full object-contain"
-                    onError={(e) => {
-                      const img = e.currentTarget;
-                      if (!img.dataset.fallback) {
-                        img.dataset.fallback = "1";
-                        img.src = "/placeholder.svg";
-                      }
-                    }}
-                  />
+            {levelChoices.map((p, idx) => {
+              const isCorrectChoice = selectedImage === idx && idx === correctAnswer;
+              const isIncorrectChoice = incorrectSlot === idx;
+              return (
+                <div key={`card-${idx}`} className="flex flex-col items-center gap-3">
+                  <div
+                    className={[
+                      "w-full rounded-2xl transition",
+                      isCorrectChoice ? "border-2 border-green-500 bg-green-50" : "",
+                      isIncorrectChoice ? "border-4 border-red-500" : "",
+                      !isCorrectChoice && !isIncorrectChoice && selectedImage === null
+                        ? "border-2 border-gray-200 hover:border-indigo-300"
+                        : "",
+                      !isCorrectChoice && !isIncorrectChoice && selectedImage !== null ? "border-2 border-gray-200 opacity-80" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleImageClick(idx)}
+                      disabled={choicesDisabled}
+                      className="w-full overflow-hidden rounded-2xl bg-white text-left shadow-sm transition"
+                    >
+                      <div className="aspect-square w-full bg-white">
+                        <img
+                          src={`/tests/${config.id}/media/images/${p?.image || "placeholder.png"}`}
+                          alt={p?.phrase ?? ""}
+                          className="h-full w-full object-contain"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (!img.dataset.fallback) {
+                              img.dataset.fallback = "1";
+                              img.src = "/placeholder.svg";
+                            }
+                          }}
+                        />
+                      </div>
+                    </button>
+                  </div>
+
+                  {isCorrectChoice ? (
+                    <div className="w-full rounded-lg border-2 border-green-500 bg-[#ecfdf5] px-4 py-3 text-center text-lg font-medium text-slate-900 sm:px-6 sm:text-xl">
+                      {p?.phrase ?? ""}
+                    </div>
+                  ) : null}
                 </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -384,8 +386,14 @@ export default function Test15Main({ config, onComplete }: TestComponentProps) {
         )}
 
         {showResult === "correct" && (
-          <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <span className="text-8xl text-green-500">✓</span>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+            <div className="rounded-full bg-green-500 p-8 text-6xl text-white">✓</div>
+          </div>
+        )}
+
+        {showResult === "incorrect" && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+            <div className="rounded-full bg-red-500 p-8 text-6xl text-white">✗</div>
           </div>
         )}
       </div>

@@ -62,6 +62,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
   const [targetIdx, setTargetIdx] = useState<0 | 1>(0);
 
   const [attrFlash, setAttrFlash] = useState<{ idx: number; kind: "ok" | "bad" } | null>(null);
+  const [cardLabels, setCardLabels] = useState<[string | null, string | null]>([null, null]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [taskComplete, setTaskComplete] = useState(false);
 
@@ -91,6 +92,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     setStage("listen");
     setCardsState(["idle", "idle"]);
     setPickedIdx(null);
+    setCardLabels([null, null]);
     setAttrFlash(null);
     setIsPlaying(false);
     setTaskComplete(false);
@@ -191,7 +193,12 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     }
 
     setCorrectCount((c) => c + 1);
-    // зелёная вспышка, потом: выбранная — серой/прозрачной, другая — синяя рамка
+    setCardLabels((prev) => {
+      const next: [string | null, string | null] = [...prev];
+      next[i] = questionCharacteristic;
+      return next;
+    });
+    // зелёная вспышка, потом: выбранная — с подписью, другая — синяя рамка
     setCardsState((_) => (i === 0 ? ["ok", "idle"] : ["idle", "ok"]));
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
@@ -217,6 +224,11 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
     }
 
     setCorrectCount((c) => c + 1);
+    setCardLabels((prev) => {
+      const next: [string | null, string | null] = [...prev];
+      next[otherIdx] = otherCard.trueCharacteristic;
+      return next;
+    });
     setAttrFlash({ idx: otherCard.characteristics.indexOf(text), kind: "ok" });
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
@@ -302,7 +314,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
       {/* Instruction (same block style as test-02-main) */}
       <div style={{ textAlign: "center", marginBottom: 18 }}>
         <div style={{ fontSize: 28, fontWeight: 500, color: "#0f172a", lineHeight: 1.1 }}>
-          Послушай и выбери предмет по признаку
+          Найди
         </div>
       </div>
 
@@ -335,9 +347,6 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
               🔊
             </span>
           </button>
-        </div>
-        <div className="mt-3 text-center text-sm text-gray-500">
-          {stage === "listen" || stage === "pickCard" ? `Это — «${questionCharacteristic}»?` : "А этот?"}
         </div>
       </div>
 
@@ -377,8 +386,10 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
         {task.cards.map((c, iRaw) => {
             const i = iRaw as 0 | 1;
             const st = cardsState[i];
-            const frame =
-              st === "ok"
+            const label = cardLabels[i];
+            const frame = label
+              ? "border-green-500 bg-green-50 ring-2 ring-green-400"
+              : st === "ok"
                 ? "border-green-500 bg-green-50 ring-2 ring-green-400"
                 : st === "bad"
                   ? "border-red-500 bg-red-50 ring-2 ring-red-400"
@@ -393,6 +404,7 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
                 key={c.id}
                 type="button"
                 disabled={disabled}
+                aria-label={c.name}
                 onClick={() => onCardClick(i)}
                 className={[
                   "flex flex-col rounded-2xl border-2 p-3 text-left shadow-sm transition-colors",
@@ -400,8 +412,10 @@ export default function Test30Main({ config, onComplete }: TestComponentProps) {
                   disabled ? "cursor-default" : "cursor-pointer hover:border-indigo-300",
                 ].join(" ")}
               >
-                <CardImage image={c.image} alt={c.name} />
-                <div className="text-center text-base font-bold text-gray-900">{c.name}</div>
+                <CardImage image={c.image} alt="" />
+                {label ? (
+                  <div className="text-center text-base font-bold text-gray-900 md:text-lg">{label}</div>
+                ) : null}
               </button>
             );
           })}

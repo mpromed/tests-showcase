@@ -2,10 +2,11 @@ import { createKod06CommonWordTestComponent } from "../shared/kod06CommonWord";
 import { exercises } from "./exercises-data";
 
 export default createKod06CommonWordTestComponent({
-  title: "Выбрать общее слово (предмет)",
-  subtitle: "Выберите общее слово для трёх слов в колонке",
+  title: "Выберите подходящее слово",
   exercises,
   wordLabelsLayout: "stacked",
+  stackedColumnOrder: "answer-first",
+  stackedConnectorLines: true,
   shellStyle: "test02",
   stackedCardTheme: "dei",
 });

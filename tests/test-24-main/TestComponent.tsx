@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { TestComponentProps } from "../shared/TestInterface";
-import { tasks, type HintLabel, type PhraseCorrect } from "./tasks-data";
+import { tasks, type PhraseCorrect } from "./tasks-data";
 
 type PhraseState = {
   bank: string[];
@@ -27,28 +27,41 @@ function shuffle<T>(items: T[]) {
   return arr;
 }
 
-function keyForHint(hint: HintLabel): keyof PhraseCorrect {
-  switch (hint) {
-    case "Кто?":
-      return "who";
-    case "Что делает?":
-      return "verb";
-    case "Что?":
-      return "object";
-    case "Чем?":
-      return "tool";
-    case "Где?":
-      return "place";
-    case "Кому?":
-      return "whom";
+const HINT_TO_KEYS: Record<string, (keyof PhraseCorrect)[]> = {
+  "Кто?": ["who"],
+  "Что делает?": ["verb"],
+  "Что сделал?": ["verb"],
+  "Что?": ["object"],
+  "Чем?": ["tool"],
+  "Где?": ["place", "where"],
+  "Кому?": ["whom"],
+  "Куда?": ["where_to"],
+  "Из чего?": ["from_what", "tool"],
+  "Какой?": ["what_kind"],
+  "Какая?": ["what_kind"],
+  "Какое?": ["what_kind"],
+  "Какую?": ["what_kind"],
+  "Как?": ["how"],
+  "Когда?": ["when"],
+  "С чем?": ["with_what"],
+  "На что?": ["on_what"],
+};
+
+function valueForHint(correct: PhraseCorrect, hint: string): string {
+  const keys = HINT_TO_KEYS[hint];
+  if (!keys) return "";
+  for (const key of keys) {
+    const v = correct[key];
+    if (v != null && v !== "") return String(v);
   }
+  return "";
 }
 
-function expectedWords(correct: PhraseCorrect, hints: HintLabel[]) {
-  return hints.map((h) => String(correct[keyForHint(h)] ?? ""));
+function expectedWords(correct: PhraseCorrect, hints: string[]) {
+  return hints.map((h) => valueForHint(correct, h));
 }
 
-function createPhraseState(correct: PhraseCorrect, hints: HintLabel[]): PhraseState {
+function createPhraseState(correct: PhraseCorrect, hints: string[]): PhraseState {
   const expected = expectedWords(correct, hints);
   return {
     bank: shuffle(expected),
@@ -62,6 +75,17 @@ function createPhraseState(correct: PhraseCorrect, hints: HintLabel[]): PhraseSt
 function isPhraseCorrect(slots: (string | null)[], expected: string[]) {
   return slots.every((word, idx) => word === expected[idx]);
 }
+
+function formatAssembledPhrase(words: string[]): string {
+  const text = words.filter(Boolean).join(" ").trim();
+  if (!text) return "";
+  const capitalized = text.charAt(0).toLocaleUpperCase("ru-RU") + text.slice(1);
+  return capitalized.endsWith(".") ? capitalized : `${capitalized}.`;
+}
+
+/** Общая высота, шрифт и оформление кнопок слов и слотов. */
+const TILE_BASE =
+  "box-border flex min-h-[48px] items-center justify-center rounded-xl border px-5 py-3 text-[18px] font-medium leading-snug transition-colors duration-150";
 
 export default function Test24Main({ config, onComplete }: TestComponentProps) {
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
@@ -77,7 +101,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
 
   const [phrasesState, setPhrasesState] = useState<PhraseState[]>(() =>
     currentTask
-      ? currentTask.phrases.map((p) => createPhraseState(p.correct, currentTask.hints))
+      ? [createPhraseState(currentTask.phrases[0].correct, currentTask.hints)]
       : [],
   );
 
@@ -89,14 +113,27 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
   useEffect(() => {
     if (!currentTask) return;
     setReadyToProceed(false);
-    setPhrasesState(
-      currentTask.phrases.map((p) => createPhraseState(p.correct, currentTask.hints)),
-    );
+    setPhrasesState([createPhraseState(currentTask.phrases[0].correct, currentTask.hints)]);
   }, [currentTask]);
 
-  const allSolved = useMemo(
-    () => phrasesState.length > 0 && phrasesState.every((p) => p.solved),
+  const activePhraseIndex = useMemo(
+    () => phrasesState.findIndex((p) => !p.solved),
     [phrasesState],
+  );
+
+  const phraseIndicesToShow = useMemo(() => {
+    if (phrasesState.length === 0) return [];
+    const top =
+      activePhraseIndex === -1 ? phrasesState.length - 1 : activePhraseIndex;
+    return Array.from({ length: top + 1 }, (_, i) => top - i);
+  }, [phrasesState.length, activePhraseIndex]);
+
+  const allSolved = useMemo(
+    () =>
+      currentTask != null &&
+      phrasesState.length === currentTask.phrases.length &&
+      phrasesState.every((p) => p.solved),
+    [phrasesState, currentTask],
   );
 
   function finishTest() {
@@ -202,6 +239,12 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
         status: "correct",
         solved: true,
       };
+      const nextPhraseIdx = phraseIndex + 1;
+      if (nextPhraseIdx < currentTask.phrases.length) {
+        next.push(
+          createPhraseState(currentTask.phrases[nextPhraseIdx].correct, currentTask.hints),
+        );
+      }
       setPhrasesState(next);
       setCorrectCount((c) => c + 1);
       return;
@@ -234,9 +277,9 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
   if (!currentTask) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow">
+    <div className="box-border flex h-full min-h-0 flex-col overflow-hidden bg-gray-50 p-4 md:p-8">
+      <div className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col overflow-hidden">
+        <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow md:mb-6">
           <div className="w-full text-xl font-bold text-slate-900">
             {typeof config.seqNum === "number" ? `${config.seqNum}. ` : ""}
             {config.name}
@@ -273,22 +316,18 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
           </div>
         </div>
 
-        <div className="rounded-xl bg-white p-6 shadow md:p-8">
-          <h2 className="text-center text-3xl font-semibold text-slate-800">
-            Составьте фразы
+        <h2 className="shrink-0 text-center text-3xl font-semibold text-slate-800">
+            Составьте фразу
           </h2>
-          <p className="mb-6 mt-1 text-center text-sm text-slate-500">
-            Подсказки: {currentTask.hints.join(" ")}
-          </p>
 
-          <div className="space-y-3">
-            {currentTask.phrases.map((_, phraseIndex) => {
+          <div className="mb-3 mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto md:mb-4">
+            {phraseIndicesToShow.map((phraseIndex) => {
               const phrase = phrasesState[phraseIndex];
               if (!phrase) return null;
-              const expectedText = expectedWords(
-                currentTask.phrases[phraseIndex].correct,
-                currentTask.hints,
-              ).join(" ");
+              const isActive = phraseIndex === activePhraseIndex;
+              const expectedText = formatAssembledPhrase(
+                expectedWords(currentTask.phrases[phraseIndex].correct, currentTask.hints),
+              );
 
               const solved = phrase.solved;
               const error = phrase.status === "error";
@@ -299,27 +338,18 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
                   className={[
                     "rounded-2xl border px-4 py-3 transition-colors duration-200",
                     solved
-                      ? "border-emerald-300 bg-[#d7ece4]"
+                      ? "border-emerald-300 bg-emerald-50"
                       : error
                         ? "border-red-300 bg-red-50"
-                        : "border-gray-200 bg-[#f0f1f4]",
+                        : "border-gray-200 bg-white",
                   ].join(" ")}
                 >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className={[
-                        "w-10 shrink-0 text-center text-[42px] leading-none",
-                        solved ? "text-emerald-600" : "text-gray-300",
-                      ].join(" ")}
-                    >
-                      {phraseIndex + 1}
-                    </div>
-
-                    {solved ? (
-                      <div className="text-[18px] leading-tight text-slate-800">{expectedText}</div>
+                  <div className="flex items-center">
+                    {solved || !isActive ? (
+                      <div className="flex-1 py-1 text-center text-[18px] leading-tight text-slate-800">{expectedText}</div>
                     ) : (
-                      <div className="flex flex-1 flex-wrap items-center gap-2 md:flex-nowrap">
-                        <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex min-w-0 flex-1 flex-col gap-4">
+                        <div className="flex flex-wrap items-center justify-center gap-3">
                           {phrase.bank.map((word, wordIndex) => {
                             const selected = phrase.selectedWordIndex === wordIndex;
                             return (
@@ -327,9 +357,9 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
                                 key={`bank-${phraseIndex}-${wordIndex}-${word}`}
                                 type="button"
                                 onClick={() => handleBankWordClick(phraseIndex, wordIndex)}
-                                disabled={phrase.solved}
+                                disabled={!isActive}
                                 className={[
-                                  "rounded-xl border px-3 py-1.5 text-[18px] leading-none transition-colors duration-150",
+                                  TILE_BASE,
                                   selected
                                     ? "border-sky-500 bg-sky-500 text-white"
                                     : "border-gray-300 bg-[#f6f6f7] text-slate-800 hover:border-sky-400",
@@ -341,24 +371,35 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
                           })}
                         </div>
 
-                        <span className="mx-1 text-2xl text-slate-700">→</span>
-
-                        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-                          {currentTask.hints.map((label, slotIndex) => (
-                            <div key={`slot-${phraseIndex}-${slotIndex}`} className="min-w-[86px]">
-                              <div className="mb-1 text-center text-xs text-slate-500">{label}</div>
-                              <button
-                                type="button"
-                                onClick={() => handleSlotClick(phraseIndex, slotIndex)}
-                                className={[
-                                  "h-11 w-full rounded-xl border bg-[#f3f4f6] px-2 text-[18px] font-medium leading-none text-slate-700",
-                                  phrase.slots[slotIndex] ? "border-gray-300" : "border-gray-300",
-                                ].join(" ")}
-                              >
-                                {phrase.slots[slotIndex] ?? "-"}
-                              </button>
-                            </div>
-                          ))}
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                          {currentTask.hints.map((label, slotIndex) => {
+                            const filled = phrase.slots[slotIndex];
+                            const hasWord = Boolean(filled);
+                            return (
+                              <div key={`slot-${phraseIndex}-${slotIndex}`} className="min-w-[86px]">
+                                <button
+                                  type="button"
+                                  onClick={() => handleSlotClick(phraseIndex, slotIndex)}
+                                  disabled={!isActive}
+                                  className={[
+                                    "box-border min-h-[62px] w-full min-w-0 rounded-xl !border-2 px-2 py-2 text-center transition-colors",
+                                    error
+                                      ? "!border-solid !border-red-400 bg-red-50"
+                                      : hasWord
+                                        ? "!border-solid !border-slate-400 bg-white hover:!border-indigo-400"
+                                        : "!border-dashed !border-slate-300 bg-gray-50 hover:!border-indigo-400",
+                                  ].join(" ")}
+                                >
+                                  <div className="text-[10px] font-semibold leading-tight text-gray-400">
+                                    {label}
+                                  </div>
+                                  <div className="text-sm font-bold leading-tight text-gray-900">
+                                    {filled ?? "—"}
+                                  </div>
+                                </button>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     )}
@@ -369,7 +410,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
           </div>
 
           {readyToProceed && !isLastTask && (
-            <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <div className="shrink-0" style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
               <button
                 type="button"
                 onClick={handleNextTask}
@@ -394,7 +435,7 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
           )}
 
           {readyToProceed && isLastTask && (
-            <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <div className="shrink-0" style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
               <button
                 type="button"
                 onClick={finishTest}
@@ -417,7 +458,6 @@ export default function Test24Main({ config, onComplete }: TestComponentProps) {
               </button>
             </div>
           )}
-        </div>
       </div>
     </div>
   );
