@@ -1,0 +1,9 @@
+{
+  "id": "test-70-main",
+  "seqNum": 64,
+  "category": "1.8",
+  "estimatedTime": 300,
+  "difficulty": "medium",
+  "name": "Заменить букву",
+  "description": "Замените букву на другую из банка, чтобы получилось новое слово."
+}

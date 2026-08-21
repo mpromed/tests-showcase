@@ -1,0 +1,709 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "phrases": [
+        {
+          "phrase": "В колодец упало ",
+          "letters": "редов",
+          "correctWord": "ведро"
+        },
+        {
+          "phrase": "Разыгралась сильная ",
+          "letters": "упагр",
+          "correctWord": "пурга"
+        },
+        {
+          "phrase": "Ягнёнок отбился от ",
+          "letters": "саадт",
+          "correctWord": "стада"
+        },
+        {
+          "phrase": "С неба падали капли ",
+          "letters": "ожддя",
+          "correctWord": "дождя"
+        },
+        {
+          "phrase": "Начальник сообщил об ",
+          "letters": "ухдое",
+          "correctWord": "уходе"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "phrases": [
+        {
+          "phrase": "Дует северо – восточный ",
+          "letters": "евтер",
+          "correctWord": "ветер"
+        },
+        {
+          "phrase": "Построена новая ",
+          "letters": "кшола",
+          "correctWord": "школа"
+        },
+        {
+          "phrase": "Девочка сидит на ",
+          "letters": "келав",
+          "correctWord": "лавке"
+        },
+        {
+          "phrase": "Собака лает на ",
+          "letters": "гкула",
+          "correctWord": "галку"
+        },
+        {
+          "phrase": "Весной на деревьях распускаются ",
+          "letters": "чикоп",
+          "correctWord": "почки"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "phrases": [
+        {
+          "phrase": "На лугу косят ",
+          "letters": "руват",
+          "correctWord": "траву"
+        },
+        {
+          "phrase": "Мальчик ест ",
+          "letters": "уулкб",
+          "correctWord": "булку"
+        },
+        {
+          "phrase": "Ложится на поле ",
+          "letters": "маутн",
+          "correctWord": "туман"
+        },
+        {
+          "phrase": "Туристы пошли в ",
+          "letters": "хоодп",
+          "correctWord": "поход"
+        },
+        {
+          "phrase": "Во Франции есть средневековый ",
+          "letters": "зкмао",
+          "correctWord": "замок"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "phrases": [
+        {
+          "phrase": "Над кроватью шёлковый ",
+          "letters": "гплоо",
+          "correctWord": "полог"
+        },
+        {
+          "phrase": "В клетке сидит певчий ",
+          "letters": "екран",
+          "correctWord": "кенар"
+        },
+        {
+          "phrase": "У школьника за спиной ",
+          "letters": "црена",
+          "correctWord": "ранец"
+        },
+        {
+          "phrase": "У слона длинный ",
+          "letters": "тохоб",
+          "correctWord": "хобот"
+        },
+        {
+          "phrase": "Кости головы – это ",
+          "letters": "пчере",
+          "correctWord": "череп"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "phrases": [
+        {
+          "phrase": "На облучке сидит ",
+          "letters": "руечк",
+          "correctWord": "кучер"
+        },
+        {
+          "phrase": "Чтобы подмести пол, нужен ",
+          "letters": "кинев",
+          "correctWord": "веник"
+        },
+        {
+          "phrase": "Я порезал указательный ",
+          "letters": "целап",
+          "correctWord": "палец"
+        },
+        {
+          "phrase": "У олимпийца в руках ",
+          "letters": "екфла",
+          "correctWord": "факел"
+        },
+        {
+          "phrase": "У реки высокий ",
+          "letters": "ебгер",
+          "correctWord": "берег"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "phrases": [
+        {
+          "phrase": "Закинул старик в реку ",
+          "letters": "еновд",
+          "correctWord": "невод"
+        },
+        {
+          "phrase": "Саратов – это ",
+          "letters": "дгоор",
+          "correctWord": "город"
+        },
+        {
+          "phrase": "Девочка сплела из цветов ",
+          "letters": "екнво",
+          "correctWord": "венок"
+        },
+        {
+          "phrase": "Я подарил девушке красивый ",
+          "letters": "беутк",
+          "correctWord": "букет"
+        },
+        {
+          "phrase": "Белый хлеб называется ",
+          "letters": "тоабн",
+          "correctWord": "батон"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "phrases": [
+        {
+          "phrase": "У десантника на голове ",
+          "letters": "еребт",
+          "correctWord": "берет"
+        },
+        {
+          "phrase": "На двери висит амбарный ",
+          "letters": "кмазо",
+          "correctWord": "замок"
+        },
+        {
+          "phrase": "В лесу живёт свирепый ",
+          "letters": "кнааб",
+          "correctWord": "кабан"
+        },
+        {
+          "phrase": "Мартышка ест сладкий ",
+          "letters": "набна",
+          "correctWord": "банан"
+        },
+        {
+          "phrase": "Большая ящерица называется ",
+          "letters": "рвнаа",
+          "correctWord": "варан"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "phrases": [
+        {
+          "phrase": "На новые ворота уставился ",
+          "letters": "арбан",
+          "correctWord": "баран"
+        },
+        {
+          "phrase": "Около дома зелёный ",
+          "letters": "наозг",
+          "correctWord": "газон"
+        },
+        {
+          "phrase": "В саду висит плетёный ",
+          "letters": "мгака",
+          "correctWord": "гамак"
+        },
+        {
+          "phrase": "Осенью бывает густой ",
+          "letters": "утнам",
+          "correctWord": "туман"
+        },
+        {
+          "phrase": "У сторожа старое ",
+          "letters": "жёруь",
+          "correctWord": "ружьё"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "phrases": [
+        {
+          "phrase": "В городе работает кирпичный ",
+          "letters": "давзо",
+          "correctWord": "завод"
+        },
+        {
+          "phrase": "Вещи сложили в деревянный ",
+          "letters": "даомк",
+          "correctWord": "комод"
+        },
+        {
+          "phrase": "На полу лежит персидский ",
+          "letters": "рёкво",
+          "correctWord": "ковёр"
+        },
+        {
+          "phrase": "В чай положили кислый ",
+          "letters": "иломн",
+          "correctWord": "лимон"
+        },
+        {
+          "phrase": "На Красной Площади проходит военный ",
+          "letters": "дарап",
+          "correctWord": "парад"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "phrases": [
+        {
+          "phrase": "Громко кукарекает ",
+          "letters": "ехупт",
+          "correctWord": "петух"
+        },
+        {
+          "phrase": "Хозяйка испекла грибной ",
+          "letters": "ирпог",
+          "correctWord": "пирог"
+        },
+        {
+          "phrase": "У доктора белый ",
+          "letters": "тхлаа",
+          "correctWord": "халат"
+        },
+        {
+          "phrase": "Дети построили в лесу ",
+          "letters": "шшала",
+          "correctWord": "шалаш"
+        },
+        {
+          "phrase": "Самолётом управляет ",
+          "letters": "топил",
+          "correctWord": "пилот"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "phrases": [
+        {
+          "phrase": "На цепочке золотой ",
+          "letters": "уколн",
+          "correctWord": "кулон"
+        },
+        {
+          "phrase": "У боксёра большой ",
+          "letters": "лкуак",
+          "correctWord": "кулак"
+        },
+        {
+          "phrase": "Контролёр проверяет проездной ",
+          "letters": "етлиб",
+          "correctWord": "билет"
+        },
+        {
+          "phrase": "В коляске лежит ",
+          "letters": "шамлы",
+          "correctWord": "малыш"
+        },
+        {
+          "phrase": "Я пошёл на экскурсию в ",
+          "letters": "умейз",
+          "correctWord": "музей"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "phrases": [
+        {
+          "phrase": "На корабле служит ",
+          "letters": "кямро",
+          "correctWord": "моряк"
+        },
+        {
+          "phrase": "Я купил пшеничный ",
+          "letters": "абонт",
+          "correctWord": "батон"
+        },
+        {
+          "phrase": "У сторожа тёплый ",
+          "letters": "упутл",
+          "correctWord": "тулуп"
+        },
+        {
+          "phrase": "В Африке живёт длинношеей ",
+          "letters": "иржфа",
+          "correctWord": "жираф"
+        },
+        {
+          "phrase": "Старые вещи отнесли в ",
+          "letters": "асйар",
+          "correctWord": "сарай"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "phrases": [
+        {
+          "phrase": "В зоопарке есть ",
+          "letters": "жриаф",
+          "correctWord": "жираф"
+        },
+        {
+          "phrase": "У купца алый ",
+          "letters": "ушкак",
+          "correctWord": "кушак"
+        },
+        {
+          "phrase": "У дома красивый ",
+          "letters": "дфаса",
+          "correctWord": "фасад"
+        },
+        {
+          "phrase": "Чтобы есть суп, нужна ",
+          "letters": "клжоа",
+          "correctWord": "ложка"
+        },
+        {
+          "phrase": "На диване мяукает ",
+          "letters": "шкаок",
+          "correctWord": "кошка"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "phrases": [
+        {
+          "phrase": "В полдень стреляет ",
+          "letters": "упакш",
+          "correctWord": "пушка"
+        },
+        {
+          "phrase": "В серванте стоит хрустальная ",
+          "letters": "юракм",
+          "correctWord": "рюмка"
+        },
+        {
+          "phrase": "На стене висит книжная ",
+          "letters": "опакл",
+          "correctWord": "полка"
+        },
+        {
+          "phrase": "У крестьянина на ногах ",
+          "letters": "апилт",
+          "correctWord": "лапти"
+        },
+        {
+          "phrase": "У собаки деревянная ",
+          "letters": "укабд",
+          "correctWord": "будка"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "phrases": [
+        {
+          "phrase": "У охотника собака - ",
+          "letters": "аксат",
+          "correctWord": "такса"
+        },
+        {
+          "phrase": "Женщина купила модельные ",
+          "letters": "уифлт",
+          "correctWord": "туфли"
+        },
+        {
+          "phrase": "У девочки красивая ",
+          "letters": "уалкк",
+          "correctWord": "кукла"
+        },
+        {
+          "phrase": "У гимнастки длинная ",
+          "letters": "елтан",
+          "correctWord": "лента"
+        },
+        {
+          "phrase": "На окне стоит трёхлитровая ",
+          "letters": "аканб",
+          "correctWord": "банка"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "phrases": [
+        {
+          "phrase": "На карнавале нужна ",
+          "letters": "скама",
+          "correctWord": "маска"
+        },
+        {
+          "phrase": "В холода нужна тёплая ",
+          "letters": "октаф",
+          "correctWord": "кофта"
+        },
+        {
+          "phrase": "В дупле живёт рыжая ",
+          "letters": "еакбл",
+          "correctWord": "белка"
+        },
+        {
+          "phrase": "На стене висит географическая ",
+          "letters": "акатр",
+          "correctWord": "карта"
+        },
+        {
+          "phrase": "Женщина вяжет ",
+          "letters": "ичулк",
+          "correctWord": "чулки"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "phrases": [
+        {
+          "phrase": "Старушка собрала ",
+          "letters": "еузолк",
+          "correctWord": "узелок"
+        },
+        {
+          "phrase": "Полосатая лошадка называется ",
+          "letters": "езраб",
+          "correctWord": "зебра"
+        },
+        {
+          "phrase": "У строителя на голове ",
+          "letters": "ксаак",
+          "correctWord": "каска"
+        },
+        {
+          "phrase": "У казака в руках острая ",
+          "letters": "шакаш",
+          "correctWord": "шашка"
+        },
+        {
+          "phrase": "Я играю в ",
+          "letters": "киашш",
+          "correctWord": "шашки"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "phrases": [
+        {
+          "phrase": "Под деревом стоит деревянная ",
+          "letters": "вкала",
+          "correctWord": "лавка"
+        },
+        {
+          "phrase": "На удочке оборвалась ",
+          "letters": "есакл",
+          "correctWord": "леска"
+        },
+        {
+          "phrase": "В ванне лежит зубная ",
+          "letters": "апсат",
+          "correctWord": "паста"
+        },
+        {
+          "phrase": "В избе русская ",
+          "letters": "екпач",
+          "correctWord": "печка"
+        },
+        {
+          "phrase": "У меня есть маленькая ",
+          "letters": "оакдч",
+          "correctWord": "дочка"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "phrases": [
+        {
+          "phrase": "Наша планета – ",
+          "letters": "язлме",
+          "correctWord": "земля"
+        },
+        {
+          "phrase": "Вокруг дома высокий ",
+          "letters": "розба",
+          "correctWord": "забор"
+        },
+        {
+          "phrase": "У хозяйки большая ",
+          "letters": "умакс",
+          "correctWord": "сумка"
+        },
+        {
+          "phrase": "Скоро наступит ",
+          "letters": "аенвс",
+          "correctWord": "весна"
+        },
+        {
+          "phrase": "Его заперли в ",
+          "letters": "нлчау",
+          "correctWord": "чулан"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "phrases": [
+        {
+          "phrase": "Машины едут по ",
+          "letters": "ешосс",
+          "correctWord": "шоссе"
+        },
+        {
+          "phrase": "Хозяйка месит ",
+          "letters": "остте",
+          "correctWord": "тесто"
+        },
+        {
+          "phrase": "Танцоры одели ",
+          "letters": "кчиеш",
+          "correctWord": "чешки"
+        },
+        {
+          "phrase": "У двери сломана ",
+          "letters": "акучр",
+          "correctWord": "ручка"
+        },
+        {
+          "phrase": "В ворота заброшена ",
+          "letters": "ашабй",
+          "correctWord": "шайба"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "phrases": [
+        {
+          "phrase": "Над морем летает ",
+          "letters": "акчйа",
+          "correctWord": "чайка"
+        },
+        {
+          "phrase": "В конце предложения стоит ",
+          "letters": "акчот",
+          "correctWord": "точка"
+        },
+        {
+          "phrase": "Для бассейна необходима ",
+          "letters": "акпаш",
+          "correctWord": "шапка"
+        },
+        {
+          "phrase": "24 часа – это ",
+          "letters": "уткси",
+          "correctWord": "сутки"
+        },
+        {
+          "phrase": "У бычка растут ",
+          "letters": "жкори",
+          "correctWord": "рожки"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "phrases": [
+        {
+          "phrase": "Для стихов нужна ",
+          "letters": "марфи",
+          "correctWord": "рифма"
+        },
+        {
+          "phrase": "В алфавите Я последняя ",
+          "letters": "уаквб",
+          "correctWord": "буква"
+        },
+        {
+          "phrase": "На площадке натянута ",
+          "letters": "текса",
+          "correctWord": "сетка"
+        },
+        {
+          "phrase": "Женщина носит ",
+          "letters": "фуилт",
+          "correctWord": "туфли"
+        },
+        {
+          "phrase": "На яхте алый ",
+          "letters": "сапур",
+          "correctWord": "парус"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "phrases": [
+        {
+          "phrase": "У дровосека острый ",
+          "letters": "ротоп",
+          "correctWord": "топор"
+        },
+        {
+          "phrase": "Арию исполняет ",
+          "letters": "цепве",
+          "correctWord": "певец"
+        },
+        {
+          "phrase": "На дереве сухая ",
+          "letters": "евакт",
+          "correctWord": "ветка"
+        },
+        {
+          "phrase": "Необходимо сделать ",
+          "letters": "ывбро",
+          "correctWord": "выбор"
+        },
+        {
+          "phrase": "На дереве видно ",
+          "letters": "упдол",
+          "correctWord": "дупло"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "phrases": [
+        {
+          "phrase": "На столе стоит чайная ",
+          "letters": "чкаша",
+          "correctWord": "чашка"
+        },
+        {
+          "phrase": "Маг показывает ",
+          "letters": "фсуок",
+          "correctWord": "фокус"
+        }
+      ]
+    }
+  ]
+}

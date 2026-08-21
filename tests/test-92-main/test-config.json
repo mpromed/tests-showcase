@@ -1,0 +1,9 @@
+{
+  "id": "test-92-main",
+  "seqNum": 86,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Соотнести часы",
+  "description": "Выберите аналоговые часы, которые показывают то же время, что и цифровой образец."
+}

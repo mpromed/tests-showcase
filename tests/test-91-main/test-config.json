@@ -1,0 +1,9 @@
+{
+  "id": "test-91-main",
+  "seqNum": 85,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Собрать картинку",
+  "description": "Соберите разрезанное изображение, меняя кусочки местами."
+}

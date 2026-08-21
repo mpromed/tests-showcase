@@ -1,0 +1,9 @@
+{
+  "id": "test-98-main",
+  "seqNum": 92,
+  "category": "1.8",
+  "estimatedTime": 300,
+  "difficulty": "medium",
+  "name": "Числа от 1 до 25",
+  "description": "Найдите числа от 1 до 25 в таблице как можно быстрее."
+}

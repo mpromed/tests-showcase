@@ -1,0 +1,9 @@
+{
+  "id": "test-94-main",
+  "seqNum": 88,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Сортировка",
+  "description": "Разделите слова по группам: буква в начале, в середине или в конце."
+}

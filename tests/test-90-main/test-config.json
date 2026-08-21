@@ -1,0 +1,9 @@
+{
+  "id": "test-90-main",
+  "seqNum": 84,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Составьте фразу по вопросам",
+  "description": "Составьте фразу из слов по вопросам: кто, что делает, что."
+}

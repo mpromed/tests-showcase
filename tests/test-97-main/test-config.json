@@ -1,0 +1,9 @@
+{
+  "id": "test-97-main",
+  "seqNum": 91,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Часы  задачи",
+  "description": "Прочитайте задачу и выберите циферблат с правильным временем."
+}

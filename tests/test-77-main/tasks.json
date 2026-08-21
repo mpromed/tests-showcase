@@ -1,0 +1,184 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "words": [
+        {"word": "бал", "audio": "1_1.mp3"},
+        {"word": "вес", "audio": "1_2.mp3"},
+        {"word": "дуб", "audio": "1_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "бег"},
+        {"word": "душ"}
+      ]
+    },
+    {
+      "id": 2,
+      "words": [
+        {"word": "бас", "audio": "2_1.mp3"},
+        {"word": "газ", "audio": "2_2.mp3"},
+        {"word": "зуб", "audio": "2_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "бок"},
+        {"word": "дым"}
+      ]
+    },
+    {
+      "id": 3,
+      "words": [
+        {"word": "бык", "audio": "3_1.mp3"},
+        {"word": "жар", "audio": "3_2.mp3"},
+        {"word": "кит", "audio": "3_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "год"},
+        {"word": "лев"}
+      ]
+    },
+    {
+      "id": 4,
+      "words": [
+        {"word": "вид", "audio": "4_1.mp3"},
+        {"word": "дед", "audio": "4_2.mp3"},
+        {"word": "ком", "audio": "4_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "кот"},
+        {"word": "лес"}
+      ]
+    },
+    {
+      "id": 5,
+      "words": [
+        {"word": "воз", "audio": "5_1.mp3"},
+        {"word": "дог", "audio": "5_2.mp3"},
+        {"word": "лёд", "audio": "5_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "лай"},
+        {"word": "лом"}
+      ]
+    },
+    {
+      "id": 6,
+      "words": [
+        {"word": "дом", "audio": "6_1.mp3"},
+        {"word": "жук", "audio": "6_2.mp3"},
+        {"word": "лоб", "audio": "6_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "лук"},
+        {"word": "мак"}
+      ]
+    },
+    {
+      "id": 7,
+      "words": [
+        {"word": "зал", "audio": "7_1.mp3"},
+        {"word": "лак", "audio": "7_2.mp3"},
+        {"word": "мел", "audio": "7_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "мох"},
+        {"word": "пёс"}
+      ]
+    },
+    {
+      "id": 8,
+      "words": [
+        {"word": "лещ", "audio": "8_1.mp3"},
+        {"word": "мех", "audio": "8_2.mp3"},
+        {"word": "нож", "audio": "8_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "муж"},
+        {"word": "ров"}
+      ]
+    },
+    {
+      "id": 9,
+      "words": [
+        {"word": "луг", "audio": "9_1.mp3"},
+        {"word": "меч", "audio": "9_2.mp3"},
+        {"word": "нос", "audio": "9_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "мяч"},
+        {"word": "рис"}
+      ]
+    },
+    {
+      "id": 10,
+      "words": [
+        {"word": "луч", "audio": "10_1.mp3"},
+        {"word": "мёд", "audio": "10_2.mp3"},
+        {"word": "пар", "audio": "10_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "пух"},
+        {"word": "рог"}
+      ]
+    },
+    {
+      "id": 11,
+      "words": [
+        {"word": "люк", "audio": "11_1.mp3"},
+        {"word": "мир", "audio": "11_2.mp3"},
+        {"word": "рак", "audio": "11_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "рот"},
+        {"word": "сок"}
+      ]
+    },
+    {
+      "id": 12,
+      "words": [
+        {"word": "пол", "audio": "12_1.mp3"},
+        {"word": "рой", "audio": "12_2.mp3"},
+        {"word": "сад", "audio": "12_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "суд"},
+        {"word": "хор"}
+      ]
+    },
+    {
+      "id": 13,
+      "words": [
+        {"word": "ряд", "audio": "13_1.mp3"},
+        {"word": "сом", "audio": "13_2.mp3"},
+        {"word": "таз", "audio": "13_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "сын"},
+        {"word": "шум"}
+      ]
+    },
+    {
+      "id": 14,
+      "words": [
+        {"word": "сон", "audio": "14_1.mp3"},
+        {"word": "чай", "audio": "14_2.mp3"},
+        {"word": "шар", "audio": "14_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "суп"},
+        {"word": "чиж"}
+      ]
+    },
+    {
+      "id": 15,
+      "words": [
+        {"word": "сук", "audio": "15_1.mp3"},
+        {"word": "шаг", "audio": "15_2.mp3"},
+        {"word": "ход", "audio": "15_3.mp3"}
+      ],
+      "extraWords": [
+        {"word": "щит"},
+        {"word": "час"}
+      ]
+    }
+  ]
+}

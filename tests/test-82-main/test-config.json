@@ -1,0 +1,9 @@
+{
+  "id": "test-82-main",
+  "seqNum": 76,
+  "category": "1.8",
+  "estimatedTime": 300,
+  "difficulty": "medium",
+  "name": "Найдите все изображения",
+  "description": "Найдите на поле все указанные изображения."
+}

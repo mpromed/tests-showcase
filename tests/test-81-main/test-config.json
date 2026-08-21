@@ -1,0 +1,9 @@
+{
+  "id": "test-81-main",
+  "seqNum": 75,
+  "category": "1.8",
+  "estimatedTime": 300,
+  "difficulty": "medium",
+  "name": "Найдите все изображения цветное",
+  "description": "Найдите на поле все указанные изображения."
+}

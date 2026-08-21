@@ -1,0 +1,383 @@
+[
+  {
+    "id": 1,
+    "words": [
+      { "id": 1, "word": "сын", "audio": "1_1.mp3" },
+      { "id": 2, "word": "сан", "audio": "1_2.mp3" },
+      { "id": 3, "word": "сон", "audio": "1_3.mp3" }
+    ]
+  },
+  {
+    "id": 2,
+    "words": [
+      { "id": 1, "word": "рим", "audio": "2_1.mp3" },
+      { "id": 2, "word": "риф", "audio": "2_2.mp3" },
+      { "id": 3, "word": "рис", "audio": "2_3.mp3" }
+    ]
+  },
+  {
+    "id": 3,
+    "words": [
+      { "id": 1, "word": "палка", "audio": "3_1.mp3" },
+      { "id": 2, "word": "пилка", "audio": "3_2.mp3" },
+      { "id": 3, "word": "полка", "audio": "3_3.mp3" }
+    ]
+  },
+  {
+    "id": 4,
+    "words": [
+      { "id": 1, "word": "дом", "audio": "4_1.mp3" },
+      { "id": 2, "word": "дым", "audio": "4_2.mp3" },
+      { "id": 3, "word": "дам", "audio": "4_3.mp3" }
+    ]
+  },
+  {
+    "id": 5,
+    "words": [
+      { "id": 1, "word": "печка", "audio": "5_1.mp3" },
+      { "id": 2, "word": "речка", "audio": "5_2.mp3" },
+      { "id": 3, "word": "сечка", "audio": "5_3.mp3" }
+    ]
+  },
+  {
+    "id": 6,
+    "words": [
+      { "id": 1, "word": "мох", "audio": "6_1.mp3" },
+      { "id": 2, "word": "мех", "audio": "6_2.mp3" },
+      { "id": 3, "word": "мах", "audio": "6_3.mp3" }
+    ]
+  },
+  {
+    "id": 7,
+    "words": [
+      { "id": 1, "word": "поза", "audio": "7_1.mp3" },
+      { "id": 2, "word": "доза", "audio": "7_2.mp3" },
+      { "id": 3, "word": "роза", "audio": "7_3.mp3" }
+    ]
+  },
+  {
+    "id": 8,
+    "words": [
+      { "id": 1, "word": "сопка", "audio": "8_1.mp3" },
+      { "id": 2, "word": "копка", "audio": "8_2.mp3" },
+      { "id": 3, "word": "топка", "audio": "8_3.mp3" }
+    ]
+  },
+  {
+    "id": 9,
+    "words": [
+      { "id": 1, "word": "даль", "audio": "9_1.mp3" },
+      { "id": 2, "word": "дань", "audio": "9_2.mp3" },
+      { "id": 3, "word": "дар", "audio": "9_3.mp3" }
+    ]
+  },
+  {
+    "id": 10,
+    "words": [
+      { "id": 1, "word": "точка", "audio": "10_1.mp3" },
+      { "id": 2, "word": "тачка", "audio": "10_2.mp3" },
+      { "id": 3, "word": "тучка", "audio": "10_3.mp3" }
+    ]
+  },
+  {
+    "id": 11,
+    "words": [
+      { "id": 1, "word": "пилка", "audio": "11_1.mp3" },
+      { "id": 2, "word": "палка", "audio": "11_2.mp3" },
+      { "id": 3, "word": "полка", "audio": "11_3.mp3" }
+    ]
+  },
+  {
+    "id": 12,
+    "words": [
+      { "id": 1, "word": "коса", "audio": "12_1.mp3" },
+      { "id": 2, "word": "коза", "audio": "12_2.mp3" },
+      { "id": 3, "word": "кора", "audio": "12_3.mp3" }
+    ]
+  },
+  {
+    "id": 13,
+    "words": [
+      { "id": 1, "word": "дата", "audio": "13_1.mp3" },
+      { "id": 2, "word": "вата", "audio": "13_2.mp3" },
+      { "id": 3, "word": "ната", "audio": "13_3.mp3" }
+    ]
+  },
+  {
+    "id": 14,
+    "words": [
+      { "id": 1, "word": "пилы", "audio": "14_1.mp3" },
+      { "id": 2, "word": "вилы", "audio": "14_2.mp3" },
+      { "id": 3, "word": "силы", "audio": "14_3.mp3" }
+    ]
+  },
+  {
+    "id": 15,
+    "words": [
+      { "id": 1, "word": "почта", "audio": "15_1.mp3" },
+      { "id": 2, "word": "почва", "audio": "15_2.mp3" },
+      { "id": 3, "word": "почка", "audio": "15_3.mp3" }
+    ]
+  },
+  {
+    "id": 16,
+    "words": [
+      { "id": 1, "word": "ток", "audio": "16_1.mp3" },
+      { "id": 2, "word": "тик", "audio": "16_2.mp3" },
+      { "id": 3, "word": "тук", "audio": "16_3.mp3" },
+      { "id": 4, "word": "так", "audio": "16_4.mp3" }
+    ]
+  },
+  {
+    "id": 17,
+    "words": [
+      { "id": 1, "word": "качка", "audio": "17_1.mp3" },
+      { "id": 2, "word": "кочка", "audio": "17_2.mp3" },
+      { "id": 3, "word": "кучка", "audio": "17_3.mp3" },
+      { "id": 4, "word": "кичка", "audio": "17_4.mp3" }
+    ]
+  },
+  {
+    "id": 18,
+    "words": [
+      { "id": 1, "word": "мат", "audio": "18_1.mp3" },
+      { "id": 2, "word": "мот", "audio": "18_2.mp3" },
+      { "id": 3, "word": "моль", "audio": "18_3.mp3" },
+      { "id": 4, "word": "мот", "audio": "18_4.mp3" }
+    ]
+  },
+  {
+    "id": 19,
+    "words": [
+      { "id": 1, "word": "бак", "audio": "19_1.mp3" },
+      { "id": 2, "word": "бок", "audio": "19_2.mp3" },
+      { "id": 3, "word": "бук", "audio": "19_3.mp3" },
+      { "id": 4, "word": "бык", "audio": "19_4.mp3" }
+    ]
+  },
+  {
+    "id": 20,
+    "words": [
+      { "id": 1, "word": "пул", "audio": "20_1.mp3" },
+      { "id": 2, "word": "пух", "audio": "20_2.mp3" },
+      { "id": 3, "word": "путь", "audio": "20_3.mp3" },
+      { "id": 4, "word": "пуд", "audio": "20_4.mp3" }
+    ]
+  },
+  {
+    "id": 21,
+    "words": [
+      { "id": 1, "word": "сам", "audio": "21_1.mp3" },
+      { "id": 2, "word": "сад", "audio": "21_2.mp3" },
+      { "id": 3, "word": "сак", "audio": "21_3.mp3" },
+      { "id": 4, "word": "сан", "audio": "21_4.mp3" }
+    ]
+  },
+  {
+    "id": 22,
+    "words": [
+      { "id": 1, "word": "муж", "audio": "22_1.mp3" },
+      { "id": 2, "word": "мул", "audio": "22_2.mp3" },
+      { "id": 3, "word": "муть", "audio": "22_3.mp3" },
+      { "id": 4, "word": "мур", "audio": "22_4.mp3" }
+    ]
+  },
+  {
+    "id": 23,
+    "words": [
+      { "id": 1, "word": "бак", "audio": "23_1.mp3" },
+      { "id": 2, "word": "бар", "audio": "23_2.mp3" },
+      { "id": 3, "word": "бад", "audio": "23_3.mp3" },
+      { "id": 4, "word": "бас", "audio": "23_4.mp3" }
+    ]
+  },
+  {
+    "id": 24,
+    "words": [
+      { "id": 1, "word": "дон", "audio": "24_1.mp3" },
+      { "id": 2, "word": "дом", "audio": "24_2.mp3" },
+      { "id": 3, "word": "дочь", "audio": "24_3.mp3" },
+      { "id": 4, "word": "док", "audio": "24_4.mp3" }
+    ]
+  },
+  {
+    "id": 25,
+    "words": [
+      { "id": 1, "word": "майка", "audio": "25_1.mp3" },
+      { "id": 2, "word": "маска", "audio": "25_2.mp3" },
+      { "id": 3, "word": "марка", "audio": "25_3.mp3" },
+      { "id": 4, "word": "манка", "audio": "25_4.mp3" }
+    ]
+  },
+  {
+    "id": 26,
+    "words": [
+      { "id": 1, "word": "шапка", "audio": "26_1.mp3" },
+      { "id": 2, "word": "шайка", "audio": "26_2.mp3" },
+      { "id": 3, "word": "шашка", "audio": "26_3.mp3" },
+      { "id": 4, "word": "шавка", "audio": "26_4.mp3" }
+    ]
+  },
+  {
+    "id": 27,
+    "words": [
+      { "id": 1, "word": "кучка", "audio": "27_1.mp3" },
+      { "id": 2, "word": "тучка", "audio": "27_2.mp3" },
+      { "id": 3, "word": "ручка", "audio": "27_3.mp3" },
+      { "id": 4, "word": "щучка", "audio": "27_4.mp3" }
+    ]
+  },
+  {
+    "id": 28,
+    "words": [
+      { "id": 1, "word": "шар", "audio": "28_1.mp3" },
+      { "id": 2, "word": "шаль", "audio": "28_2.mp3" },
+      { "id": 3, "word": "шаг", "audio": "28_3.mp3" },
+      { "id": 4, "word": "шах", "audio": "28_4.mp3" }
+    ]
+  },
+  {
+    "id": 29,
+    "words": [
+      { "id": 1, "word": "чай", "audio": "29_1.mp3" },
+      { "id": 2, "word": "чан", "audio": "29_2.mp3" },
+      { "id": 3, "word": "час", "audio": "29_3.mp3" },
+      { "id": 4, "word": "чад", "audio": "29_4.mp3" }
+    ]
+  },
+  {
+    "id": 30,
+    "words": [
+      { "id": 1, "word": "шапка", "audio": "30_1.mp3" },
+      { "id": 2, "word": "шайка", "audio": "30_2.mp3" },
+      { "id": 3, "word": "шашка", "audio": "30_3.mp3" },
+      { "id": 4, "word": "шавка", "audio": "30_4.mp3" }
+    ]
+  },
+  {
+    "id": 31,
+    "words": [
+      { "id": 1, "word": "пол", "audio": "31_1.mp3" },
+      { "id": 2, "word": "пил", "audio": "31_2.mp3" },
+      { "id": 3, "word": "пул", "audio": "31_3.mp3" },
+      { "id": 4, "word": "пел", "audio": "31_4.mp3" },
+      { "id": 5, "word": "пал", "audio": "31_5.mp3" }
+    ]
+  },
+  {
+    "id": 32,
+    "words": [
+      { "id": 1, "word": "сын", "audio": "32_1.mp3" },
+      { "id": 2, "word": "сыр", "audio": "32_2.mp3" },
+      { "id": 3, "word": "сыч", "audio": "32_3.mp3" },
+      { "id": 4, "word": "сыпь", "audio": "32_4.mp3" },
+      { "id": 5, "word": "сыт", "audio": "32_5.mp3" }
+    ]
+  },
+  {
+    "id": 33,
+    "words": [
+      { "id": 1, "word": "сок", "audio": "33_1.mp3" },
+      { "id": 2, "word": "ток", "audio": "33_2.mp3" },
+      { "id": 3, "word": "рок", "audio": "33_3.mp3" },
+      { "id": 4, "word": "кок", "audio": "33_4.mp3" },
+      { "id": 5, "word": "бок", "audio": "33_5.mp3" }
+    ]
+  },
+  {
+    "id": 34,
+    "words": [
+      { "id": 1, "word": "пень", "audio": "34_1.mp3" },
+      { "id": 2, "word": "лень", "audio": "34_2.mp3" },
+      { "id": 3, "word": "тень", "audio": "34_3.mp3" },
+      { "id": 4, "word": "сень", "audio": "34_4.mp3" },
+      { "id": 5, "word": "тень", "audio": "34_5.mp3" }
+    ]
+  },
+  {
+    "id": 35,
+    "words": [
+      { "id": 1, "word": "рой", "audio": "35_1.mp3" },
+      { "id": 2, "word": "род", "audio": "35_2.mp3" },
+      { "id": 3, "word": "рок", "audio": "35_3.mp3" },
+      { "id": 4, "word": "ром", "audio": "35_4.mp3" },
+      { "id": 5, "word": "роль", "audio": "35_5.mp3" }
+    ]
+  },
+  {
+    "id": 36,
+    "words": [
+      { "id": 1, "word": "мил", "audio": "36_1.mp3" },
+      { "id": 2, "word": "миф", "audio": "36_2.mp3" },
+      { "id": 3, "word": "мир", "audio": "36_3.mp3" },
+      { "id": 4, "word": "миг", "audio": "36_4.mp3" },
+      { "id": 5, "word": "мисс", "audio": "36_5.mp3" }
+    ]
+  },
+  {
+    "id": 37,
+    "words": [
+      { "id": 1, "word": "вор", "audio": "37_1.mp3" },
+      { "id": 2, "word": "воз", "audio": "37_2.mp3" },
+      { "id": 3, "word": "вог", "audio": "37_3.mp3" },
+      { "id": 4, "word": "вон", "audio": "37_4.mp3" },
+      { "id": 5, "word": "вот", "audio": "37_5.mp3" }
+    ]
+  },
+  {
+    "id": 38,
+    "words": [
+      { "id": 1, "word": "мол", "audio": "38_1.mp3" },
+      { "id": 2, "word": "мел", "audio": "38_2.mp3" },
+      { "id": 3, "word": "мал", "audio": "38_3.mp3" },
+      { "id": 4, "word": "мул", "audio": "38_4.mp3" },
+      { "id": 5, "word": "мил", "audio": "38_5.mp3" },
+      { "id": 6, "word": "мёл", "audio": "38_6.mp3" }
+    ]
+  },
+  {
+    "id": 39,
+    "words": [
+      { "id": 1, "word": "лак", "audio": "39_1.mp3" },
+      { "id": 2, "word": "лай", "audio": "39_2.mp3" },
+      { "id": 3, "word": "лаз", "audio": "39_3.mp3" },
+      { "id": 4, "word": "лань", "audio": "39_4.mp3" },
+      { "id": 5, "word": "ларь", "audio": "39_5.mp3" },
+      { "id": 6, "word": "лад", "audio": "39_6.mp3" }
+    ]
+  },
+  {
+    "id": 40,
+    "words": [
+      { "id": 1, "word": "кот", "audio": "40_1.mp3" },
+      { "id": 2, "word": "ком", "audio": "40_2.mp3" },
+      { "id": 3, "word": "кол", "audio": "40_3.mp3" },
+      { "id": 4, "word": "корь", "audio": "40_4.mp3" },
+      { "id": 5, "word": "конь", "audio": "40_5.mp3" },
+      { "id": 6, "word": "код", "audio": "40_6.mp3" }
+    ]
+  },
+  {
+    "id": 41,
+    "words": [
+      { "id": 1, "word": "меч", "audio": "41_1.mp3" },
+      { "id": 2, "word": "печь", "audio": "41_2.mp3" },
+      { "id": 3, "word": "течь", "audio": "41_3.mp3" },
+      { "id": 4, "word": "сечь", "audio": "41_4.mp3" },
+      { "id": 5, "word": "лечь", "audio": "41_5.mp3" },
+      { "id": 6, "word": "жечь", "audio": "41_6.mp3" }
+    ]
+  },
+  {
+    "id": 42,
+    "words": [
+      { "id": 1, "word": "бочка", "audio": "42_1.mp3" },
+      { "id": 2, "word": "дочка", "audio": "42_2.mp3" },
+      { "id": 3, "word": "кочка", "audio": "42_3.mp3" },
+      { "id": 4, "word": "мочка", "audio": "42_4.mp3" },
+      { "id": 5, "word": "ночка", "audio": "42_5.mp3" },
+      { "id": 6, "word": "почка", "audio": "42_6.mp3" },
+      { "id": 7, "word": "точка", "audio": "42_7.mp3" }
+    ]
+  }
+]

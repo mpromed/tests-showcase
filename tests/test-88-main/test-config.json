@@ -1,0 +1,9 @@
+{
+  "id": "test-88-main",
+  "seqNum": 82,
+  "category": "1.8",
+  "estimatedTime": 300,
+  "difficulty": "medium",
+  "name": "Предложение с лишними словами",
+  "description": "Выберите лишние слова в предложении и прочитайте итоговую фразу."
+}

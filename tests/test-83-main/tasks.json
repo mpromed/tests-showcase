@@ -1,0 +1,70 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "phrases": [
+        { "fullPhrase": "ШИРОКО УЛЫБАТЬСЯ", "fistPart": "ШИРОКО", "secondPart": "УЛЫБАТЬСЯ" },
+        { "fullPhrase": "ЧЕСТНО ПРИЗНАТЬСЯ", "fistPart": "ЧЕСТНО", "secondPart": "ПРИЗНАТЬСЯ" },
+        { "fullPhrase": "СМЕЛО СМОТРЕТЬ В ГЛАЗА", "fistPart": "СМЕЛО", "secondPart": "СМОТРЕТЬ В ГЛАЗА" },
+        { "fullPhrase": "МОДНО ОДЕВАТЬСЯ", "fistPart": "МОДНО", "secondPart": "ОДЕВАТЬСЯ" },
+        { "fullPhrase": "ГРОМКО ЗВАТЬ НА ПОМОЩЬ", "fistPart": "ГРОМКО", "secondPart": "ЗВАТЬ НА ПОМОЩЬ" },
+        { "fullPhrase": "АККУРАТНО СКЛАДЫВАТЬ ВЕЩИ", "fistPart": "АККУРАТНО", "secondPart": "СКЛАДЫВАТЬ ВЕЩИ" }
+      ]
+    },
+    {
+      "id": 2,
+      "phrases": [
+        { "fullPhrase": "БЕЗРОПОТНО ВЫПОЛНЯТЬ", "fistPart": "БЕЗРОПОТНО", "secondPart": "ВЫПОЛНЯТЬ" },
+        { "fullPhrase": "КРЕПКО ДЕРЖАТЬСЯ ЗА РУЧКУ", "fistPart": "КРЕПКО", "secondPart": "ДЕРЖАТЬСЯ ЗА РУЧКУ" },
+        { "fullPhrase": "ДВАЖДЫ ПОВТОРИТЬ ПРОЦЕДУРУ", "fistPart": "ДВАЖДЫ", "secondPart": "ПОВТОРИТЬ ПРОЦЕДУРУ" },
+        { "fullPhrase": "ИЗДАЛЕКА ДОНОСИЛИСЬ ГОЛОСА", "fistPart": "ИЗДАЛЕКА", "secondPart": "ДОНОСИЛИСЬ ГОЛОСА" },
+        { "fullPhrase": "ВКРАТЦЕ РАССКАЗАТЬ ИСТОРИЮ", "fistPart": "ВКРАТЦЕ", "secondPart": "РАССКАЗАТЬ ИСТОРИЮ" },
+        { "fullPhrase": "ЛОВКО СХВАТИТЬ КАНАТ", "fistPart": "ЛОВКО", "secondPart": "СХВАТИТЬ КАНАТ" }
+      ]
+    },
+    {
+      "id": 3,
+      "phrases": [
+        { "fullPhrase": "ЖАДНО ПИТЬ", "fistPart": "ЖАДНО", "secondPart": "ПИТЬ" },
+        { "fullPhrase": "СГОРЯЧА НАКРИЧАТЬ", "fistPart": "СГОРЯЧА", "secondPart": "НАКРИЧАТЬ" },
+        { "fullPhrase": "ПРОЧНО ПРИКРУТИТЬ", "fistPart": "ПРОЧНО", "secondPart": "ПРИКРУТИТЬ" },
+        { "fullPhrase": "СИЛЬНО ИЗМЕНИТЬСЯ", "fistPart": "СИЛЬНО", "secondPart": "ИЗМЕНИТЬСЯ" },
+        { "fullPhrase": "ИЗДАЛИ УВИДЕТЬ ЧЕЛОВЕКА", "fistPart": "ИЗДАЛИ", "secondPart": "УВИДЕТЬ ЧЕЛОВЕКА" },
+        { "fullPhrase": "НАИЗУСТЬ ВЫУЧИТЬ ТЕКСТ", "fistPart": "НАИЗУСТЬ", "secondPart": "ВЫУЧИТЬ ТЕКСТ" }
+      ]
+    },
+    {
+      "id": 4,
+      "phrases": [
+        { "fullPhrase": "ВДОВОЛЬ НАПИТЬСЯ ВОДЫ", "fistPart": "ВДОВОЛЬ", "secondPart": "НАПИТЬСЯ ВОДЫ" },
+        { "fullPhrase": "ДОТЕМНА НЕ ВКЛЮЧАТЬ СВЕТ", "fistPart": "ДОТЕМНА", "secondPart": "НЕ ВКЛЮЧАТЬ СВЕТ" },
+        { "fullPhrase": "ВДВОЁМ НЕСТИ ДИВАН", "fistPart": "ВДВОЁМ", "secondPart": "НЕСТИ ДИВАН" },
+        { "fullPhrase": "НАРОЧНО ДЕЛАТЬ ВИД", "fistPart": "НАРОЧНО", "secondPart": "ДЕЛАТЬ ВИД" },
+        { "fullPhrase": "ВПОЛГОЛОСА НАПЕВАТЬ МЕЛОДИЮ", "fistPart": "ВПОЛГОЛОСА", "secondPart": "НАПЕВАТЬ МЕЛОДИЮ" },
+        { "fullPhrase": "ВЫСОКО ПОДНЯТЬ ГОЛОВУ", "fistPart": "ВЫСОКО", "secondPart": "ПОДНЯТЬ ГОЛОВУ" }
+      ]
+    },
+    {
+      "id": 5,
+      "phrases": [
+        { "fullPhrase": "ДОБРОВОЛЬНО СДАТЬСЯ В ПЛЕН", "fistPart": "ДОБРОВОЛЬНО", "secondPart": "СДАТЬСЯ В ПЛЕН" },
+        { "fullPhrase": "ЛИЧНО ВСТРЕТИТЬ ГОСТЯ", "fistPart": "ЛИЧНО", "secondPart": "ВСТРЕТИТЬ ГОСТЯ" },
+        { "fullPhrase": "БЕГЛО ПРОСМОТРЕТЬ БУМАГИ", "fistPart": "БЕГЛО", "secondPart": "ПРОСМОТРЕТЬ БУМАГИ" },
+        { "fullPhrase": "ЖАЛОБНО ЗАСКУЛИТЬ", "fistPart": "ЖАЛОБНО", "secondPart": "ЗАСКУЛИТЬ" },
+        { "fullPhrase": "ОБИЛЬНО ПОЛИВАТЬ ЦВЕТОК", "fistPart": "ОБИЛЬНО", "secondPart": "ПОЛИВАТЬ ЦВЕТОК" },
+        { "fullPhrase": "МАСТЕРСКИ ВЛАДЕТЬ ИНСТРУМЕНТОМ", "fistPart": "МАСТЕРСКИ", "secondPart": "ВЛАДЕТЬ ИНСТРУМЕНТОМ" }
+      ]
+    },
+    {
+      "id": 6,
+      "phrases": [
+        { "fullPhrase": "АКТИВНО ЖЕСТИКУЛИРОВАТЬ", "fistPart": "АКТИВНО", "secondPart": "ЖЕСТИКУЛИРОВАТЬ" },
+        { "fullPhrase": "ЗАБОТЛИВО УКРЫТЬ ПЛЕДОМ", "fistPart": "ЗАБОТЛИВО", "secondPart": "УКРЫТЬ ПЛЕДОМ" },
+        { "fullPhrase": "КРАТКО ИЗЛОЖИТЬ ФАКТЫ", "fistPart": "КРАТКО", "secondPart": "ИЗЛОЖИТЬ ФАКТЫ" },
+        { "fullPhrase": "ИЗРЯДНО ПОТРУДИТЬСЯ", "fistPart": "ИЗРЯДНО", "secondPart": "ПОТРУДИТЬСЯ" },
+        { "fullPhrase": "ГЛАДКО ВЫБРИТЬ", "fistPart": "ГЛАДКО", "secondPart": "ВЫБРИТЬ" },
+        { "fullPhrase": "НАБОК СКЛОНИТЬ ГОЛОВУ", "fistPart": "НАБОК", "secondPart": "СКЛОНИТЬ ГОЛОВУ" }
+      ]
+    }
+  ]
+}

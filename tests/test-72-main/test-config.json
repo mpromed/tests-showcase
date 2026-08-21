@@ -1,0 +1,9 @@
+{
+  "id": "test-72-main",
+  "seqNum": 66,
+  "category": "1.8",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Запоминания по парам",
+  "description": "Запомните пары фигур и подберите соответствие по памяти."
+}

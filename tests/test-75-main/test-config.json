@@ -1,0 +1,9 @@
+{
+  "id": "test-75-main",
+  "seqNum": 69,
+  "category": "1.8",
+  "estimatedTime": 480,
+  "difficulty": "medium",
+  "name": "Запомнить фигуры в ячейках",
+  "description": "Запомните расположение фигур в таблице и воспроизведите его."
+}

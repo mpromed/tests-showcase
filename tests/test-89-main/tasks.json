@@ -1,0 +1,117 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "phrases": [
+        {"firstWord": "ЛОШАДЬ", "secondWord": "ЖЕРЕБЕНОК"},
+        {"firstWord": "КОРОВА", "secondWord": "ТЕЛЁНОК"},
+        {"firstWord": "СВИНЬЯ", "secondWord": "ПОРОСЁНОК"},
+        {"firstWord": "ОВЦА", "secondWord": "ЯГНЁНОК"},
+        {"firstWord": "КОЗА", "secondWord": "КОЗЛЁНОК"},
+        {"firstWord": "СОБАКА", "secondWord": "ЩЕНОК"}
+      ]
+    },
+    {
+      "id": 2,
+      "phrases": [
+        {"firstWord": "ОВОЩИ", "secondWord": "ОГОРОД"},
+        {"firstWord": "ЯБЛОКИ", "secondWord": "САД"},
+        {"firstWord": "ГРИБЫ", "secondWord": "ЛЕС"},
+        {"firstWord": "КЛЮКВА", "secondWord": "БОЛОТО"},
+        {"firstWord": "КОФЕ", "secondWord": "ПЛАНТАЦИЯ"},
+        {"firstWord": "ВИНОГРАД", "secondWord": "ВИНОГРАДНИК"},
+        {"firstWord": "АРБУЗЫ", "secondWord": "БАХЧА"},
+        {"firstWord": "ПШЕНИЦА", "secondWord": "ПОЛЕ"}
+      ]
+    },
+    {
+      "id": 3,
+      "phrases": [
+        {"firstWord": "КАПУСТА", "secondWord": "КОЧАН"},
+        {"firstWord": "КУКУРУЗА", "secondWord": "ПОЧАТОК"},
+        {"firstWord": "ВИНОГРАД", "secondWord": "ГРОЗДЬ"},
+        {"firstWord": "ГОРОХ", "secondWord": "СТРУЧОК"},
+        {"firstWord": "ПШЕНИЦА", "secondWord": "КОЛОС"},
+        {"firstWord": "КАРТОФЕЛЬ", "secondWord": "КЛУБЕНЬ"}
+      ]
+    },
+    {
+      "id": 4,
+      "phrases": [
+        {"firstWord": "ПТИЦА", "secondWord": "ГНЕЗДО"},
+        {"firstWord": "БАРСУК", "secondWord": "НОРА"},
+        {"firstWord": "МЕДВЕДЬ", "secondWord": "БЕРЛОГА"},
+        {"firstWord": "МУРАВЬИ", "secondWord": "МУРАВЕЙНИК"},
+        {"firstWord": "ПЧЕЛЫ", "secondWord": "УЛЕЙ"},
+        {"firstWord": "БОБР", "secondWord": "ХАТКА"}
+      ]
+    },
+    {
+      "id": 5,
+      "phrases": [
+        {"firstWord": "УЧЕНИКИ", "secondWord": "КЛАСС"},
+        {"firstWord": "ПЕВЦЫ", "secondWord": "ХОР"},
+        {"firstWord": "СПОРТСМЕНЫ", "secondWord": "КОМАНДА"},
+        {"firstWord": "СОТРУДНИК", "secondWord": "КОЛЛЕКТИВ"},
+        {"firstWord": "МУЗЫКАНТЫ", "secondWord": "ОРКЕСТР"},
+        {"firstWord": "АКТЁРЫ", "secondWord": "ТРУППА"}
+      ]
+    },
+    {
+      "id": 6,
+      "phrases": [
+        {"firstWord": "ЯБЛОНЯ", "secondWord": "ЯБЛОКО"},
+        {"firstWord": "ДУБ", "secondWord": "ЖЁЛУДЬ"},
+        {"firstWord": "СОСНА", "secondWord": "ШИШКА"},
+        {"firstWord": "РЯБИНА", "secondWord": "ЯГОДА"},
+        {"firstWord": "МИНДАЛЬ", "secondWord": "ОРЕХ"},
+        {"firstWord": "ПОДСОЛНУХ", "secondWord": "СЕМЕНА"}
+      ]
+    },
+    {
+      "id": 7,
+      "phrases": [
+        {"firstWord": "КОРОВЫ", "secondWord": "СТАДО"},
+        {"firstWord": "РЫБЫ", "secondWord": "КОСЯК"},
+        {"firstWord": "ОВЦЫ", "secondWord": "ОТАРА"},
+        {"firstWord": "ВОЛКИ", "secondWord": "СТАЯ"},
+        {"firstWord": "ПЧЁЛЫ", "secondWord": "РОЙ"},
+        {"firstWord": "ЛОШАДИ", "secondWord": "ТАБУН"},
+        {"firstWord": "ЛЬВЫ", "secondWord": "ПРАЙД"}
+      ]
+    },
+    {
+      "id": 8,
+      "phrases": [
+        {"firstWord": "ТРАНСПОРТ", "secondWord": "ПАССАЖИР"},
+        {"firstWord": "ТЕАТР", "secondWord": "ЗРИТЕЛЬ"},
+        {"firstWord": "МАГАЗИН", "secondWord": "ПОКУПАТЕЛЬ"},
+        {"firstWord": "ПОЛИКЛИНИКА", "secondWord": "ПАЦИЕНТ"},
+        {"firstWord": "БИБЛИОТЕКА", "secondWord": "ЧИТАТЕЛЬ"},
+        {"firstWord": "ПАРИКМАХЕРСКАЯ", "secondWord": "КЛИЕНТ"}
+      ]
+    },
+    {
+      "id": 9,
+      "phrases": [
+        {"firstWord": "ГОСТИНИЦА", "secondWord": "НОМЕР"},
+        {"firstWord": "БОЛЬНИЦА", "secondWord": "ПАЛАТА"},
+        {"firstWord": "МОНАСТЫРЬ", "secondWord": "КЕЛЬЯ"},
+        {"firstWord": "КОРАБЛЬ", "secondWord": "КАЮТА"},
+        {"firstWord": "ПОЕЗД", "secondWord": "КУПЕ"},
+        {"firstWord": "ТЮРЬМА", "secondWord": "КАМЕРА"}
+      ]
+    },
+    {
+      "id": 10,
+      "phrases": [
+        {"firstWord": "ЗАВОД", "secondWord": "ЦЕХ"},
+        {"firstWord": "МУЗЕЙ", "secondWord": "ЗАЛ"},
+        {"firstWord": "ПОЛИКЛИНИКА", "secondWord": "КАБИНЕТ"},
+        {"firstWord": "ШКОЛА", "secondWord": "КЛАСС"},
+        {"firstWord": "УНИВЕРСИТЕТ", "secondWord": "АУДИТОРИЯ"},
+        {"firstWord": "ЗООПАРК", "secondWord": "ВОЛЬЕР"}
+      ]
+    }
+  ]
+}

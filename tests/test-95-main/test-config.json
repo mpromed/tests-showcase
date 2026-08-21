@@ -1,0 +1,9 @@
+{
+  "id": "test-95-main",
+  "seqNum": 89,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Составить слова из слогов",
+  "description": "Соберите слово, переставляя слоги."
+}

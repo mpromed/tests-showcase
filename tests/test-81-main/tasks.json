@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "correctImages": ["1_1.png", "1_2.png"],
+      "images": ["1_1.png", "1_2.png", "1_3.png"]
+    }
+  ]
+}

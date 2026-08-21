@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "targetLetter": "Ж",
+      "lettersList": "РЙНБЗКВПЛД",
+      "wordsList": [
+        { "baseWord": "ЖЕЛЕ", "correctWord": "РЕЛЕ" },
+        { "baseWord": "ЖЕТОН", "correctWord": "БЕТОН" },
+        { "baseWord": "ЛОЖА", "correctWord": "ЛОЗА" },
+        { "baseWord": "ДРОЖЬ", "correctWord": "ДРОБЬ" },
+        { "baseWord": "КОЖУРА", "correctWord": "КОБУРА" },
+        { "baseWord": "ПОЖАР", "correctWord": "ПОВАР" },
+        { "baseWord": "ТИРАЖ", "correctWord": "ТИРАН" }
+      ]
+    },
+    {
+      "id": 2,
+      "targetLetter": "К",
+      "lettersList": "ГНЙПРФМДЛБ",
+      "wordsList": [
+        { "baseWord": "КОГОТЬ", "correctWord": "НОГОТЬ" },
+        { "baseWord": "КОЛЕНО", "correctWord": "ПОЛЕНО" },
+        { "baseWord": "ПИК", "correctWord": "ПИР" },
+        { "baseWord": "БУКЕТ", "correctWord": "БУФЕТ" },
+        { "baseWord": "ФАКС", "correctWord": "ФАРС" },
+        { "baseWord": "КРУГ", "correctWord": "ДРУГ" },
+        { "baseWord": "КОСТЬ", "correctWord": "ГОСТЬ" }
+      ]
+    },
+    {
+      "id": 3,
+      "targetLetter": "В",
+      "lettersList": "ГЩЙНЖЛКДЧМ",
+      "wordsList": [
+        { "baseWord": "ВЕНОК", "correctWord": "ЩЕНОК" },
+        { "baseWord": "ВИНО", "correctWord": "КИНО" },
+        { "baseWord": "ВОДКА", "correctWord": "ЛОДКА" },
+        { "baseWord": "ВРАЧ", "correctWord": "ГРАЧ" },
+        { "baseWord": "СОВЕТ", "correctWord": "СОНЕТ" },
+        { "baseWord": "ПОВАР", "correctWord": "ПОЖАР" },
+        { "baseWord": "КРОВЬ", "correctWord": "КРОЛЬ" }
+      ]
+    }
+  ]
+}

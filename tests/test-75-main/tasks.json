@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "images": ["1_1.png", "1_2.png", "1_3.png", "1_4.png", "1_5.png"],
+      "extraImages": ["1_extra1.png", "1_extra2.png"]
+    },
+    {
+      "id": 2,
+      "images": ["2_1.png", "2_2.png", "2_3.png", "2_4.png", "2_5.png"],
+      "extraImages": ["2_extra1.png", "2_extra2.png"]
+    },
+    {
+      "id": 3,
+      "images": ["3_1.png", "3_2.png", "3_3.png", "3_4.png", "3_5.png"],
+      "extraImages": ["3_extra1.png", "3_extra2.png"]
+    },
+    {
+      "id": 4,
+      "images": ["4_1.png", "4_2.png", "4_3.png", "4_4.png", "4_5.png"],
+      "extraImages": ["4_extra1.png", "4_extra2.png"]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "phrases": [
+        {"phrase": "салфетка на тарелке", "image": "1_1.png", "audio": "1_1.mp3"},
+        {"phrase": "салфетка под тарелкой", "image": "1_2.png", "audio": "1_2.mp3"}
+      ]
+    },
+    {
+      "id": 2,
+      "phrases": [
+        {"phrase": "ваза на столе", "image": "2_1.png", "audio": "2_1.mp3"},
+        {"phrase": "ваза под столом", "image": "2_2.png", "audio": "2_2.mp3"}
+      ]
+    },
+    {
+      "id": 3,
+      "phrases": [
+        {"phrase": "ручка на тетрадке", "image": "3_1.png", "audio": "3_1.mp3"},
+        {"phrase": "ручка под тетрадкой", "image": "3_2.png", "audio": "3_2.mp3"}
+      ]
+    },
+    {
+      "id": 4,
+      "phrases": [
+        {"phrase": "кошка на диване", "image": "4_1.png", "audio": "4_1.mp3"},
+        {"phrase": "кошка под диваном", "image": "4_2.png", "audio": "4_2.mp3"}
+      ]
+    },
+    {
+      "id": 5,
+      "phrases": [
+        {"phrase": "белка на дереве", "image": "5_1.png", "audio": "5_1.mp3"},
+        {"phrase": "белка под деревом", "image": "5_2.png", "audio": "5_2.mp3"}
+      ]
+    },
+    {
+      "id": 6,
+      "phrases": [
+        {"phrase": "подушка на кровати", "image": "6_1.png", "audio": "6_1.mp3"},
+        {"phrase": "подушка под кроватью", "image": "6_2.png", "audio": "6_2.mp3"}
+      ]
+    },
+    {
+      "id": 7,
+      "phrases": [
+        {"phrase": "чемодан на шкафу", "image": "7_1.png", "audio": "7_1.mp3"},
+        {"phrase": "чемодан под шкафом", "image": "7_2.png", "audio": "7_2.mp3"}
+      ]
+    },
+    {
+      "id": 8,
+      "phrases": [
+        {"phrase": "нож на вилке", "image": "8_1.png", "audio": "8_1.mp3"},
+        {"phrase": "нож под вилкой", "image": "8_2.png", "audio": "8_2.mp3"}
+      ]
+    },
+    {
+      "id": 9,
+      "phrases": [
+        {"phrase": "машина перед воротами", "image": "9_1.png", "audio": "9_1.mp3"},
+        {"phrase": "машина за воротами", "image": "9_2.png", "audio": "9_2.mp3"}
+      ]
+    },
+    {
+      "id": 10,
+      "phrases": [
+        {"phrase": "скамейка перед домом", "image": "10_1.png", "audio": "10_1.mp3"},
+        {"phrase": "скамейка за домом", "image": "10_2.png", "audio": "10_2.mp3"}
+      ]
+    },
+    {
+      "id": 11,
+      "phrases": [
+        {"phrase": "собака перед хозяином", "image": "11_1.png", "audio": "11_1.mp3"},
+        {"phrase": "собака за хозяином", "image": "11_2.png", "audio": "11_2.mp3"}
+      ]
+    },
+    {
+      "id": 12,
+      "phrases": [
+        {"phrase": "женщина перед мужчиной", "image": "12_1.png", "audio": "12_1.mp3"},
+        {"phrase": "женщина за мужчиной", "image": "12_2.png", "audio": "12_2.mp3"}
+      ]
+    },
+    {
+      "id": 13,
+      "phrases": [
+        {"phrase": "цветы перед забором", "image": "13_1.png", "audio": "13_1.mp3"},
+        {"phrase": "цветы за забором", "image": "13_2.png", "audio": "13_2.mp3"}
+      ]
+    },
+    {
+      "id": 14,
+      "phrases": [
+        {"phrase": "стул перед столом", "image": "14_1.png", "audio": "14_1.mp3"},
+        {"phrase": "стул за столом", "image": "14_2.png", "audio": "14_2.mp3"}
+      ]
+    },
+    {
+      "id": 15,
+      "phrases": [
+        {"phrase": "ученик перед партой", "image": "15_1.png", "audio": "15_1.mp3"},
+        {"phrase": "ученик за партой", "image": "15_2.png", "audio": "15_2.mp3"}
+      ]
+    },
+    {
+      "id": 16,
+      "phrases": [
+        {"phrase": "столовые приборы на столе", "image": "16_1.png", "audio": "16_1.mp3"},
+        {"phrase": "столовые приборы в столе", "image": "16_2.png", "audio": "16_2.mp3"}
+      ]
+    },
+    {
+      "id": 17,
+      "phrases": [
+        {"phrase": "книга на полке", "image": "17_1.png", "audio": "17_1.mp3"},
+        {"phrase": "книга в полке", "image": "17_2.png", "audio": "17_2.mp3"}
+      ]
+    },
+    {
+      "id": 18,
+      "phrases": [
+        {"phrase": "ручка на тетрадке", "image": "18_1.png", "audio": "18_1.mp3"},
+        {"phrase": "ручка в тетрадке", "image": "18_2.png", "audio": "18_2.mp3"}
+      ]
+    },
+    {
+      "id": 19,
+      "phrases": [
+        {"phrase": "коробка на шкафу", "image": "19_1.png", "audio": "19_1.mp3"},
+        {"phrase": "коробка в шкафу", "image": "19_2.png", "audio": "19_2.mp3"}
+      ]
+    },
+    {
+      "id": 20,
+      "phrases": [
+        {"phrase": "бутылка на холодильнике", "image": "20_1.png", "audio": "20_1.mp3"},
+        {"phrase": "бутылка в холодильнике", "image": "20_2.png", "audio": "20_2.mp3"}
+      ]
+    },
+    {
+      "id": 21,
+      "phrases": [
+        {"phrase": "ключи на тумбочке", "image": "21_1.png", "audio": "21_1.mp3"},
+        {"phrase": "ключи в тумбочке", "image": "21_2.png", "audio": "21_2.mp3"}
+      ]
+    },
+    {
+      "id": 22,
+      "phrases": [
+        {"phrase": "очередь перед магазином", "image": "22_1.png", "audio": "22_1.mp3"},
+        {"phrase": "очередь в магазине", "image": "22_2.png", "audio": "22_2.mp3"}
+      ]
+    },
+    {
+      "id": 23,
+      "phrases": [
+        {"phrase": "треугольник слева от квадрата", "image": "23_1.png", "audio": "23_1.mp3"},
+        {"phrase": "квадрат слева от треугольника", "image": "23_2.png", "audio": "23_2.mp3"}
+      ]
+    },
+    {
+      "id": 24,
+      "phrases": [
+        {"phrase": "груша справа от банана", "image": "24_1.png", "audio": "24_1.mp3"},
+        {"phrase": "банан справа от груши", "image": "24_2.png", "audio": "24_2.mp3"}
+      ]
+    },
+    {
+      "id": 25,
+      "phrases": [
+        {"phrase": "арбуз слева от яблока", "image": "25_1.png", "audio": "25_1.mp3"},
+        {"phrase": "яблоко слева от арбуза", "image": "25_2.png", "audio": "25_2.mp3"}
+      ]
+    },
+    {
+      "id": 26,
+      "phrases": [
+        {"phrase": "квадрат слева от круга", "image": "26_1.png", "audio": "26_1.mp3"},
+        {"phrase": "круг слева от квадрата", "image": "26_2.png", "audio": "26_2.mp3"}
+      ]
+    },
+    {
+      "id": 27,
+      "phrases": [
+        {"phrase": "квадрат слева от треугольника", "image": "27_1.png", "audio": "27_1.mp3"},
+        {"phrase": "треугольник справа от квадрата", "image": "27_2.png", "audio": "27_2.mp3"}
+      ]
+    },
+    {
+      "id": 28,
+      "phrases": [
+        {"phrase": "лимон справа от ананаса", "image": "28_1.png", "audio": "28_1.mp3"},
+        {"phrase": "ананас слева от лимона", "image": "28_2.png", "audio": "28_2.mp3"}
+      ]
+    },
+    {
+      "id": 29,
+      "phrases": [
+        {"phrase": "треугольник под квадратом", "image": "29_1.png", "audio": "29_1.mp3"},
+        {"phrase": "квадрат под треугольником", "image": "29_2.png", "audio": "29_2.mp3"}
+      ]
+    },
+    {
+      "id": 30,
+      "phrases": [
+        {"phrase": "груша под бананом", "image": "30_1.png", "audio": "30_1.mp3"},
+        {"phrase": "банан над грушей", "image": "30_2.png", "audio": "30_2.mp3"}
+      ]
+    },
+    {
+      "id": 31,
+      "phrases": [
+        {"phrase": "арбуз под ананасом", "image": "31_1.png", "audio": "31_1.mp3"},
+        {"phrase": "ананас под арбузом", "image": "31_2.png", "audio": "31_2.mp3"}
+      ]
+    },
+    {
+      "id": 32,
+      "phrases": [
+        {"phrase": "квадрат под кругом", "image": "32_1.png", "audio": "32_1.mp3"},
+        {"phrase": "круг под квадратом", "image": "32_2.png", "audio": "32_2.mp3"}
+      ]
+    },
+    {
+      "id": 33,
+      "phrases": [
+        {"phrase": "ромб над треугольником", "image": "33_1.png", "audio": "33_1.mp3"},
+        {"phrase": "треугольник над ромбом", "image": "33_2.png", "audio": "33_2.mp3"}
+      ]
+    },
+    {
+      "id": 34,
+      "phrases": [
+        {"phrase": "лимон под яблоком", "image": "34_1.png", "audio": "34_1.mp3"},
+        {"phrase": "яблоко под лимоном", "image": "34_2.png", "audio": "34_2.mp3"}
+      ]
+    }
+  ]
+}

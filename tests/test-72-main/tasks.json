@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "baseImages": ["1_base1.png", "1_base2.png", "1_base3.png", "1_base4.png", "1_base5.png"],
+      "targetImages": ["1_target1.png", "1_target2.png", "1_target3.png", "1_target4.png", "1_target5.png"],
+      "hardImages": ["1_hard1.png", "1_hard2.png", "1_hard3.png", "1_hard4.png", "1_hard5.png"]
+    },
+    {
+      "id": 2,
+      "baseImages": ["2_base1.png", "2_base2.png", "2_base3.png", "2_base4.png", "2_base5.png"],
+      "targetImages": ["2_target1.png", "2_target2.png", "2_target3.png", "2_target4.png", "2_target5.png"],
+      "hardImages": ["2_hard1.png", "2_hard2.png", "2_hard3.png", "2_hard4.png", "2_hard5.png"]
+    },
+    {
+      "id": 3,
+      "baseImages": ["3_base1.png", "3_base2.png", "3_base3.png", "3_base4.png", "3_base5.png"],
+      "targetImages": ["3_target1.png", "3_target2.png", "3_target3.png", "3_target4.png", "3_target5.png"],
+      "hardImages": ["3_hard1.png", "3_hard2.png", "3_hard3.png", "3_hard4.png", "3_hard5.png"]
+    }
+  ]
+}

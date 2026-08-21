@@ -1,0 +1,9 @@
+{
+  "id": "test-87-main",
+  "seqNum": 81,
+  "category": "1.8",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Правильно или нет",
+  "description": "Прослушайте фразу и ответьте, верно ли это."
+}

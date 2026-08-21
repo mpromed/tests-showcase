@@ -58,7 +58,39 @@ import { test62Main } from "../tests/test-62-main";
 import { test63Main } from "../tests/test-63-main";
 import { test64Main } from "../tests/test-64-main";
 import { test65Main } from "../tests/test-65-main";
+import { test66Main } from "../tests/test-66-main";
 import { test67Main } from "../tests/test-67-main";
+import { test68Main } from "../tests/test-68-main";
+import { test69Main } from "../tests/test-69-main";
+import { test70Main } from "../tests/test-70-main";
+import { test71Main } from "../tests/test-71-main";
+import { test72Main } from "../tests/test-72-main";
+import { test73Main } from "../tests/test-73-main";
+import { test74Main } from "../tests/test-74-main";
+import { test75Main } from "../tests/test-75-main";
+import { test76Main } from "../tests/test-76-main";
+import { test77Main } from "../tests/test-77-main";
+import { test78Main } from "../tests/test-78-main";
+import { test79Main } from "../tests/test-79-main";
+import { test80Main } from "../tests/test-80-main";
+import { test81Main } from "../tests/test-81-main";
+import { test82Main } from "../tests/test-82-main";
+import { test83Main } from "../tests/test-83-main";
+import { test84Main } from "../tests/test-84-main";
+import { test85Main } from "../tests/test-85-main";
+import { test86Main } from "../tests/test-86-main";
+import { test87Main } from "../tests/test-87-main";
+import { test88Main } from "../tests/test-88-main";
+import { test89Main } from "../tests/test-89-main";
+import { test90Main } from "../tests/test-90-main";
+import { test91Main } from "../tests/test-91-main";
+import { test92Main } from "../tests/test-92-main";
+import { test93Main } from "../tests/test-93-main";
+import { test94Main } from "../tests/test-94-main";
+import { test95Main } from "../tests/test-95-main";
+import { test96Main } from "../tests/test-96-main";
+import { test97Main } from "../tests/test-97-main";
+import { test98Main } from "../tests/test-98-main";
 
 const allTests: RegisteredTest[] = [
   test01Mame,
@@ -120,7 +152,39 @@ const allTests: RegisteredTest[] = [
   test63Main,
   test64Main,
   test65Main,
+  test66Main,
   test67Main,
+  test68Main,
+  test69Main,
+  test70Main,
+  test71Main,
+  test72Main,
+  test73Main,
+  test74Main,
+  test75Main,
+  test76Main,
+  test77Main,
+  test78Main,
+  test79Main,
+  test80Main,
+  test81Main,
+  test82Main,
+  test83Main,
+  test84Main,
+  test85Main,
+  test86Main,
+  test87Main,
+  test88Main,
+  test89Main,
+  test90Main,
+  test91Main,
+  test92Main,
+  test93Main,
+  test94Main,
+  test95Main,
+  test96Main,
+  test97Main,
+  test98Main,
 ];
 
 export function getAllTests(): RegisteredTest[] {

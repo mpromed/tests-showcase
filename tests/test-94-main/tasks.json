@@ -1,0 +1,70 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "letter": "б",
+      "firstLetter": [
+        {"word": "блин", "image": "1_1.png"},
+        {"word": "брелок", "image": "1_2.png"},
+        {"word": "банка", "image": "1_3.png"},
+        {"word": "балкон", "image": "1_4.png"}
+      ],
+      "middleLetter": [
+        {"word": "кубок", "image": "1_5.png"},
+        {"word": "глобус", "image": "1_6.png"},
+        {"word": "трубка", "image": "1_7.png"},
+        {"word": "грабли", "image": "1_8.png"}
+      ],
+      "lastLetter": [
+        {"word": "столб", "image": "1_9.png"},
+        {"word": "хлеб", "image": "1_10.png"},
+        {"word": "краб", "image": "1_11.png"},
+        {"word": "гриб", "image": "1_12.png"}
+      ]
+    },
+    {
+      "id": 2,
+      "letter": "п",
+      "firstLetter": [
+        {"word": "пчела", "image": "2_1.png"},
+        {"word": "пирог", "image": "2_2.png"},
+        {"word": "палец", "image": "2_3.png"},
+        {"word": "печь", "image": "2_4.png"}
+      ],
+      "middleLetter": [
+        {"word": "копьё", "image": "2_5.png"},
+        {"word": "лапти", "image": "2_6.png"},
+        {"word": "штопор", "image": "2_7.png"},
+        {"word": "купол", "image": "2_8.png"}
+      ],
+      "lastLetter": [
+        {"word": "укроп", "image": "2_9.png"},
+        {"word": "тулуп", "image": "2_10.png"},
+        {"word": "карп", "image": "2_11.png"},
+        {"word": "суп", "image": "2_12.png"}
+      ]
+    },
+    {
+      "id": 3,
+      "letter": "о",
+      "firstLetter": [
+        {"word": "орёл", "image": "3_1.png"},
+        {"word": "очки", "image": "3_2.png"},
+        {"word": "осёл", "image": "3_3.png"},
+        {"word": "олень", "image": "3_4.png"}
+      ],
+      "middleLetter": [
+        {"word": "бочка", "image": "3_5.png"},
+        {"word": "вагон", "image": "3_6.png"},
+        {"word": "слон", "image": "3_7.png"},
+        {"word": "лодка", "image": "3_8.png"}
+      ],
+      "lastLetter": [
+        {"word": "ведро", "image": "3_9.png"},
+        {"word": "мыло", "image": "3_10.png"},
+        {"word": "перо", "image": "3_11.png"},
+        {"word": "яйцо", "image": "3_12.png"}
+      ]
+    }
+  ]
+}

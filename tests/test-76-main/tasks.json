@@ -1,0 +1,184 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "words": [
+        { "word": "дом", "image": "1_1.png", "audio": "1_1.mp3" },
+        { "word": "лук", "image": "1_2.png", "audio": "1_2.mp3" },
+        { "word": "сыр", "image": "1_3.png", "audio": "1_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "мяч", "image": "1_extra1.png" },
+        { "word": "нос", "image": "1_extra2.png" }
+      ]
+    },
+    {
+      "id": 2,
+      "words": [
+        { "word": "шар", "image": "2_1.png", "audio": "2_1.mp3" },
+        { "word": "лес", "image": "2_2.png", "audio": "2_2.mp3" },
+        { "word": "кит", "image": "2_3.png", "audio": "2_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "сыр", "image": "2_extra1.png" },
+        { "word": "меч", "image": "2_extra2.png" }
+      ]
+    },
+    {
+      "id": 3,
+      "words": [
+        { "word": "рот", "image": "3_1.png", "audio": "3_1.mp3" },
+        { "word": "суп", "image": "3_2.png", "audio": "3_2.mp3" },
+        { "word": "кот", "image": "3_3.png", "audio": "3_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "шар", "image": "3_extra1.png" },
+        { "word": "рог", "image": "3_extra2.png" }
+      ]
+    },
+    {
+      "id": 4,
+      "words": [
+        { "word": "лоб", "image": "4_1.png", "audio": "4_1.mp3" },
+        { "word": "рак", "image": "4_2.png", "audio": "4_2.mp3" },
+        { "word": "чай", "image": "4_3.png", "audio": "4_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "пол", "image": "4_extra1.png" },
+        { "word": "лук", "image": "4_extra2.png" }
+      ]
+    },
+    {
+      "id": 5,
+      "words": [
+        { "word": "зуб", "image": "5_1.png", "audio": "5_1.mp3" },
+        { "word": "мак", "image": "5_2.png", "audio": "5_2.mp3" },
+        { "word": "бык", "image": "5_3.png", "audio": "5_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "ком", "image": "5_extra1.png" },
+        { "word": "дед", "image": "5_extra2.png" }
+      ]
+    },
+    {
+      "id": 6,
+      "words": [
+        { "word": "жук", "image": "6_1.png", "audio": "6_1.mp3" },
+        { "word": "дым", "image": "6_2.png", "audio": "6_2.mp3" },
+        { "word": "рис", "image": "6_3.png", "audio": "6_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "суп", "image": "6_extra1.png" },
+        { "word": "лещ", "image": "6_extra2.png" }
+      ]
+    },
+    {
+      "id": 7,
+      "words": [
+        { "word": "душ", "image": "7_1.png", "audio": "7_1.mp3" },
+        { "word": "лев", "image": "7_2.png", "audio": "7_2.mp3" },
+        { "word": "мех", "image": "7_3.png", "audio": "7_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "лёд", "image": "7_extra1.png" },
+        { "word": "сад", "image": "7_extra2.png" }
+      ]
+    },
+    {
+      "id": 8,
+      "words": [
+        { "word": "мёд", "image": "8_1.png", "audio": "8_1.mp3" },
+        { "word": "люк", "image": "8_2.png", "audio": "8_2.mp3" },
+        { "word": "сом", "image": "8_3.png", "audio": "8_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "мак", "image": "8_extra1.png" },
+        { "word": "лес", "image": "8_extra2.png" }
+      ]
+    },
+    {
+      "id": 9,
+      "words": [
+        { "word": "нож", "image": "9_1.png", "audio": "9_1.mp3" },
+        { "word": "пёс", "image": "9_2.png", "audio": "9_2.mp3" },
+        { "word": "рог", "image": "9_3.png", "audio": "9_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "дом", "image": "9_extra1.png" },
+        { "word": "нос", "image": "9_extra2.png" }
+      ]
+    },
+    {
+      "id": 10,
+      "words": [
+        { "word": "сад", "image": "10_1.png", "audio": "10_1.mp3" },
+        { "word": "мяч", "image": "10_2.png", "audio": "10_2.mp3" },
+        { "word": "пол", "image": "10_3.png", "audio": "10_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "щит", "image": "10_extra1.png" },
+        { "word": "хор", "image": "10_extra2.png" }
+      ]
+    },
+    {
+      "id": 11,
+      "words": [
+        { "word": "таз", "image": "11_1.png", "audio": "11_1.mp3" },
+        { "word": "лук", "image": "11_2.png", "audio": "11_2.mp3" },
+        { "word": "нос", "image": "11_3.png", "audio": "11_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "жук", "image": "11_extra1.png" },
+        { "word": "чай", "image": "11_extra2.png" }
+      ]
+    },
+    {
+      "id": 12,
+      "words": [
+        { "word": "мох", "image": "12_1.png", "audio": "12_1.mp3" },
+        { "word": "лещ", "image": "12_2.png", "audio": "12_2.mp3" },
+        { "word": "хор", "image": "12_3.png", "audio": "12_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "душ", "image": "12_extra1.png" },
+        { "word": "пёс", "image": "12_extra2.png" }
+      ]
+    },
+    {
+      "id": 13,
+      "words": [
+        { "word": "меч", "image": "13_1.png", "audio": "13_1.mp3" },
+        { "word": "пар", "image": "13_2.png", "audio": "13_2.mp3" },
+        { "word": "лом", "image": "13_3.png", "audio": "13_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "мел", "image": "13_extra1.png" },
+        { "word": "лес", "image": "13_extra2.png" }
+      ]
+    },
+    {
+      "id": 14,
+      "words": [
+        { "word": "зал", "image": "14_1.png", "audio": "14_1.mp3" },
+        { "word": "дед", "image": "14_2.png", "audio": "14_2.mp3" },
+        { "word": "риф", "image": "14_3.png", "audio": "14_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "дуб", "image": "14_extra1.png" },
+        { "word": "щит", "image": "14_extra2.png" }
+      ]
+    },
+    {
+      "id": 15,
+      "words": [
+        { "word": "лис", "image": "15_1.png", "audio": "15_1.mp3" },
+        { "word": "мел", "image": "15_2.png", "audio": "15_2.mp3" },
+        { "word": "фен", "image": "15_3.png", "audio": "15_3.mp3" }
+      ],
+      "extraWords": [
+        { "word": "шип", "image": "15_extra1.png" },
+        { "word": "сук", "image": "15_extra2.png" }
+      ]
+    }
+  ]
+}

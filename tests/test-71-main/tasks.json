@@ -1,0 +1,145 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "audio": "1.mp3",
+      "phrase": "Слесарь Андрей Петрович Круглов любит по субботам посещать выставки художников портретистов",
+      "phraseWithPass": "_ Андрей _ _ любит по _ посещать выставки художников _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Слесарь", "incorrectWord": "Сантехник" },
+        { "id": 2, "correctWord": "Петрович", "incorrectWord": "Федорович" },
+        { "id": 3, "correctWord": "Круглов", "incorrectWord": "Кусков" },
+        { "id": 4, "correctWord": "субботам", "incorrectWord": "пятницам" },
+        { "id": 5, "correctWord": "портретистов", "incorrectWord": "маринистов" }
+      ]
+    },
+    {
+      "id": 2,
+      "audio": "2.mp3",
+      "phrase": "Повар Ольга Ивановна Кускова часто по средам посещает вечерние концерты в филармонии",
+      "phraseWithPass": "_ Ольга _ _ часто по _ посещает _ концерты в _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Повар", "incorrectWord": "Портниха" },
+        { "id": 2, "correctWord": "Ивановна", "incorrectWord": "Петровна" },
+        { "id": 3, "correctWord": "Кускова", "incorrectWord": "Краскова" },
+        { "id": 4, "correctWord": "средам", "incorrectWord": "пятницам" },
+        { "id": 5, "correctWord": "вечерние", "incorrectWord": "камерные" },
+        { "id": 6, "correctWord": "филармонии", "incorrectWord": "консерватории" }
+      ]
+    },
+    {
+      "id": 3,
+      "audio": "3.mp3",
+      "phrase": "Второклассник Петя Песков часто с бабушкой ходит в зоопарк где любуется жирафом и лисами",
+      "phraseWithPass": "_ _ Песков часто с _ ходит в _, где любуется _ и _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Второклассник", "incorrectWord": "Третьеклассник" },
+        { "id": 2, "correctWord": "Петя", "incorrectWord": "Саша" },
+        { "id": 3, "correctWord": "бабушкой", "incorrectWord": "дедушкой" },
+        { "id": 4, "correctWord": "зоопарк", "incorrectWord": "парк" },
+        { "id": 5, "correctWord": "жирафом", "incorrectWord": "бегемотом" },
+        { "id": 6, "correctWord": "лисами", "incorrectWord": "птицами" }
+      ]
+    },
+    {
+      "id": 4,
+      "audio": "4.mp3",
+      "phrase": "Классный руководитель седьмого Б класса Евгения Львовна Реброва вечером в четверг проверяла контрольные работы по алгебре",
+      "phraseWithPass": "Классный руководитель _ класса _ Львовна _ вечером в _ проверяла _ работы по _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "седьмого Б", "incorrectWord": "восьмого А" },
+        { "id": 2, "correctWord": "Евгения", "incorrectWord": "Мария" },
+        { "id": 3, "correctWord": "Реброва", "incorrectWord": "Рубцова" },
+        { "id": 4, "correctWord": "четверг", "incorrectWord": "среду" },
+        { "id": 5, "correctWord": "контрольные", "incorrectWord": "домашние" },
+        { "id": 6, "correctWord": "алгебре", "incorrectWord": "геометрии" }
+      ]
+    },
+    {
+      "id": 5,
+      "audio": "5.mp3",
+      "phrase": "Врач окулист Дарья Орлова принимает в поликлинике по вторникам и пятницам в кабинете 507",
+      "phraseWithPass": "Врач _ _ _ принимает в _ по _ и _ в кабинете _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "окулист", "incorrectWord": "невролог" },
+        { "id": 2, "correctWord": "Дарья", "incorrectWord": "Татьяна" },
+        { "id": 3, "correctWord": "Орлова", "incorrectWord": "Соколова" },
+        { "id": 4, "correctWord": "поликлинике", "incorrectWord": "больнице" },
+        { "id": 5, "correctWord": "вторникам", "incorrectWord": "понедельникам" },
+        { "id": 6, "correctWord": "пятницам", "incorrectWord": "средам" },
+        { "id": 7, "correctWord": "507", "incorrectWord": "607" }
+      ]
+    },
+    {
+      "id": 6,
+      "audio": "6.mp3",
+      "phrase": "Студент третьего курса Кирилл Осипов по субботам ходил в библиотеку имени Чехова где читал книги об астрономии",
+      "phraseWithPass": "Студент _ курса _ _ по _ ходил в библиотеку имени _, где читал _ по _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "третьего", "incorrectWord": "четвертого" },
+        { "id": 2, "correctWord": "Кирилл", "incorrectWord": "Илья" },
+        { "id": 3, "correctWord": "Осипов", "incorrectWord": "Архипов" },
+        { "id": 4, "correctWord": "субботам", "incorrectWord": "воскресеньям" },
+        { "id": 5, "correctWord": "Чехова", "incorrectWord": "Пушкина" },
+        { "id": 6, "correctWord": "книги", "incorrectWord": "журналы" },
+        { "id": 7, "correctWord": "астрономии", "incorrectWord": "географии" }
+      ]
+    },
+    {
+      "id": 7,
+      "audio": "7.mp3",
+      "phrase": "Мама Вовы Карпова испекла к дню рождения сына вкусный яблочный пирог и сварила сливовый компот",
+      "phraseWithPass": "_ Вовы _ испекла к дню рождения сына вкусный _ _ и сварила _ _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Мама", "incorrectWord": "Бабушка" },
+        { "id": 2, "correctWord": "Карпова", "incorrectWord": "Карлова" },
+        { "id": 3, "correctWord": "яблочный", "incorrectWord": "бисквитный" },
+        { "id": 4, "correctWord": "пирог", "incorrectWord": "торт" },
+        { "id": 5, "correctWord": "сливовый", "incorrectWord": "ягодный" },
+        { "id": 6, "correctWord": "компот", "incorrectWord": "морс" }
+      ]
+    },
+    {
+      "id": 8,
+      "audio": "8.mp3",
+      "phrase": "Супруги Софья и Федор Писаревы в июне отправились в отпуск в Ялту на 3 недели",
+      "phraseWithPass": "Супруги _ и _ _ в _ отправились в отпуск в _ на _ недели",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Софья", "incorrectWord": "Дарья" },
+        { "id": 2, "correctWord": "Федор", "incorrectWord": "Петр" },
+        { "id": 3, "correctWord": "Писаревы", "incorrectWord": "Плотниковы" },
+        { "id": 4, "correctWord": "июне", "incorrectWord": "июле" },
+        { "id": 5, "correctWord": "Ялту", "incorrectWord": "Сочи" },
+        { "id": 6, "correctWord": "3", "incorrectWord": "2" }
+      ]
+    },
+    {
+      "id": 9,
+      "audio": "9.mp3",
+      "phrase": "Дедушка Иван Степанович Фролов сидя на кухне читает в газете статью об известном актёре",
+      "phraseWithPass": "Дедушка _ _ _, сидя на _, читает в _ статью об известном _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Иван", "incorrectWord": "Дмитрий" },
+        { "id": 2, "correctWord": "Степанович", "incorrectWord": "Иванович" },
+        { "id": 3, "correctWord": "Фролов", "incorrectWord": "Храбров" },
+        { "id": 4, "correctWord": "кухне", "incorrectWord": "диване" },
+        { "id": 5, "correctWord": "газете", "incorrectWord": "журнале" },
+        { "id": 6, "correctWord": "актёре", "incorrectWord": "режиссере" }
+      ]
+    },
+    {
+      "id": 10,
+      "audio": "10.mp3",
+      "phrase": "Девочка Света Рассказова в летнем синем платье сидит на диване и гладит свою собаку Дусю",
+      "phraseWithPass": "Девочка _ _ в летнем _ платье _ на диване и гладит свою _ _",
+      "wordsInPass": [
+        { "id": 1, "correctWord": "Света", "incorrectWord": "Лиза" },
+        { "id": 2, "correctWord": "Рассказова", "incorrectWord": "Светлова" },
+        { "id": 3, "correctWord": "синем", "incorrectWord": "лиловом" },
+        { "id": 4, "correctWord": "сидит", "incorrectWord": "лежит" },
+        { "id": 5, "correctWord": "собаку", "incorrectWord": "кошку" },
+        { "id": 6, "correctWord": "Дусю", "incorrectWord": "Мусю" }
+      ]
+    }
+  ]
+}

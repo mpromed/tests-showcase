@@ -1,0 +1,9 @@
+{
+  "id": "test-86-main",
+  "seqNum": 80,
+  "category": "1.8",
+  "estimatedTime": 420,
+  "difficulty": "medium",
+  "name": "Понимание времени действия",
+  "description": "Прослушайте фразу и выберите время действия: было, сейчас или будет."
+}

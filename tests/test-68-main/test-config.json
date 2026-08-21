@@ -1,0 +1,9 @@
+{
+  "id": "test-68-main",
+  "seqNum": 62,
+  "category": "1.8",
+  "estimatedTime": 360,
+  "difficulty": "medium",
+  "name": "Найти слова среди букв",
+  "description": "Найдите заданные слова среди букв и нажмите «Готово»."
+}

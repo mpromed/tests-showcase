@@ -1,0 +1,9 @@
+{
+  "id": "test-93-main",
+  "seqNum": 87,
+  "category": "1.8",
+  "estimatedTime": 600,
+  "difficulty": "medium",
+  "name": "Сортировка по группам",
+  "description": "Прослушайте слово и выберите подходящую группу."
+}
